@@ -11,6 +11,12 @@
   <title>FoveaNav | Learning Task-Relevant Gaze for Robust Visual Navigation</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="gaze-demo.css">
+  <link rel="stylesheet" href="training-demo.css">
+  <script src="assets/gaze-lab/scenes.js" defer></script>
+  <script src="assets/gaze-lab/paths.js" defer></script>
+  <script src="gaze-demo.js" defer></script>
+  <script src="training-demo.js" defer></script>
   <script src="site-data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -19,7 +25,7 @@
   <header class="site-header">
     <nav class="nav-shell" aria-label="Main navigation">
       <a class="wordmark" href="#top"><img src="assets/favicon.svg" alt="" width="27" height="27">FoveaNav</a>
-      <div class="nav-links"><a href="#results">Results</a><a href="#field">Real robot</a><a href="#stories">Demos</a><a href="#method">Method</a><a class="nav-paper" href="assets/paper/FoveaNav.pdf">Paper</a></div>
+      <div class="nav-links"><a href="#gaze">Gaze</a><a href="#training">Training</a><a href="#results">Results</a><a href="#stories">Demos</a><a class="nav-paper" href="assets/paper/FoveaNav.pdf">Paper</a></div>
     </nav>
   </header>
   <main id="main">
@@ -27,13 +33,76 @@
       <div class="hero-intro">
         <p class="project-name">FoveaNav</p>
         <h1 id="project-title">Learning Task-Relevant Gaze<br class="desktop-break"> for Robust Visual Navigation</h1>
-        <p class="hero-detail">FoveaNav learns where to focus within a camera image. It gives more weight to the selected region while using the full image to predict the robot’s path.</p>
+        <p class="hero-detail">Following a red bag sometimes means looking away from it. FoveaNav learns which parts of the scene help it predict the path an expert drove.</p>
         <div class="resource-links" id="resource-links">
           <a class="button button-dark" href="assets/paper/FoveaNav.pdf">Paper (PDF)</a>
           <a class="button button-light" href="assets/media/overview.mp4" data-open-overview>Video <span class="button-note">3 min</span></a>
+          <a class="button button-light" href="#results">850 robot trials</a>
         </div>
       </div>
       <div id="authors" class="authors" hidden></div><div id="affiliations" class="affiliations" hidden></div>
+    </section>
+
+    <section class="wrap gaze-section" id="gaze" aria-labelledby="gaze-title">
+      <div class="gaze-heading">
+        <h2 id="gaze-title">Where should the robot look?</h2>
+        <p>The task is to follow the person carrying the red bag. Pick a moment from the drive, then move your pointer or tap the camera image to see how gaze changes the patch weights and the predicted path.</p>
+      </div>
+      <div class="gaze-figure" id="gaze-lab">
+        <div class="gaze-moments" id="gaze-moments" role="group" aria-label="Recorded moments"></div>
+        <div class="gaze-panels">
+          <figure class="gaze-input">
+            <figcaption>Robot camera</figcaption>
+            <div class="gaze-frame" id="gaze-input" role="group" tabindex="0" aria-label="Choose a gaze point on the camera frame" aria-describedby="gaze-key">
+              <img id="gaze-photo" src="assets/gaze-lab/redbag-047.webp" alt="The robot approaches a red bag and an orange cone." width="320" height="240">
+              <span id="gaze-marker" aria-hidden="true"></span>
+            </div>
+          </figure>
+          <figure class="gaze-map">
+            <figcaption>Gaze weight <span>20 × 15 patches</span></figcaption>
+            <canvas id="gaze-grid" width="400" height="300" role="img" aria-label="Gaze weight for each patch in the camera frame"></canvas>
+            <div class="gaze-scale" aria-hidden="true">Lower <i></i> Higher</div>
+          </figure>
+          <figure class="gaze-path">
+            <figcaption>Predicted path <span>next 2 s</span></figcaption>
+            <svg id="gaze-trajectory" role="img" aria-label="Predicted and expert paths viewed from above" viewBox="0 0 222 198">
+              <path class="path-grid" d="M24 37h175 M24 80h175 M24 123h175 M24 166h175 M67 24v142 M110 24v142 M153 24v142"/>
+              <text class="path-tick" x="8" y="39">.6</text><text class="path-tick" x="8" y="82">.4</text><text class="path-tick" x="8" y="125">.2</text>
+              <text class="path-tick" x="24" y="14">Forward (m)</text>
+              <path id="gaze-expert-line" class="route expert-route"/>
+              <path id="gaze-model-line" class="route model-route"/>
+              <circle id="gaze-endpoint" r="3.8"/>
+              <circle cx="110" cy="166" r="3.4" fill="#233b43"/>
+              <text class="path-tick" x="110" y="185" text-anchor="middle">Robot</text>
+            </svg>
+            <div class="route-legend"><span>Expert</span><span>Prediction</span></div>
+          </figure>
+        </div>
+        <div class="gaze-readout">
+          <div><strong id="gaze-mode">Recorded gaze</strong><p id="gaze-caption" aria-live="polite"></p></div>
+          <span id="gaze-shift"></span>
+          <button type="button" id="gaze-reset" disabled>Restore recorded gaze</button>
+        </div>
+      </div>
+      <details class="gaze-replay" id="gaze-replay">
+        <summary>Watch the gaze move from the bag to the cone and back <span>14 s · real time</span></summary>
+        <video id="gaze-replay-video" controls muted playsinline preload="none" width="648" height="276" poster="assets/gaze-lab/replay-poster.webp" aria-label="Recorded camera and corresponding model gaze weights, from 4 to 18 seconds">
+          <source src="assets/gaze-lab/recorded-gaze.mp4" type="video/mp4">
+          <a href="assets/gaze-lab/recorded-gaze.mp4">Watch the gaze replay.</a>
+        </video>
+      </details>
+      <p class="gaze-foot">Each square represents one image patch. Brighter patches get more weight in the navigation transformer’s attention. The full image stays available. During a gaze shift, weights from the previous frame linger. Each path was computed by changing only the current gaze on the recorded frame.</p>
+      <p class="visually-hidden" id="gaze-key">Use the arrow keys to move the gaze. Press Home to restore the recorded gaze.</p>
+      <noscript><p>Enable JavaScript to explore the gaze weights, or <a href="#redbag">watch the recorded red-bag demonstration</a>.</p></noscript>
+    </section>
+
+    <section class="section wrap" id="training" aria-labelledby="training-title">
+      <div class="section-heading"><h2 id="training-title">How a path teaches the robot where to look</h2><p>The demonstrations contain camera images and the path an expert drove. They supply the training signal for gaze without any human eye tracking.</p></div>
+      <div id="training-demo"><p>The navigation transformer imitates the expert path. The gaze policy earns a higher reward when the predicted positions and headings are closer to the expert’s.</p></div>
+    </section>
+
+    <section class="section section-tint" id="results" aria-labelledby="results-title"><div class="wrap">
+      <div class="section-heading"><h2 id="results-title">Real-robot results</h2><p>We test whether the robot completes each task when the scene differs from training. These out-of-distribution (OOD) conditions include distractors, new obstacles, and changed signs or backgrounds. FoveaNav achieves 90–100% success across the four tasks below; BC achieves 0–38%.</p></div>
       <figure class="hero-media">
         <video id="teaser-video" controls muted loop playsinline preload="metadata" width="1280" height="548" poster="assets/posters/teaser.webp" aria-label="Twelve-second montage comparing FoveaNav and full-image BC in Forest, Red-Bag, and Obstacle navigation">
           <source src="assets/media/teaser.mp4" type="video/mp4">
@@ -41,7 +110,11 @@
         </video>
         <figcaption><span><strong>Left: FoveaNav. Right: behavior cloning (BC).</strong> BC imitates expert trajectories from the full image. Warm colors show gaze; curves show predicted paths. Separate trials are shown.</span><button id="teaser-toggle" type="button" aria-controls="teaser-video">Play preview</button></figcaption>
       </figure>
-      <p class="evaluation-note"><strong>850 real-robot trials across five tasks.</strong> 425 trials per method. <a href="#results">See the results</a>.</p>
+      <div class="results-grid"><div class="ood-results"><div class="results-heading"><span>Success rate in changed scenes (OOD)</span><div class="legend"><span class="ours">FoveaNav</span><span class="baseline">BC</span></div></div><div id="results-chart" class="results-chart" role="list" aria-label="Success rates for the four OOD tasks"></div><div class="chart-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div></div>
+      <aside class="id-results" aria-labelledby="id-results-title"><h3 id="id-results-title">Screen-cue navigation</h3><p>This task is evaluated in a familiar box arrangement: an in-distribution (ID) setting.</p><div class="task-stat" data-task="screen"></div><p class="small-note"><a href="#screen">Watch the screen-cue task ↗</a></p></aside></div>
+      <p class="small-note">Each task uses a separately trained model. Success rates use all trials in each setting; videos show selected examples. Results are from Table I of the paper.</p>
+      <details class="results-details"><summary>All results and trial counts</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Complete evaluation results"><table><caption>Closed-loop success rates (%). n denotes trials per method.</caption><thead><tr><th scope="col">Task</th><th scope="col">Setting</th><th scope="col">n</th><th scope="col">FoveaNav</th><th scope="col">BC</th></tr></thead><tbody id="results-table"></tbody></table></div></details>
+      <p class="evaluation-note"><strong>850 real-robot trials across five tasks.</strong> 425 trials per method.</p>
       <nav class="task-index" aria-label="Explore all five tasks">
         <a href="#forest">Forest following</a>
         <a href="#redbag">Red-bag following</a>
@@ -49,14 +122,6 @@
         <a href="#sign">Sign navigation</a>
         <a href="#screen">Screen instructions</a>
       </nav>
-    </section>
-
-    <section class="section section-tint" id="results" aria-labelledby="results-title"><div class="wrap">
-      <div class="section-heading"><h2 id="results-title">Real-robot results</h2><p>We test whether the robot completes each task when the scene differs from training. These out-of-distribution (OOD) conditions include distractors, new obstacles, and changed signs or backgrounds. FoveaNav achieves 90–100% success across the four tasks below; BC achieves 0–38%.</p></div>
-      <div class="results-grid"><div class="ood-results"><div class="results-heading"><span>Success rate in changed scenes (OOD)</span><div class="legend"><span class="ours">FoveaNav</span><span class="baseline">BC</span></div></div><div id="results-chart" class="results-chart" role="list" aria-label="Success rates for the four OOD tasks"></div><div class="chart-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div></div>
-      <aside class="id-results" aria-labelledby="id-results-title"><h3 id="id-results-title">Screen-cue navigation</h3><p>This task is evaluated in a familiar box arrangement: an in-distribution (ID) setting.</p><div class="task-stat" data-task="screen"></div><p class="small-note"><a href="#screen">Watch the screen-cue task ↗</a></p></aside></div>
-      <p class="small-note">Each task uses a separately trained model. Success rates use all trials in each setting; videos show selected examples. Results are from Table I of the paper.</p>
-      <details class="results-details"><summary>All results and trial counts</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Complete evaluation results"><table><caption>Closed-loop success rates (%). n denotes trials per method.</caption><thead><tr><th scope="col">Task</th><th scope="col">Setting</th><th scope="col">n</th><th scope="col">FoveaNav</th><th scope="col">BC</th></tr></thead><tbody id="results-table"></tbody></table></div></details>
       <noscript><p>See <a href="assets/paper/FoveaNav.pdf">Table I of the paper</a> for the complete results.</p></noscript>
     </div></section>
 
@@ -124,13 +189,7 @@
 
     <section class="section wrap" id="method" aria-labelledby="method-title">
       <div class="section-heading"><h2 id="method-title">How FoveaNav works</h2><p>Gaze is a location selected within the camera image. A Gaussian map gives nearby image features more weight when predicting the robot’s trajectory.</p></div>
-      <ol class="method-steps">
-        <li><h3>Select a gaze location</h3><p>A learned policy chooses a point in the image using visual features and recent gaze history.</p></li>
-        <li><h3>Weight the image features</h3><p>A Gaussian map emphasizes the area around that point. Features from the rest of the image remain available.</p></li>
-        <li><h3>Predict the robot’s path</h3><p>The navigation transformer uses the weighted features to predict a future trajectory.</p></li>
-      </ol>
       <figure class="method-figure"><a href="assets/figures/fig2_foveanav.webp" data-open-figure data-figure-title="FoveaNav architecture" aria-label="Enlarge the architecture diagram"><img src="assets/figures/fig2_foveanav.webp" alt="The frozen DINO encoder supplies full-image tokens. The fovea policy selects gaze using visual features and crop history. Gaussian gaze reweights the navigation transformer's cross-attention. BC and RL train navigation and gaze respectively." width="2000" height="794" loading="lazy"></a><figcaption>Click the diagram to enlarge.</figcaption></figure>
-      <p class="method-note">The trajectory predictor learns to imitate expert demonstrations. The gaze policy is trained with reinforcement learning to reduce trajectory prediction error. No human gaze annotations are used.</p>
       <div class="ablation"><div><h3>Full-image gaze weighting vs. a crop</h3><p>For red-bag following with obstacles, we compare Gaussian weighting over the full image with a gaze-centered crop. Both variants use an RL-trained gaze policy.</p><p class="small-note">Successful trials out of 10 attempts per variant (paper Table II). This is a separate ablation experiment.</p></div><div class="ablation-scores"><div><span>RL + Gaussian gaze <b class="ours">10 / 10</b></span><div class="trial-dots ours" aria-label="10 successful trials out of 10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><span>RL + hard crop <b>1 / 10</b></span><div class="trial-dots baseline" aria-label="1 successful trial out of 10"><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div></div></div></div>
     </section>
 
