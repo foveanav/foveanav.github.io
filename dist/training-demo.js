@@ -1,115 +1,172 @@
-// Red-bag run 260401_red_bag_eval_01_01, sequence frame 145 (10 Hz).
-// XY and yaw in the robot's local frame. Prediction: row 16 of
-// evaluation/open_loop/train_set/BCRL_6400_5_seed42/predictions.npz.
-// Expert: the next 20 samples of dataset/data/<run>/odom_pose_interpolated.npy,
-// transformed with the same convention as build_traj_target_from_poses.
-// Training-rule values on this saved prediction: reward = -(ADE + 0.5 FDE
-// + AHE + 0.5 FHE), with heading errors divided by pi. BC loss from per_frame.csv.
+// A schematic iteration on a real camera frame. The two paths are constructed
+// examples. Scalar feedback is computed from those same 20 waypoints.
 (() => {
   const root = document.getElementById('training-demo');
   if (!root) return;
-  const expert = [
-    [0.03089,-0.00416,-0.05237], [0.06291,-0.00875,-0.10643], [0.10084,-0.02145,-0.17259], [0.13557,-0.03134,-0.25418],
-    [0.15907,-0.03989,-0.34292], [0.18736,-0.06384,-0.43384], [0.22803,-0.09593,-0.52278], [0.25870,-0.12330,-0.61358],
-    [0.28420,-0.15358,-0.70454], [0.31210,-0.18487,-0.79326], [0.33342,-0.21200,-0.86989], [0.35197,-0.24650,-0.94439],
-    [0.36210,-0.27504,-1.02050], [0.37160,-0.30233,-1.06811], [0.37497,-0.32843,-1.11800], [0.38591,-0.35853,-1.16583],
-    [0.40043,-0.38938,-1.21704], [0.41172,-0.41642,-1.26317], [0.41590,-0.44554,-1.30474], [0.42390,-0.47845,-1.33799]
-  ];
-  const predicted = [
-    [0.03662,-0.00439,-0.04731], [0.07294,-0.01102,-0.10153], [0.11005,-0.01938,-0.16225], [0.14648,-0.02875,-0.23890],
-    [0.17834,-0.03918,-0.31778], [0.20923,-0.05225,-0.39574], [0.23975,-0.06976,-0.47642], [0.26758,-0.09253,-0.56131],
-    [0.29346,-0.11926,-0.64869], [0.31860,-0.14905,-0.73441], [0.34351,-0.18127,-0.81765], [0.36841,-0.21631,-0.89477],
-    [0.39136,-0.25244,-0.96831], [0.40942,-0.28638,-1.03535], [0.42334,-0.31665,-1.09569], [0.43286,-0.34326,-1.14761],
-    [0.43994,-0.36768,-1.19662], [0.44604,-0.39331,-1.24866], [0.45117,-0.42041,-1.30189], [0.45630,-0.44702,-1.35277]
-  ];
 
   const stages = [
-    {
-      tab: 'Collect a rollout', title: 'Predict the expert’s path',
-      body: 'Both models stay fixed while FoveaNav reads recorded camera frames. The gaze policy picks where to look. The navigator uses that gaze to predict the expert’s next 20 waypoints.',
-      input: 'Camera frames', output: 'Gaze and predicted path'
-    },
-    {
-      tab: 'Update gaze', title: 'Reward a useful glance',
-      body: 'The gaze policy earns a higher reward when the predicted positions and headings match the expert more closely. PPO updates the gaze policy using these rewards across the rollout.',
-      input: 'Reward −0.066', output: 'Gaze policy · PPO'
-    },
-    {
-      tab: 'Update navigation', title: 'Learn the demonstrated motion',
-      body: 'With the gaze policy fixed, behavior cloning updates the navigation transformer. A Smooth L1 loss compares the predicted waypoints with the expert’s. The next rollout uses the updated models.',
-      input: 'BC loss 0.00124', output: 'Navigator · BC'
-    }
+    { start: 0, title: 'Sample a gaze and predict a path', text: 'Both models stay fixed while the robot’s recorded frames are replayed. Here the gaze policy samples a patch on the wall.' },
+    { start: 4, title: 'Compare the prediction with the demonstration', text: 'The gap in position and heading supplies two signals. A closer prediction earns a higher gaze reward and a smaller imitation loss.' },
+    { start: 8, title: 'Update the gaze policy', text: 'After the rollout, PPO uses rewards across many gaze choices to adjust which locations the policy is likely to sample.' },
+    { start: 12, title: 'Update the navigator', text: 'Next, behavior cloning uses the trajectory loss to update the navigator on the collected examples. The gaze policy stays fixed during this update.' },
+    { start: 16, title: 'Sample again with the updated models', text: 'On a later visit to this scene, the policy might look near the cone. Here that gaze accompanies a closer path prediction. The loop starts again on new data.' }
   ];
-  const origin = [45, 180];
-  const scale = 323;
-  const plotPoint = ([x, y]) => [origin[0] - y * scale, origin[1] - x * scale];
-  const points = path => [origin, ...path.map(plotPoint)].map(point => point.join(',')).join(' ');
+  const duration = 21;
+  const colors = { expert: '#29453e', predicted: '#007b80' };
+  function makePath(bend) {
+    return Array.from({length: 20}, (_, i) => {
+      const t = (i + 1) / 20;
+      return { forward: .75 * t, left: bend * t * t, yaw: Math.atan2(2 * bend * t, .75) };
+    });
+  }
+  const expert = makePath(.33);
+  const predictions = [makePath(.06), makePath(.27)];
+  function feedback(prediction) {
+    let displacement = 0, heading = 0, loss = 0, finalError = 0;
+    const smoothL1 = d => Math.abs(d) < .5 ? d * d : Math.abs(d) - .25;
+    prediction.forEach((p, i) => {
+      const e = expert[i];
+      const dist = Math.hypot(p.forward - e.forward, p.left - e.left);
+      const angle = Math.abs(p.yaw - e.yaw) / Math.PI;
+      displacement += dist;
+      heading += angle;
+      loss += (smoothL1(p.forward - e.forward) + smoothL1(p.left - e.left)
+        + smoothL1(Math.cos(p.yaw) - Math.cos(e.yaw)) + smoothL1(Math.sin(p.yaw) - Math.sin(e.yaw))) / 2;
+      finalError = dist + angle;
+    });
+    return { reward: '−' + ((displacement + heading) / prediction.length + .5 * finalError).toFixed(2),
+      loss: (loss / prediction.length).toFixed(3) };
+  }
+  const signals = predictions.map(feedback);
+  const plot = p => [165 - p.left * 230, 201 - p.forward * 230];
+  const curve = path => 'M165 201 ' + path.map(p => 'L' + plot(p).join(' ')).join(' ');
+  const errorLines = predictions.map(prediction => prediction.map((p, i) => {
+    if (i % 3 !== 1) return '';
+    return 'M' + plot(p).join(' ') + ' L' + plot(expert[i]).join(' ');
+  }).join(' '));
+  function signalRow(kind, label, model) {
+    return `<div class="train-row" data-signal="${kind}">
+      <span>${label}</span><div class="train-rail"><b class="train-value">…</b></div>
+      <strong class="train-receiver">${model}</strong></div>`;
+  }
+
   root.innerHTML = `
-    <div class="train-tabs" role="group" aria-label="Training stages">
-      ${stages.map((s, i) => `<button type="button" data-stage="${i}" aria-pressed="false">${s.tab}</button>`).join('')}
-    </div>
-    <div class="train-body">
-      <figure class="train-figure">
-        <div class="train-legend"><span>Expert path</span><span>Predicted path</span></div>
-        <svg viewBox="0 0 246 214" class="train-plot" role="img" aria-label="Top-down view of an expert right turn and the corresponding FoveaNav prediction">
-          <defs><pattern id="train-grid" width="32.3" height="32.3" x="45" y="180" patternUnits="userSpaceOnUse">
-            <path d="M 32.3 0 L 0 0 0 32.3" fill="none" stroke="#d7e1e1" stroke-width=".9"/>
-          </pattern></defs>
-          <rect width="246" height="214" rx="4" fill="#f8fafa"/>
-          <rect width="246" height="214" fill="url(#train-grid)"/>
-          <g class="train-error-lines">${predicted.map((point, i) => `<line x1="${plotPoint(point)[0]}" y1="${plotPoint(point)[1]}" x2="${plotPoint(expert[i])[0]}" y2="${plotPoint(expert[i])[1]}"/>`).join('')}</g>
-          <polyline points="${points(expert)}" class="train-path train-expert"/>
-          <polyline points="${points(predicted)}" class="train-path train-predicted"/>
-          <circle cx="45" cy="180" r="4" fill="#233632"/>
-          <text x="33" y="201">Robot</text>
-          <path d="M189 193 v4 h32.3 v-4" stroke="#5a6b6a" fill="none"/>
-          <text x="205" y="188" text-anchor="middle">10 cm</text>
-          <g class="train-markers"></g>
-        </svg>
-        <figcaption>Red-bag following · One open-loop prediction on a recorded turn.</figcaption>
-      </figure>
-      <div class="train-detail">
-        <div class="train-story" aria-live="polite" aria-atomic="true">
-          <h3></h3><p></p><div class="train-signal"></div>
-        </div>
-        <div class="train-inspect">
-          <div class="train-time"><label for="train-waypoint">Inspect a waypoint</label><output for="train-waypoint" class="train-seconds"></output></div>
-          <input type="range" id="train-waypoint" min="1" max="20" step="1" value="15">
-          <div class="train-values"><span>Position error <b class="train-dist"></b></span><span>Heading error <b class="train-angle"></b></span></div>
+    <div class="train-animation">
+      <div class="train-controls">
+        <span>Illustration · schematic paths and values</span>
+        <div><button type="button" id="train-play">Pause</button><button type="button" id="train-restart">Restart</button></div>
+      </div>
+      <div class="train-panels">
+        <figure class="train-camera"><figcaption>Sampled gaze</figcaption>
+          <div class="train-image">
+            <img src="assets/gaze-lab/redbag-096.webp" alt="A cone stands between the robot and a person carrying a red bag." width="320" height="240">
+            <span class="train-gaze" aria-hidden="true"></span>
+          </div>
+        </figure>
+        <figure class="train-paths"><figcaption>Path prediction</figcaption>
+          <svg viewBox="0 0 278 234" role="img" aria-label="Illustrated expert path and the path predicted under the current gaze, viewed from above">
+            <defs><pattern id="train-grid" patternUnits="userSpaceOnUse" width="23" height="23" x="4" y="17"><path d="M23 0H0V23" fill="none" stroke="#d0ddd9" stroke-width=".9"/></pattern></defs>
+            <rect width="278" height="234" fill="url(#train-grid)"/>
+            <path class="train-error" fill="none" stroke="#a75a17" stroke-width="1.4"/>
+            <path d="${curve(expert)}" fill="none" stroke="${colors.expert}" stroke-width="3" stroke-dasharray="6 4"/>
+            <path class="train-estimate" pathLength="1" fill="none" stroke="${colors.predicted}" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="165" cy="201" r="4" fill="#243a37"/>
+            <text x="165" y="222" text-anchor="middle">Robot</text>
+          </svg>
+          <div class="train-key"><span>Expert</span><span>Prediction</span></div>
+        </figure>
+        <div class="train-feedback">
+          <h3>Learning signals</h3>
+          ${signalRow('reward', 'Reward', 'Gaze policy')}
+          ${signalRow('loss', 'BC loss', 'Navigator')}
         </div>
       </div>
-    </div>
-    <p class="train-warmup">Before this loop, the navigator learns to imitate expert paths using the full image. The expert provides the motion. Gaze locations are learned without gaze labels.</p>`;
+      <div class="train-caption"><h3></h3><p></p></div>
+      <div class="train-timeline"><label for="train-time">Training loop</label>
+        <input id="train-time" type="range" min="0" max="${duration}" value="0" step="0.1">
+        <output for="train-time"></output>
+      </div>
+    </div>`;
 
   const find = selector => root.querySelector(selector);
-  const slider = find('#train-waypoint');
-  function inspectWaypoint() {
-    const index = Number(slider.value) - 1;
-    const pair = [expert[index], predicted[index]];
-    const [truth, estimate] = pair;
-    const positionError = Math.hypot(estimate[0] - truth[0], estimate[1] - truth[1]);
-    const headingError = Math.abs(estimate[2] - truth[2]) * 180 / Math.PI;
-    const markers = pair.map((point, i) => {
-      const [x, y] = plotPoint(point);
-      return `<g transform="translate(${x} ${y}) rotate(${-point[2] * 180 / Math.PI})" class="${i ? 'train-predicted' : 'train-expert'}"><path d="M0 0 V-13 M-3 -9 L0 -13 L3 -9" class="train-heading"/><circle r="3.4"/></g>`;
+  const slider = find('#train-time');
+  const toggle = find('#train-play');
+  const gaze = find('.train-gaze');
+  const estimatedPath = find('.train-estimate');
+  const errors = find('.train-error');
+  const signalRows = Array.from(root.querySelectorAll('.train-row'));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = value => Math.max(0, Math.min(1, value));
+  let time = 0, stage = -1, previousCase = -1, lastFrame = null, animation = null;
+  let wantsPlayback = !motion.matches, visible = false;
+
+  function render() {
+    const current = stages.findLastIndex(s => time >= s.start);
+    const phase = clamp((time - stages[current].start) / ((stages[current + 1]?.start ?? duration) - stages[current].start));
+    const transition = current === 4 ? clamp(phase * 3) : 0;
+    const gazeProgress = transition * transition * (3 - 2 * transition);
+    gaze.style.left = (82.5 - 30 * gazeProgress) + '%';
+    gaze.style.top = (23.33 + 6.67 * gazeProgress) + '%';
+    if (current !== stage) {
+      stage = current;
+      find('.train-caption h3').textContent = stages[stage].title;
+      find('.train-caption p').textContent = stages[stage].text;
+    }
+    const example = Number(current === 4 && phase >= .32);
+    if (example !== previousCase) {
+      previousCase = example;
+      estimatedPath.setAttribute('d', curve(predictions[example]));
+      errors.setAttribute('d', errorLines[example]);
+    }
+    const drawn = current === 0 ? clamp(phase * 1.7 + .15)
+      : current === 4 && example === 1 ? clamp((phase - .32) * 3 + .15) : 1;
+    estimatedPath.style.strokeDasharray = drawn + ' 1';
+    errors.style.opacity = current === 0 ? 0 : current === 1 ? clamp(phase * 3) : drawn;
+    signalRows.forEach((row, i) => {
+      const active = current === i + 2;
+      const arrived = current > i + 2 || (active && phase > .62);
+      const progress = active ? clamp((phase - .1) / .58) : Number(arrived && current !== 4);
+      row.classList.toggle('train-active', active);
+      row.classList.toggle('train-arrived', active && arrived);
+      row.style.setProperty('--travel', progress * 100 + '%');
+      const label = row.querySelector('.train-value');
+      const ready = (current > 0 && current < 4) || (example === 1 && drawn === 1);
+      label.textContent = ready ? signals[example][i === 0 ? 'reward' : 'loss'] : '…';
     });
-    find('.train-markers').innerHTML = markers.join('');
-    const time = ((index + 1) / 10).toFixed(1) + ' s';
-    slider.setAttribute('aria-valuetext', `${time}, position error ${(positionError * 100).toFixed(1)} centimeters, heading error ${headingError.toFixed(1)} degrees`);
-    find('.train-seconds').textContent = time;
-    find('.train-dist').textContent = (positionError * 100).toFixed(1) + ' cm';
-    find('.train-angle').textContent = headingError.toFixed(1) + '°';
+    slider.value = String(time);
+    slider.setAttribute('aria-valuetext', stages[stage].title + ', ' + Math.floor(time) + ' seconds');
+    find('output').textContent = Math.floor(time) + ' / ' + duration + ' s';
   }
-  function selectStage(index) {
-    const stage = stages[index];
-    root.dataset.stage = String(index);
-    root.querySelectorAll('.train-tabs button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    find('.train-story h3').textContent = stage.title;
-    find('.train-story p').textContent = stage.body;
-    find('.train-signal').innerHTML = `<span>${stage.input}</span><span aria-hidden="true">→</span><strong>${stage.output}</strong>`;
+  function tick(timestamp) {
+    if (lastFrame !== null) time = (time + (timestamp - lastFrame) / 1000) % duration;
+    lastFrame = timestamp;
+    render();
+    animation = requestAnimationFrame(tick);
   }
-  root.querySelectorAll('.train-tabs button').forEach((button, i) => button.addEventListener('click', () => selectStage(i)));
-  slider.addEventListener('input', inspectWaypoint);
-  selectStage(0);
-  inspectWaypoint();
+  function playback() {
+    if (animation !== null) cancelAnimationFrame(animation);
+    animation = null;
+    lastFrame = null;
+    toggle.textContent = wantsPlayback ? 'Pause' : 'Play';
+    toggle.setAttribute('aria-label', (wantsPlayback ? 'Pause' : 'Play') + ' training animation');
+    if (wantsPlayback && visible && !document.hidden) animation = requestAnimationFrame(tick);
+  }
+  toggle.addEventListener('click', () => { wantsPlayback = !wantsPlayback; playback(); });
+  find('#train-restart').addEventListener('click', () => { time = 0; render(); playback(); });
+  slider.addEventListener('input', () => {
+    wantsPlayback = false;
+    time = Number(slider.value);
+    render();
+    playback();
+  });
+  motion.addEventListener('change', () => {
+    if (motion.matches) { wantsPlayback = false; playback(); }
+  });
+  document.addEventListener('visibilitychange', playback);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= .12;
+    playback();
+  }, {threshold: 0.12}).observe(root);
+  render();
+  playback();
 })();

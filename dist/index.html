@@ -11,10 +11,12 @@
   <title>FoveaNav | Learning Task-Relevant Gaze for Robust Visual Navigation</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="outcome-demo.css">
   <link rel="stylesheet" href="gaze-demo.css">
   <link rel="stylesheet" href="training-demo.css">
   <script src="assets/gaze-lab/scenes.js" defer></script>
   <script src="assets/gaze-lab/paths.js" defer></script>
+  <script src="outcome-demo.js" defer></script>
   <script src="gaze-demo.js" defer></script>
   <script src="training-demo.js" defer></script>
   <script src="site-data.js" defer></script>
@@ -33,7 +35,7 @@
       <div class="hero-intro">
         <p class="project-name">FoveaNav</p>
         <h1 id="project-title">Learning Task-Relevant Gaze<br class="desktop-break"> for Robust Visual Navigation</h1>
-        <p class="hero-detail">Following a red bag sometimes means looking away from it. FoveaNav learns which parts of the scene help it predict the path an expert drove.</p>
+        <p class="hero-detail">Which parts of a scene matter for driving? FoveaNav learns to look at the target, an obstacle in the way, or a gap the robot can pass through.</p>
         <div class="resource-links" id="resource-links">
           <a class="button button-dark" href="assets/paper/FoveaNav.pdf">Paper (PDF)</a>
           <a class="button button-light" href="assets/media/overview.mp4" data-open-overview>Video <span class="button-note">3 min</span></a>
@@ -43,61 +45,106 @@
       <div id="authors" class="authors" hidden></div><div id="affiliations" class="affiliations" hidden></div>
     </section>
 
+    <section class="wrap outcome-demo" id="outcome-demo" aria-labelledby="outcome-title">
+      <header class="outcome-intro">
+        <h2 id="outcome-title">Which red object does the robot follow?</h2>
+        <p>The goal is to reach the person holding the red bag. FoveaNav steers past a red pot and reaches the person. The robot using full-image behavior cloning (BC) stops in front of the pot.</p>
+      </header>
+      <!-- Camera images and odometry from separate runs in distractor_02: BCRL_01_clip_01 (148 frames), BC_02_clip_05 (87 frames), both at 10 Hz. -->
+      <div class="outcome-comparison">
+        <figure class="outcome-cameras">
+          <div class="outcome-labels"><strong>FoveaNav</strong><strong>Full-image BC</strong></div>
+          <video id="outcome-video" controls muted playsinline preload="none" width="642" height="240" poster="assets/outcomes/red-bag-endpoints.webp" aria-label="Separate real-robot trials in the same layout. FoveaNav reaches the person and BC approaches the pot.">
+            <source src="assets/outcomes/red-bag-trials.mp4" type="video/mp4">
+            <a href="assets/outcomes/red-bag-trials.mp4">Watch the two robot trials</a>
+          </video>
+          <figcaption>Separate runs in the same layout, played at real speed. The BC view freezes when its recording ends.</figcaption>
+        </figure>
+        <figure class="outcome-map">
+          <h3>Where each robot drove</h3>
+          <svg viewBox="0 0 216 195" role="img" aria-labelledby="outcome-map-title outcome-map-desc">
+            <title id="outcome-map-title">Paths driven in the two recordings</title>
+            <desc id="outcome-map-desc">Starting at the bottom, FoveaNav travels about four meters forward and to the left. The BC run ends about two meters ahead. The grid spacing is one meter.</desc>
+            <path class="outcome-grid" d="M26 35H196 M26 69H196 M26 103H196 M26 137H196 M26 171H196 M26 18V171 M60 18V171 M94 18V171 M128 18V171 M162 18V171 M196 18V171"/>
+            <polyline class="outcome-trace outcome-ours" points="128.0,171.0 128.0,170.1 127.9,169.2 127.8,168.4 127.9,167.5 127.9,166.6 127.9,165.7 127.8,164.6 127.6,163.4 127.6,162.3 127.4,161.4 127.3,160.2 127.1,159.1 126.8,157.9 126.7,156.8 126.6,155.6 126.6,154.7 126.3,154.0 125.9,153.2 125.7,152.2 125.5,151.1 125.5,150.0 125.4,149.0 125.1,147.9 124.5,146.9 124.2,145.9 123.9,145.0 123.5,143.9 123.1,142.8 122.7,141.8 122.4,140.8 122.2,139.7 122.1,138.7 122.0,137.6 121.7,136.7 121.2,135.7 120.8,134.8 120.4,133.9 120.1,132.9 119.6,131.8 119.2,130.8 118.9,129.8 118.5,128.8 118.0,127.7 117.6,126.7 117.0,125.8 116.4,124.7 116.0,123.8 115.6,122.9 115.3,122.0 114.8,121.1 114.0,120.2 113.5,119.3 112.9,118.4 112.4,117.5 111.9,116.6 111.5,115.9 110.9,114.9 110.6,114.0 110.2,113.0 109.7,112.1 109.2,111.0 108.7,110.1 108.2,109.2 107.8,108.2 107.3,107.2 106.8,106.2 106.4,105.4 105.9,104.5 105.4,103.6 104.9,102.5 104.4,101.4 103.9,100.4 103.5,99.5 103.1,98.5 102.7,97.5 102.3,96.4 101.8,95.4 101.3,94.5 101.0,93.6 100.5,92.8 100.0,91.8 99.5,90.8 99.2,89.8 98.8,88.8 98.6,87.9 98.3,86.9 97.8,85.9 97.4,84.8 97.1,83.7 97.0,82.7 96.8,81.6 96.5,80.6 96.0,79.5 95.7,78.5 95.4,77.5 95.2,76.6 94.9,75.7 94.6,74.8 94.4,73.8 93.9,72.9 93.6,71.8 93.4,70.8 93.2,69.7 93.1,68.6 93.0,67.7 92.8,66.8 92.5,65.9 92.2,64.8 91.9,63.8 91.7,62.9 91.4,61.9 91.2,60.9 91.1,59.9 90.9,59.1 90.7,58.1 90.4,57.0 90.2,56.0 90.0,55.1 89.8,54.0 89.6,52.8 89.5,51.8 89.3,50.8 88.9,49.8 88.6,48.9 88.4,48.0 88.3,47.0 88.1,46.0 87.9,45.1 87.6,44.1 87.4,43.1 87.3,42.2 87.1,41.3 86.9,40.2 86.6,39.3 86.5,38.4 86.4,37.4 86.0,36.3 85.9,35.4 85.9,34.7 85.6,33.9 85.5,33.2 85.5,33.0 85.5,33.3 85.5,33.3 85.4,33.2 85.2,33.0 85.2,32.9"/>
+            <polyline class="outcome-trace outcome-bc" points="128.0,171.0 128.0,169.9 128.0,168.9 127.9,167.8 127.9,166.9 127.9,166.0 127.9,165.1 127.9,164.2 127.9,163.1 127.8,162.0 127.7,161.0 127.6,159.9 127.5,158.7 127.5,157.6 127.7,156.6 127.6,155.6 127.5,154.6 127.3,153.5 127.2,152.5 127.0,151.5 127.1,150.4 127.1,149.2 127.1,148.3 127.2,147.3 127.1,146.4 127.1,145.4 126.9,144.4 126.7,143.3 126.6,142.2 126.5,141.1 126.3,140.0 126.2,138.9 126.2,137.9 126.1,137.0 126.0,135.9 125.9,134.8 125.8,133.8 125.7,132.6 125.6,131.6 125.5,130.5 125.4,129.6 125.3,128.6 125.2,127.6 125.1,126.5 125.1,125.3 125.1,124.2 124.9,123.2 124.8,122.1 124.6,121.0 124.6,120.1 124.5,119.2 124.4,118.2 124.2,117.0 124.1,115.9 124.0,114.9 123.8,113.8 123.7,112.8 123.6,111.9 123.5,111.1 123.5,110.4 123.3,109.6 123.1,108.8 123.0,107.9 122.9,107.2 122.6,106.7 122.0,105.4 121.8,104.7 121.6,104.2 121.4,103.6 121.2,102.9 120.9,102.1 120.6,101.3 120.6,100.9 120.4,100.6 119.8,99.9 119.1,99.0 119.0,98.2 118.6,97.2 118.3,96.3 118.2,95.6 118.1,95.4 117.7,94.5 117.4,93.5 117.0,92.9 117.0,92.9 117.1,93.0 117.1,93.0"/>
+            <circle class="outcome-origin" cx="128" cy="171" r="3"/>
+            <text x="128" y="189" text-anchor="middle">Start</text>
+            <path class="outcome-scale" d="M26 178v4h34v-4"/>
+            <text x="43" y="170" text-anchor="middle">1 m</text>
+            <circle class="outcome-dot outcome-ours" cx="85.2" cy="32.9" r="5"/>
+            <circle class="outcome-dot outcome-bc" cx="117.1" cy="93.0" r="5"/>
+          </svg>
+          <figcaption>Recorded odometry, aligned at the start of each run.</figcaption>
+        </figure>
+      </div>
+      <div class="outcome-stats" aria-label="Red-bag following success counts">
+        <p>Reached the person <strong>in this layout</strong></p>
+        <div><span class="outcome-key outcome-ours">FoveaNav</span><b>10<span> / 10</span></b></div>
+        <div><span class="outcome-key outcome-bc">Full-image BC</span><b>0<span> / 10</span></b></div>
+      </div>
+      <p class="outcome-total">Across all three out-of-distribution red-bag layouts, FoveaNav succeeded in 27 of 30 trials (90%) and BC in 6 of 30 (20%).</p>
+    </section>
+
     <section class="wrap gaze-section" id="gaze" aria-labelledby="gaze-title">
       <div class="gaze-heading">
         <h2 id="gaze-title">Where should the robot look?</h2>
-        <p>The task is to follow the person carrying the red bag. Pick a moment from the drive, then move your pointer or tap the camera image to see how gaze changes the patch weights and the predicted path.</p>
+        <p>On this drive, the robot looks away from the bag to check a nearby cone, then looks back. Watch the shift or choose a frame to explore.</p>
       </div>
       <div class="gaze-figure" id="gaze-lab">
-        <div class="gaze-moments" id="gaze-moments" role="group" aria-label="Recorded moments"></div>
-        <div class="gaze-panels">
-          <figure class="gaze-input">
-            <figcaption>Robot camera</figcaption>
-            <div class="gaze-frame" id="gaze-input" role="group" tabindex="0" aria-label="Choose a gaze point on the camera frame" aria-describedby="gaze-key">
+        <div class="gaze-main">
+          <div class="gaze-view">
+            <div class="gaze-frame" id="gaze-input" role="group" tabindex="0" aria-label="Choose a gaze point on the camera frame" aria-describedby="gaze-key" hidden>
               <img id="gaze-photo" src="assets/gaze-lab/redbag-047.webp" alt="The robot approaches a red bag and an orange cone." width="320" height="240">
+              <canvas id="gaze-surface" width="320" height="240" aria-hidden="true"></canvas>
               <span id="gaze-marker" aria-hidden="true"></span>
             </div>
-          </figure>
-          <figure class="gaze-map">
-            <figcaption>Gaze weight <span>20 × 15 patches</span></figcaption>
-            <canvas id="gaze-grid" width="400" height="300" role="img" aria-label="Gaze weight for each patch in the camera frame"></canvas>
-            <div class="gaze-scale" aria-hidden="true">Lower <i></i> Higher</div>
-          </figure>
-          <figure class="gaze-path">
-            <figcaption>Predicted path <span>next 2 s</span></figcaption>
-            <svg id="gaze-trajectory" role="img" aria-label="Predicted and expert paths viewed from above" viewBox="0 0 222 198">
-              <path class="path-grid" d="M24 37h175 M24 80h175 M24 123h175 M24 166h175 M67 24v142 M110 24v142 M153 24v142"/>
-              <text class="path-tick" x="8" y="39">.6</text><text class="path-tick" x="8" y="82">.4</text><text class="path-tick" x="8" y="125">.2</text>
-              <text class="path-tick" x="24" y="14">Forward (m)</text>
-              <path id="gaze-expert-line" class="route expert-route"/>
-              <path id="gaze-model-line" class="route model-route"/>
-              <circle id="gaze-endpoint" r="3.8"/>
-              <circle cx="110" cy="166" r="3.4" fill="#233b43"/>
-              <text class="path-tick" x="110" y="185" text-anchor="middle">Robot</text>
-            </svg>
-            <div class="route-legend"><span>Expert</span><span>Prediction</span></div>
-          </figure>
+            <video id="gaze-replay-video" controls muted playsinline preload="metadata" width="640" height="480" poster="assets/gaze-lab/replay-poster.webp" aria-label="Gaze weights over the recorded camera view, from 4 to 18 seconds">
+              <source src="assets/gaze-lab/recorded-gaze.mp4" type="video/mp4">
+              <a href="assets/gaze-lab/recorded-gaze.mp4">Watch the gaze replay</a>
+            </video>
+          </div>
+          <div class="gaze-tools">
+            <h3>Follow the red bag</h3>
+            <p>The white ring marks the gaze point. More heavily weighted regions stay colorful and sharp. The gold outline marks the edge of the highlighted region.</p>
+            <button id="gaze-film" type="button" aria-pressed="true">Watch the sequence <span>14 s</span></button>
+            <h4>Explore a frame</h4>
+            <div class="gaze-moments" id="gaze-moments" role="group" aria-label="Select a recorded frame"></div>
+            <p class="gaze-hint">Move over a frame or tap it to try your own gaze.</p>
+          </div>
         </div>
-        <div class="gaze-readout">
+        <div class="gaze-readout" id="gaze-readout" hidden>
           <div><strong id="gaze-mode">Recorded gaze</strong><p id="gaze-caption" aria-live="polite"></p></div>
-          <span id="gaze-shift"></span>
-          <button type="button" id="gaze-reset" disabled>Restore recorded gaze</button>
+          <label class="gaze-layer"><input id="gaze-overlay" type="checkbox" checked> Show weights</label>
+          <button type="button" id="gaze-reset" disabled>Restore gaze</button>
         </div>
+        <details class="gaze-path-details" id="gaze-path-details" hidden>
+          <summary>Compare path predictions for this frame</summary>
+          <div class="gaze-path-body">
+            <figure class="gaze-path">
+              <svg id="gaze-trajectory" role="img" aria-label="Two-second predictions with recorded and selected gazes, in the robot’s coordinates" viewBox="0 0 222 198">
+                <path class="path-grid" d="M24 37h175 M24 80h175 M24 123h175 M24 166h175 M67 24v142 M110 24v142 M153 24v142"/>
+                <text class="path-tick" x="8" y="39">.6</text><text class="path-tick" x="8" y="82">.4</text><text class="path-tick" x="8" y="125">.2</text>
+                <text class="path-tick" x="24" y="14">Forward (m)</text>
+                <path id="gaze-reference-line" class="route reference-route"/>
+                <path id="gaze-model-line" class="route model-route"/>
+                <circle id="gaze-endpoint" r="3.8"/>
+                <circle cx="110" cy="166" r="3.4" fill="#233b43"/>
+                <text class="path-tick" x="110" y="185" text-anchor="middle">Robot</text>
+              </svg>
+              <figcaption class="route-legend"><span>Policy gaze</span><span>Selected gaze</span></figcaption>
+            </figure>
+            <div><strong id="gaze-shift"></strong><p>Both lines come from the same model on the same camera frame, with the same gaze history. Moving the gaze changes the next two seconds of predicted motion.</p></div>
+          </div>
+        </details>
       </div>
-      <details class="gaze-replay" id="gaze-replay">
-        <summary>Watch the gaze move from the bag to the cone and back <span>14 s · real time</span></summary>
-        <video id="gaze-replay-video" controls muted playsinline preload="none" width="648" height="276" poster="assets/gaze-lab/replay-poster.webp" aria-label="Recorded camera and corresponding model gaze weights, from 4 to 18 seconds">
-          <source src="assets/gaze-lab/recorded-gaze.mp4" type="video/mp4">
-          <a href="assets/gaze-lab/recorded-gaze.mp4">Watch the gaze replay.</a>
-        </video>
-      </details>
-      <p class="gaze-foot">Each square represents one image patch. Brighter patches get more weight in the navigation transformer’s attention. The full image stays available. During a gaze shift, weights from the previous frame linger. Each path was computed by changing only the current gaze on the recorded frame.</p>
+      <p class="gaze-foot">Blur and color visualize the gaze weights. The robot receives the full image. The weights guide attention over its 20 × 15 grid of image patches. As the gaze shifts, some weight stays near its previous location.</p>
       <p class="visually-hidden" id="gaze-key">Use the arrow keys to move the gaze. Press Home to restore the recorded gaze.</p>
       <noscript><p>Enable JavaScript to explore the gaze weights, or <a href="#redbag">watch the recorded red-bag demonstration</a>.</p></noscript>
     </section>
 
     <section class="section wrap" id="training" aria-labelledby="training-title">
-      <div class="section-heading"><h2 id="training-title">How a path teaches the robot where to look</h2><p>The demonstrations contain camera images and the path an expert drove. They supply the training signal for gaze without any human eye tracking.</p></div>
+      <div class="section-heading"><h2 id="training-title">How does the robot learn where to look?</h2><p>Expert demonstrations show how the robot was driven. During training, the difference between a predicted path and the demonstrated motion teaches both the navigator and the gaze policy.</p></div>
       <div id="training-demo"><p>The navigation transformer imitates the expert path. The gaze policy earns a higher reward when the predicted positions and headings are closer to the expert’s.</p></div>
     </section>
 
