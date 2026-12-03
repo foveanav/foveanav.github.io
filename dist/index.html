@@ -16,18 +16,19 @@
   <link rel="stylesheet" href="training-demo.css">
   <script src="assets/gaze-lab/scenes.js" defer></script>
   <script src="assets/gaze-lab/paths.js" defer></script>
-  <script src="outcome-demo.js" defer></script>
   <script src="gaze-demo.js" defer></script>
   <script src="training-demo.js" defer></script>
   <script src="site-data.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="assets/trials/trial-data.js" defer></script>
+  <script src="outcome-demo.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav-shell" aria-label="Main navigation">
       <a class="wordmark" href="#top"><img src="assets/favicon.svg" alt="" width="27" height="27">FoveaNav</a>
-      <div class="nav-links"><a href="#gaze">Gaze</a><a href="#training">Training</a><a href="#results">Results</a><a href="#stories">Demos</a><a class="nav-paper" href="assets/paper/FoveaNav.pdf">Paper</a></div>
+      <div class="nav-links"><a href="#gaze">Gaze</a><a href="#training">Training</a><a href="#results">Results</a><a href="#outcome-demo">Demos</a><a class="nav-paper" href="assets/paper/FoveaNav.pdf">Paper</a></div>
     </nav>
   </header>
   <main id="main">
@@ -47,43 +48,54 @@
 
     <section class="wrap outcome-demo" id="outcome-demo" aria-labelledby="outcome-title">
       <header class="outcome-intro">
-        <h2 id="outcome-title">Which red object does the robot follow?</h2>
-        <p>The goal is to reach the person holding the red bag. FoveaNav steers past a red pot and reaches the person. The robot using full-image behavior cloning (BC) stops in front of the pot.</p>
+        <h2 id="outcome-title">What happens on the robot?</h2>
+        <p>Compare the same challenge in two separate drives. Each camera view is paired with the path that robot actually drove.</p>
       </header>
-      <!-- Camera images and odometry from separate runs in distractor_02: BCRL_01_clip_01 (148 frames), BC_02_clip_05 (87 frames), both at 10 Hz. -->
+      <div class="trial-tabs view-buttons" role="group" aria-label="Choose a navigation task" hidden>
+        <button type="button" data-task="obstacle">Obstacles</button>
+        <button type="button" data-task="forest">Forest</button>
+        <button type="button" data-task="redbag">Red bag</button>
+        <button type="button" data-task="sign">Signs</button>
+        <button type="button" data-task="screen">Screen cues</button>
+      </div>
+      <div class="trial-heading">
+        <h3 id="trial-title">Can the robot clear the bag?</h3>
+        <div id="trial-variants" role="group" aria-label="Choose a layout" hidden></div>
+      </div>
+      <p id="trial-description">A shopping bag stands on the track. FoveaNav steers around it. In the BC run, the bag tips over in front of the camera.</p>
       <div class="outcome-comparison">
         <figure class="outcome-cameras">
-          <div class="outcome-labels"><strong>FoveaNav</strong><strong>Full-image BC</strong></div>
-          <video id="outcome-video" controls muted playsinline preload="none" width="642" height="240" poster="assets/outcomes/red-bag-endpoints.webp" aria-label="Separate real-robot trials in the same layout. FoveaNav reaches the person and BC approaches the pot.">
-            <source src="assets/outcomes/red-bag-trials.mp4" type="video/mp4">
-            <a href="assets/outcomes/red-bag-trials.mp4">Watch the two robot trials</a>
+          <video id="outcome-video" controls muted playsinline preload="none" width="642" height="268" poster="assets/trials/obstacle.webp" aria-label="FoveaNav and full-image behavior cloning on the unfamiliar obstacle course.">
+            <source src="assets/trials/obstacle.mp4" type="video/mp4">
+            <a href="assets/trials/obstacle.mp4">Watch the two robot trials</a>
           </video>
-          <figcaption>Separate runs in the same layout, played at real speed. The BC view freezes when its recording ends.</figcaption>
+          <figcaption><span id="trial-caption">FoveaNav on the left, full-image BC on the right. Separate drives at 10 fps.</span>
+            <button type="button" class="trial-moment" data-seek-player="outcome-video" data-time="7.4" hidden>Pause at the contact</button>
+          </figcaption>
         </figure>
-        <figure class="outcome-map">
-          <h3>Where each robot drove</h3>
-          <svg viewBox="0 0 216 195" role="img" aria-labelledby="outcome-map-title outcome-map-desc">
-            <title id="outcome-map-title">Paths driven in the two recordings</title>
-            <desc id="outcome-map-desc">Starting at the bottom, FoveaNav travels about four meters forward and to the left. The BC run ends about two meters ahead. The grid spacing is one meter.</desc>
-            <path class="outcome-grid" d="M26 35H196 M26 69H196 M26 103H196 M26 137H196 M26 171H196 M26 18V171 M60 18V171 M94 18V171 M128 18V171 M162 18V171 M196 18V171"/>
-            <polyline class="outcome-trace outcome-ours" points="128.0,171.0 128.0,170.1 127.9,169.2 127.8,168.4 127.9,167.5 127.9,166.6 127.9,165.7 127.8,164.6 127.6,163.4 127.6,162.3 127.4,161.4 127.3,160.2 127.1,159.1 126.8,157.9 126.7,156.8 126.6,155.6 126.6,154.7 126.3,154.0 125.9,153.2 125.7,152.2 125.5,151.1 125.5,150.0 125.4,149.0 125.1,147.9 124.5,146.9 124.2,145.9 123.9,145.0 123.5,143.9 123.1,142.8 122.7,141.8 122.4,140.8 122.2,139.7 122.1,138.7 122.0,137.6 121.7,136.7 121.2,135.7 120.8,134.8 120.4,133.9 120.1,132.9 119.6,131.8 119.2,130.8 118.9,129.8 118.5,128.8 118.0,127.7 117.6,126.7 117.0,125.8 116.4,124.7 116.0,123.8 115.6,122.9 115.3,122.0 114.8,121.1 114.0,120.2 113.5,119.3 112.9,118.4 112.4,117.5 111.9,116.6 111.5,115.9 110.9,114.9 110.6,114.0 110.2,113.0 109.7,112.1 109.2,111.0 108.7,110.1 108.2,109.2 107.8,108.2 107.3,107.2 106.8,106.2 106.4,105.4 105.9,104.5 105.4,103.6 104.9,102.5 104.4,101.4 103.9,100.4 103.5,99.5 103.1,98.5 102.7,97.5 102.3,96.4 101.8,95.4 101.3,94.5 101.0,93.6 100.5,92.8 100.0,91.8 99.5,90.8 99.2,89.8 98.8,88.8 98.6,87.9 98.3,86.9 97.8,85.9 97.4,84.8 97.1,83.7 97.0,82.7 96.8,81.6 96.5,80.6 96.0,79.5 95.7,78.5 95.4,77.5 95.2,76.6 94.9,75.7 94.6,74.8 94.4,73.8 93.9,72.9 93.6,71.8 93.4,70.8 93.2,69.7 93.1,68.6 93.0,67.7 92.8,66.8 92.5,65.9 92.2,64.8 91.9,63.8 91.7,62.9 91.4,61.9 91.2,60.9 91.1,59.9 90.9,59.1 90.7,58.1 90.4,57.0 90.2,56.0 90.0,55.1 89.8,54.0 89.6,52.8 89.5,51.8 89.3,50.8 88.9,49.8 88.6,48.9 88.4,48.0 88.3,47.0 88.1,46.0 87.9,45.1 87.6,44.1 87.4,43.1 87.3,42.2 87.1,41.3 86.9,40.2 86.6,39.3 86.5,38.4 86.4,37.4 86.0,36.3 85.9,35.4 85.9,34.7 85.6,33.9 85.5,33.2 85.5,33.0 85.5,33.3 85.5,33.3 85.4,33.2 85.2,33.0 85.2,32.9"/>
-            <polyline class="outcome-trace outcome-bc" points="128.0,171.0 128.0,169.9 128.0,168.9 127.9,167.8 127.9,166.9 127.9,166.0 127.9,165.1 127.9,164.2 127.9,163.1 127.8,162.0 127.7,161.0 127.6,159.9 127.5,158.7 127.5,157.6 127.7,156.6 127.6,155.6 127.5,154.6 127.3,153.5 127.2,152.5 127.0,151.5 127.1,150.4 127.1,149.2 127.1,148.3 127.2,147.3 127.1,146.4 127.1,145.4 126.9,144.4 126.7,143.3 126.6,142.2 126.5,141.1 126.3,140.0 126.2,138.9 126.2,137.9 126.1,137.0 126.0,135.9 125.9,134.8 125.8,133.8 125.7,132.6 125.6,131.6 125.5,130.5 125.4,129.6 125.3,128.6 125.2,127.6 125.1,126.5 125.1,125.3 125.1,124.2 124.9,123.2 124.8,122.1 124.6,121.0 124.6,120.1 124.5,119.2 124.4,118.2 124.2,117.0 124.1,115.9 124.0,114.9 123.8,113.8 123.7,112.8 123.6,111.9 123.5,111.1 123.5,110.4 123.3,109.6 123.1,108.8 123.0,107.9 122.9,107.2 122.6,106.7 122.0,105.4 121.8,104.7 121.6,104.2 121.4,103.6 121.2,102.9 120.9,102.1 120.6,101.3 120.6,100.9 120.4,100.6 119.8,99.9 119.1,99.0 119.0,98.2 118.6,97.2 118.3,96.3 118.2,95.6 118.1,95.4 117.7,94.5 117.4,93.5 117.0,92.9 117.0,92.9 117.1,93.0 117.1,93.0"/>
-            <circle class="outcome-origin" cx="128" cy="171" r="3"/>
-            <text x="128" y="189" text-anchor="middle">Start</text>
-            <path class="outcome-scale" d="M26 178v4h34v-4"/>
-            <text x="43" y="170" text-anchor="middle">1 m</text>
-            <circle class="outcome-dot outcome-ours" cx="85.2" cy="32.9" r="5"/>
-            <circle class="outcome-dot outcome-bc" cx="117.1" cy="93.0" r="5"/>
+        <figure class="outcome-map" hidden>
+          <h4>Where each robot drove</h4>
+          <svg viewBox="0 0 216 185" role="img" aria-labelledby="outcome-map-title outcome-map-desc">
+            <title id="outcome-map-title">Measured paths in the two camera recordings</title>
+            <desc id="outcome-map-desc">The solid line is FoveaNav. The dashed line is full-image BC. Both start at the open circle facing the top of the map.</desc>
+            <path class="outcome-grid"/>
+            <polyline class="outcome-trace outcome-ours"/>
+            <polyline class="outcome-trace outcome-bc"/>
+            <circle class="outcome-origin" r="3.5"/>
+            <circle class="outcome-dot outcome-ours" r="4.5"/>
+            <circle class="outcome-dot outcome-bc" r="4.5"/>
+            <circle class="outcome-origin" cx="19" cy="173" r="3.5"/><text x="28" y="177">Start</text>
+            <path class="outcome-scale"/><text id="trial-scale" x="200" y="177" text-anchor="end"></text>
           </svg>
-          <figcaption>Recorded odometry, aligned at the start of each run.</figcaption>
+          <figcaption>Odometry aligned at the start of each excerpt. Forward is up.</figcaption>
         </figure>
       </div>
-      <div class="outcome-stats" aria-label="Red-bag following success counts">
-        <p>Reached the person <strong>in this layout</strong></p>
-        <div><span class="outcome-key outcome-ours">FoveaNav</span><b>10<span> / 10</span></b></div>
-        <div><span class="outcome-key outcome-bc">Full-image BC</span><b>0<span> / 10</span></b></div>
+      <div class="outcome-stats">
+        <p id="trial-count-setting">Reported successes on the unfamiliar obstacle course</p>
+        <div><span class="outcome-key outcome-ours">FoveaNav</span><b id="trial-ours-count">9 / 10</b></div>
+        <div><span class="outcome-key outcome-bc">Full-image BC</span><b id="trial-bc-count">0 / 10</b></div>
       </div>
-      <p class="outcome-total">Across all three out-of-distribution red-bag layouts, FoveaNav succeeded in 27 of 30 trials (90%) and BC in 6 of 30 (20%).</p>
+      <p class="outcome-total" id="trial-context"></p>
     </section>
 
     <section class="wrap gaze-section" id="gaze" aria-labelledby="gaze-title">
@@ -151,11 +163,11 @@
     <section class="section section-tint" id="results" aria-labelledby="results-title"><div class="wrap">
       <div class="section-heading"><h2 id="results-title">Real-robot results</h2><p>We test whether the robot completes each task when the scene differs from training. These out-of-distribution (OOD) conditions include distractors, new obstacles, and changed signs or backgrounds. FoveaNav achieves 90–100% success across the four tasks below; BC achieves 0–38%.</p></div>
       <figure class="hero-media">
-        <video id="teaser-video" controls muted loop playsinline preload="metadata" width="1280" height="548" poster="assets/posters/teaser.webp" aria-label="Twelve-second montage comparing FoveaNav and full-image BC in Forest, Red-Bag, and Obstacle navigation">
+        <video id="teaser-video" controls muted loop playsinline preload="metadata" width="642" height="318" poster="assets/posters/teaser.webp" aria-label="Onboard comparisons from five navigation tasks. FoveaNav on the left and full-image BC on the right.">
           <source src="assets/media/teaser.mp4" type="video/mp4">
           <a href="assets/media/teaser.mp4">Watch the short introduction.</a>
         </video>
-        <figcaption><span><strong>Left: FoveaNav. Right: behavior cloning (BC).</strong> BC imitates expert trajectories from the full image. Warm colors show gaze; curves show predicted paths. Separate trials are shown.</span><button id="teaser-toggle" type="button" aria-controls="teaser-video">Play preview</button></figcaption>
+        <figcaption><span><strong>Five tasks through the robot’s camera.</strong> Each pair shows separate FoveaNav and full-image BC drives under the same condition. <a href="#outcome-demo">Explore the individual trials and their paths.</a></span><button id="teaser-toggle" type="button" aria-controls="teaser-video">Play preview</button></figcaption>
       </figure>
       <div class="results-grid"><div class="ood-results"><div class="results-heading"><span>Success rate in changed scenes (OOD)</span><div class="legend"><span class="ours">FoveaNav</span><span class="baseline">BC</span></div></div><div id="results-chart" class="results-chart" role="list" aria-label="Success rates for the four OOD tasks"></div><div class="chart-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div></div>
       <aside class="id-results" aria-labelledby="id-results-title"><h3 id="id-results-title">Screen-cue navigation</h3><p>This task is evaluated in a familiar box arrangement: an in-distribution (ID) setting.</p><div class="task-stat" data-task="screen"></div><p class="small-note"><a href="#screen">Watch the screen-cue task ↗</a></p></aside></div>
