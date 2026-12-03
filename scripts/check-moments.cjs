@@ -8,7 +8,7 @@ const {spawn} = require('node:child_process');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../dist');
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.mp4':'video/mp4'};
+const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.mp4':'video/mp4'};
 const server = http.createServer((req, res) => {
   const file = path.join(root, decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\//, '') || 'index.html');
   if (!file.startsWith(root + '/') || !fs.existsSync(file) || !fs.statSync(file).isFile()) {res.writeHead(404).end();return;}
@@ -79,8 +79,14 @@ const server = http.createServer((req, res) => {
       console.log(`PASS ${label}: time=${frame.t.toFixed(3)} frame=${frame.hash}`);
       return frame.hash;
     };
-    const hashes = {'forest-video':[], 'redbag-video':[]};
-    for (const [id, times] of [['forest-video',[0,4.8,8.5]], ['redbag-video',[4,8,17]]]) {
+    await fresh();
+    const bookmarks = await evaluate(`Object.fromEntries([...document.querySelectorAll('.drive')].map(article => [
+      article.querySelector('video').id, [...article.querySelectorAll('[data-time]')].map(b => Number(b.dataset.time))
+    ]))`);
+    assert.equal(Object.keys(bookmarks).length, 5);
+    const hashes = {};
+    for (const [id, times] of Object.entries(bookmarks)) {
+      hashes[id] = [];
       for (const time of times) {
         await fresh();
         assert.equal(await evaluate(`document.getElementById('${id}').readyState`), 0, 'cold before click');
@@ -88,15 +94,24 @@ const server = http.createServer((req, res) => {
       }
       assert.equal(new Set(hashes[id]).size, times.length, `${id}: selected moments show different frames`);
     }
+    const [cart, gaze, choice] = bookmarks['redbag-video'];
     await evaluate("document.getElementById('redbag-video').play()");
-    await wait(250);await evaluate(click('redbag-video',8));await verify('redbag-video',8,'playing → paused moment');
-    await evaluate(`${click('redbag-video',4)};${click('redbag-video',17)};${click('redbag-video',8)}`);
-    await verify('redbag-video',8,'rapid warm clicks: last wins');
-    await fresh();await evaluate(`${click('forest-video',4.8)};${click('forest-video',8.5)}`);
-    await verify('forest-video',8.5,'rapid cold clicks: last wins');
-    await fresh();await evaluate(`${click('forest-video',8.5)};document.querySelector('[data-src="forest-external"]').click()`);
-    await verify('forest-video',0,'source change cancels pending moment');
-    for (const time of [0,4.8,8.5]) {await evaluate(click('forest-video',time));await verify('forest-video',time,`external view ${time}`);}
+    await wait(250);await evaluate(click('redbag-video',gaze));await verify('redbag-video',gaze,'playing → paused moment');
+    await evaluate(`${click('redbag-video',cart)};${click('redbag-video',choice)};${click('redbag-video',gaze)}`);
+    await verify('redbag-video',gaze,'rapid warm clicks: last wins');
+    const [entrance, turn, lastMoment] = bookmarks['forest-video'];
+    await fresh();await evaluate(`${click('forest-video',entrance)};${click('forest-video',lastMoment)}`);
+    await verify('forest-video',lastMoment,'rapid cold clicks: last wins');
+    await fresh();await evaluate(`${click('forest-video',turn)};${click('redbag-video',choice)}`);
+    await verify('redbag-video',choice,'switching clips cancels previous seek');
+    assert(await evaluate("document.getElementById('forest-video').currentTime === 0"));
+    await evaluate("document.querySelector('[aria-controls=maps-barrier]').click();document.querySelector('#maps-barrier a').click()");
+    assert(await evaluate("document.querySelector('#figure-dialog').open && document.querySelector('#figure-image').src.endsWith('barrier-ours-input.webp')"));
+    await evaluate("document.getElementById('close-figure').click()");
+    for(const width of [320,390,980]) {
+      await cdp('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false});
+      assert(await evaluate("document.documentElement.scrollWidth <= innerWidth && !document.querySelector('#maps-barrier').hidden && document.querySelector('#maps-bag').hidden"));
+    }
     assert.deepEqual(errors, []);
     console.log('PASS all real-media moment regressions; no JavaScript errors');
   } finally {

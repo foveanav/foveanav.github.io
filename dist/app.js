@@ -76,21 +76,6 @@ const mediaObserver = new IntersectionObserver((entries, observer) => {
 }, {rootMargin: '250px'});
 videos.filter((video) => video !== hero && video.id !== 'overview-video').forEach((video) => mediaObserver.observe(video));
 
-const viewButtons = [...document.querySelectorAll('[data-player]')];
-viewButtons.forEach((button) => button.addEventListener('click', () => {
-  if (button.getAttribute('aria-pressed') === 'true') return;
-  const video = byId(button.dataset.player);
-  cancelSeek(video);
-  video.pause();
-  video.poster = `assets/posters/${button.dataset.src}.webp`;
-  video.querySelector('source').src = `assets/media/${button.dataset.src}.mp4`;
-  video.querySelector('a').href = `assets/media/${button.dataset.src}.mp4`;
-  video.height = Number(button.dataset.height);
-  video.setAttribute('aria-label', `${video.id.startsWith('forest') ? 'Forest' : 'Obstacle'} comparison: ${button.textContent.toLowerCase()}, FoveaNav and full-image BC`);
-  viewButtons.filter((other) => other.dataset.player === button.dataset.player).forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-  if (video.id === 'obstacle-video') byId('obstacle-speed').textContent = button.dataset.view === 'external' ? 'Speed labels retained · separate trials' : '1× playback · separate trial excerpts';
-  video.load(); // Each view is a selected excerpt; switching restarts the clip.
-}));
 document.querySelectorAll('[data-seek-player]').forEach((button) => button.addEventListener('click', () => {
   const video = byId(button.dataset.seekPlayer);
   videos.forEach((other) => { cancelSeek(other); other.pause(); });

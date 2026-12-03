@@ -18,4 +18,12 @@
   .film-names small{font-size:12px}
 }
 
-.film-frame:has(#forest-video[height="1190"]){max-width:640px;margin-inline:auto}
+/* Both cameras share one video clock, including in native fullscreen. */
+.drive .film-screen{position:relative;container-type:inline-size}
+.drive .external-label{position:absolute;inset-inline:0;top:37.5cqw;min-height:2.8125cqw;padding:0 8px;display:flex;align-items:center;background:#162b37;color:#dceaf0;font-size:14px;line-height:1.3;pointer-events:none}
+#sign .external-label{top:27.5cqw}
+.drive-legend{display:flex;flex-wrap:wrap;gap:7px 20px;margin:16px 0 7px}
+.drive-legend>span{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.path-key{display:inline-block;width:22px;height:5px;border-radius:3px;box-shadow:0 0 0 1px #52616c}
+.path-key.ours{background:#9edcff}.path-key.bc{background:#ffbf8b}
+.patch-key{width:14px;height:14px;background:linear-gradient(white,white) center / 5px 14px no-repeat,linear-gradient(white,white) center / 14px 5px no-repeat,#42505c;border:2px solid white;outline:1px solid #42505c}

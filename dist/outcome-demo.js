@@ -88,6 +88,7 @@
     find('#trial-bc-count').textContent = counts[1];
     find('#trial-context').textContent = context;
     find('#trial-context').hidden = !context;
+    find('#trial-drive-link').href = '#' + task;
     moment.dataset.time = at;
     moment.textContent = action + ' · ' + at.toFixed(1) + ' s';
     moment.hidden = false;

@@ -33,7 +33,7 @@ is required.
 
 To check timestamp buttons with real video decoding, run
 `node scripts/check-moments.cjs` (Node 22+ and Google Chrome required).
-This checks cold loads, rapid clicks, camera changes, and paused frames.
+This checks all five synchronized demonstrations, cold loads, rapid clicks, paused frames, and the visual evidence panels.
 
 ## Update the published site
 
