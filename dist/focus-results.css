@@ -11,7 +11,7 @@
 @media (min-width: 900px) and (min-height: 620px) {
   #results, #stories { padding-block: 0; }
 
-  .results-overview, .results-counts, #field, #stories .drive,
+  .results-overview, .results-counts, #field, .stories-intro, #stories .drive,
   #visual-evidence, #method, #analysis {
     min-height: var(--scene-height);
     padding-block: clamp(1.5rem, 3.6svh, 3rem);
@@ -30,7 +30,7 @@
   .results-counts .results-details { margin-top: .65rem; }
   .results-counts .task-index { margin-bottom: 0; }
 
-  #field > .wrap, #stories .drive, .evidence-layout, #method {
+  #field > .wrap, .stories-intro, #stories .drive, .evidence-layout, #method {
     display: grid;
     grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.9fr);
     gap: clamp(2rem, 4vw, 4.5rem);
@@ -50,7 +50,7 @@
   }
   #stories .story-result .stat-pair { flex-wrap: wrap; gap: .3rem 1rem; }
   #stories .story-result .stat-pair > span { align-items: start; flex-direction: column; gap: 0; }
-  #forest .story-heading { border-top: 1px solid var(--line); padding-top: 1rem; }
+  #forest { border-top: 1px solid var(--line); }
   #stories .drive-legend { gap: .25rem 1rem; }
 
   #visual-evidence .section-heading, #method .section-heading { margin-bottom: 1rem; }

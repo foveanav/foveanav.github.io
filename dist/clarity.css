@@ -24,51 +24,73 @@ html { scroll-padding-top: var(--header-height); }
 .site-header { border: 0; box-shadow: 0 1px 0 var(--line); }
 .nav-shell { height: var(--header-height); }
 .wordmark { font-family: var(--display-font); font-weight: 400; }
+/* A full-bleed field photograph, following Roman Hauksson's academic project cover. */
 .hero.container.blog {
-  background: #edf1ee;
-  padding: clamp(36px, 6vw, 96px) 0;
-  text-align: left;
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-content: center;
   min-height: var(--scene-height);
+  padding: 4.5rem 0;
+  background: #172722;
+  color: #fff;
+  text-align: left;
 }
-.blog-title {
-  width: min(1240px, calc(100% - 9vw));
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(32px, 6vw, 86px);
+.cover-photo, .hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.blog-intro { display: flex; flex-direction: column; align-items: flex-start; }
+.cover-photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 70% 54%;
+}
+.hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #0b1717ed, #101d1dd4 30%, #141d1d88 56%, transparent 82%);
+}
+.blog-title { width: min(1200px, calc(100% - 10vw)); margin-inline: auto; }
+.blog-intro { max-width: 49%; }
 .blog-intro .project-name {
-  font: 400 clamp(3rem, 5.6vw, 5.7rem)/1.12 var(--display-font);
+  font: 400 clamp(3rem, 6.4vw, 6.3rem)/1.05 var(--display-font);
   letter-spacing: -.065em;
-  margin-bottom: .18em;
+  margin-bottom: .2em;
 }
 .hero .title {
-  font: 400 clamp(1.65rem, 2.2vw, 2.3rem)/1.18 var(--reading-font);
+  font: 400 clamp(1.65rem, 2.5vw, 2.8rem)/1.12 var(--reading-font);
   letter-spacing: -.025em;
   text-wrap: balance;
 }
 .blog-intro .abstract {
-  max-width: 46ch;
+  max-width: 43ch;
   font-size: 1.0625rem;
   line-height: 1.6;
   margin-top: 1.3rem;
 }
 .hero .resource-links { justify-content: flex-start; gap: 8px; }
-.blog-cover img { width: 100%; height: auto; border-radius: 3px; }
-.blog-cover figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  justify-content: space-between;
-  margin-top: 10px;
+.hero .button { border-radius: 2em; padding-inline: 1.15rem; }
+.hero .button-dark { background: #fff; border-color: #fff; color: #152e29; }
+.hero .button-light { background: #182820bb; border-color: #ffffff90; color: #fff; }
+.hero .button-light .button-note, .hero .authors, .hero .authors a, .hero .affiliations { color: #fff; }
+.hero .button:hover { background: #e6ede8; color: #152e29; }
+.hero .button:hover .button-note { color: inherit; }
+.cover-caption {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 3vw;
+  padding: .4rem .75rem;
+  background: #101a17b8;
+  border-radius: 3px;
+  color: #fff;
   font-size: .875rem;
-  color: var(--muted);
 }
-.blog-cover a { text-underline-offset: 3px; text-decoration: underline; }
+.stories-intro .text-link { margin-top: 1rem; }
+.stories-intro figcaption { margin-top: .4rem; font: .875rem/1.5 Arial, sans-serif; color: var(--muted); }
+.stories-intro { padding-bottom: 2rem; }
+.site-photo img { width: 100%; height: auto; border-radius: 3px; }
 main h2, main .section-heading h2, .field-heading h2, .analysis-copy h2 {
   font-family: var(--display-font);
   font-weight: 400;
@@ -84,9 +106,14 @@ main h2, main .section-heading h2, .field-heading h2, .analysis-copy h2 {
   html { scroll-snap-type: y proximity; }
   .hero { scroll-snap-align: start; }
 }
-@media (max-width: 899px) {
-  .blog-title { grid-template-columns: 1fr; width: min(640px, calc(100% - 40px)); gap: 24px; }
-  .blog-intro .abstract { max-width: none; margin-top: 14px; }
+@media (max-width: 760px) {
+  .hero.container.blog { align-content: end; padding: clamp(13rem, 35svh, 22rem) 0 1.75rem; }
+  .cover-photo { object-position: 75% 25%; height: 65%; }
+  .hero::before { background: linear-gradient(to bottom, transparent 9%, #17272244 27%, #172722ed 56%, #172722 65%); }
+  .blog-title { width: min(36rem, calc(100% - 40px)); }
+  .blog-intro { max-width: none; }
+  .blog-intro .abstract { margin-top: .8rem; }
+  .cover-caption { position: static; justify-self: start; margin: 1.25rem 0 0 max(20px, calc((100% - 36rem) / 2)); background: none; padding: 0; text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-snap-type: none; }
