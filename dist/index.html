@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="outcome-demo.css">
+  <link rel="stylesheet" href="film-labels.css">
   <link rel="stylesheet" href="gaze-demo.css">
   <link rel="stylesheet" href="training-demo.css">
   <script src="assets/gaze-lab/scenes.js" defer></script>
@@ -22,6 +23,7 @@
   <script src="app.js" defer></script>
   <script src="assets/trials/trial-data.js" defer></script>
   <script src="outcome-demo.js" defer></script>
+  <script src="film-labels.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -65,10 +67,10 @@
       <p id="trial-description">A person stands beside a blue barrier. FoveaNav steers past the person and around the barrier. BC stops beside the person’s shoes.</p>
       <div class="outcome-comparison">
         <figure class="outcome-cameras">
-          <video id="outcome-video" controls muted playsinline preload="none" width="642" height="268" poster="assets/trials/obstacle.webp" aria-label="FoveaNav and full-image behavior cloning on the unfamiliar obstacle course.">
+          <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC<small id="trial-film-ended"></small></span></div><div class="film-screen"><video id="outcome-video" controls muted playsinline preload="none" width="1280" height="532" poster="assets/trials/obstacle.webp" aria-label="FoveaNav and full-image behavior cloning on the unfamiliar obstacle course.">
             <source src="assets/trials/obstacle.mp4" type="video/mp4">
             <a href="assets/trials/obstacle.mp4">Watch the two robot trials</a>
-          </video>
+          </video></div></div>
           <figcaption><span id="trial-caption">FoveaNav on the left, full-image BC on the right. Separate drives at 10 fps.</span>
             <button type="button" class="trial-moment" data-seek-player="outcome-video" data-time="3.6" hidden>Pause at the shoes</button>
           </figcaption>
@@ -163,11 +165,11 @@
     <section class="section section-tint" id="results" aria-labelledby="results-title"><div class="wrap">
       <div class="section-heading"><h2 id="results-title">Real-robot results</h2><p>We test whether the robot completes each task when the scene differs from training. These out-of-distribution (OOD) conditions include distractors, new obstacles, and changed signs or backgrounds. FoveaNav achieves 90–100% success across the four tasks below; BC achieves 0–38%.</p></div>
       <figure class="hero-media">
-        <video id="teaser-video" controls muted loop playsinline preload="metadata" width="642" height="318" poster="assets/posters/teaser.webp" aria-label="Onboard comparisons from five navigation tasks. FoveaNav on the left and full-image BC on the right.">
+        <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="teaser-video" controls muted loop playsinline preload="metadata" width="1280" height="532" poster="assets/posters/teaser.webp" aria-label="Onboard comparisons from five navigation tasks. FoveaNav on the left and full-image BC on the right.">
           <source src="assets/media/teaser.mp4" type="video/mp4">
           <a href="assets/media/teaser.mp4">Watch the short introduction.</a>
-        </video>
-        <figcaption><span><strong>Five tasks through the robot’s camera.</strong> Each pair shows separate FoveaNav and full-image BC drives under the same condition. <a href="#outcome-demo">Explore the individual trials and their paths.</a></span><button id="teaser-toggle" type="button" aria-controls="teaser-video">Play preview</button></figcaption>
+        </video></div></div>
+        <figcaption><span><strong id="teaser-chapter">Obstacle avoidance</strong><span id="teaser-cue">Compare the robots as they pass the barrier.</span> <a href="#outcome-demo">Explore the individual trials and their paths.</a></span><button id="teaser-toggle" type="button" aria-controls="teaser-video">Play preview</button></figcaption>
       </figure>
       <div class="results-grid"><div class="ood-results"><div class="results-heading"><span>Success rate in changed scenes (OOD)</span><div class="legend"><span class="ours">FoveaNav</span><span class="baseline">BC</span></div></div><div id="results-chart" class="results-chart" role="list" aria-label="Success rates for the four OOD tasks"></div><div class="chart-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div></div>
       <aside class="id-results" aria-labelledby="id-results-title"><h3 id="id-results-title">Screen-cue navigation</h3><p>This task is evaluated in a familiar box arrangement: an in-distribution (ID) setting.</p><div class="task-stat" data-task="screen"></div><p class="small-note"><a href="#screen">Watch the screen-cue task ↗</a></p></aside></div>
@@ -188,7 +190,7 @@
       <div class="wrap">
         <div class="field-heading"><div><h2 id="field-title">Obstacle avoidance: a continuous run</h2></div><p>A Clearpath Jackal navigates obstacles whose types and positions differ from training, using a single forward-facing RGB camera.</p></div>
         <figure class="field-film">
-          <video id="obstacle-long-video" controls muted playsinline preload="none" width="1280" height="720" poster="assets/posters/obstacle-long.webp" aria-label="External camera view of FoveaNav obstacle avoidance: a continuous 111-second source sequence at two-times playback"><source src="assets/media/obstacle-long.mp4" type="video/mp4"><a href="assets/media/obstacle-long.mp4">Watch the extended obstacle-avoidance demo.</a></video>
+          <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-speed">2× playback</span></div><div class="film-screen"><video id="obstacle-long-video" controls muted playsinline preload="none" width="1280" height="772" poster="assets/posters/obstacle-long.webp" aria-label="External camera view of FoveaNav obstacle avoidance: a continuous 111-second source sequence at two-times playback"><source src="assets/media/obstacle-long.mp4" type="video/mp4"><a href="assets/media/obstacle-long.mp4">Watch the extended obstacle-avoidance demo.</a></video></div></div>
           <figcaption>A continuous 111-second recording, shown at 2× speed. <a href="#obstacle">FoveaNav and BC comparison</a></figcaption>
         </figure>
       </div>
@@ -201,8 +203,8 @@
           <div class="story-heading"><div><h3 id="forest-title">Forest following</h3></div><p>The robot must follow one person. When a second person passes closer to the camera, FoveaNav continues following the original person. BC turns toward the second person.</p></div>
           <div class="task-stat story-result" data-task="forest"></div>
           <div class="player-shell switchable-player">
-            <div class="player-toolbar"><div class="view-buttons" role="group" aria-label="Forest camera view"><button type="button" aria-pressed="true" data-player="forest-video" data-view="robot" data-src="forest-robot" data-height="548">Robot view</button><button type="button" aria-pressed="false" data-player="forest-video" data-view="external" data-src="forest-external" data-height="788">External view</button></div><span class="playback-note">2× playback · separate trials</span></div>
-            <video id="forest-video" controls muted playsinline preload="none" width="1280" height="548" poster="assets/posters/forest-robot.webp" aria-label="Forest comparison: FoveaNav retains the original target; BC turns toward the distractor"><source src="assets/media/forest-robot.mp4" type="video/mp4"><a href="assets/media/forest-robot.mp4">Watch the Forest demo.</a></video>
+            <div class="player-toolbar"><div class="view-buttons" role="group" aria-label="Forest camera view"><button type="button" aria-pressed="true" data-player="forest-video" data-view="robot" data-src="forest-robot" data-height="532">Robot view</button><button type="button" aria-pressed="false" data-player="forest-video" data-view="external" data-src="forest-external" data-height="1190">External view</button></div><span class="playback-note">2× playback · separate trials</span></div>
+            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="forest-video" controls muted playsinline preload="none" width="1280" height="532" poster="assets/posters/forest-robot.webp" aria-label="Forest comparison: FoveaNav retains the original target; BC turns toward the distractor"><source src="assets/media/forest-robot.mp4" type="video/mp4"><a href="assets/media/forest-robot.mp4">Watch the Forest demo.</a></video></div></div>
             <div class="moment-links" aria-label="Forest video moments"><span>Pause at:</span><button type="button" data-seek-player="forest-video" data-time="0">Target person <span>0:00</span></button><button type="button" data-seek-player="forest-video" data-time="4.8">Second person enters <span>0:05</span></button><button type="button" data-seek-player="forest-video" data-time="8.5">Robots diverge <span>0:09</span></button></div>
           </div>
 
@@ -213,7 +215,7 @@
           <div class="story-heading"><div><h3 id="redbag-title">Red-bag following</h3></div><p>The robot follows a person carrying a red bag. In this clip, its gaze moves to a nearby obstacle before returning to the bag. The model still uses the whole image to predict the path.</p></div>
           <div class="player-shell">
             <div class="player-toolbar"><span class="player-label">Following a target near obstacles</span><span class="playback-note">1× playback · separate trials</span></div>
-            <video id="redbag-video" controls muted playsinline preload="none" width="1280" height="548" poster="assets/posters/redbag-robot.webp" aria-label="Red-Bag comparison with a nearby obstacle; FoveaNav gaze moves from the obstacle back to the target"><source src="assets/media/redbag-robot.mp4" type="video/mp4"><a href="assets/media/redbag-robot.mp4">Watch the Red-Bag demo.</a></video>
+            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="redbag-video" controls muted playsinline preload="none" width="1280" height="532" poster="assets/posters/redbag-robot.webp" aria-label="Red-Bag comparison with a nearby obstacle; FoveaNav gaze moves from the obstacle back to the target"><source src="assets/media/redbag-robot.mp4" type="video/mp4"><a href="assets/media/redbag-robot.mp4">Watch the Red-Bag demo.</a></video></div></div>
           </div>
           <div class="gaze-sequence" aria-label="Selected FoveaNav gaze moments">
             <button type="button" data-seek-player="redbag-video" data-time="4"><img src="assets/details/redbag-approach.webp" alt="Gaze as the robot approaches nearby obstacles" width="960" height="720" loading="lazy"><span><b>01</b> Approach <small>0:04 ↗</small></span></button>
@@ -228,8 +230,8 @@
           <div class="story-heading"><div><h3 id="obstacle-title">Obstacle avoidance</h3></div><p>The robot must stay on the track and avoid unfamiliar obstacles. FoveaNav looks near obstacle edges and the gaps between them. The overhead view shows it avoiding an obstacle that BC hits.</p></div>
           <div class="task-stat story-result" data-task="obstacle"></div>
           <div class="player-shell switchable-player">
-            <div class="player-toolbar"><div class="view-buttons" role="group" aria-label="Obstacle camera view"><button type="button" aria-pressed="true" data-player="obstacle-video" data-view="robot" data-src="obstacle-robot" data-height="548">Robot view</button><button type="button" aria-pressed="false" data-player="obstacle-video" data-view="external" data-src="obstacle-external" data-height="352">Overhead view</button></div><span id="obstacle-speed" class="playback-note">1× playback · separate trial excerpts</span></div>
-            <video id="obstacle-video" controls muted playsinline preload="none" width="1280" height="548" poster="assets/posters/obstacle-robot.webp" aria-label="Obstacle navigation comparison in robot view"><source src="assets/media/obstacle-robot.mp4" type="video/mp4"><a href="assets/media/obstacle-robot.mp4">Watch the Obstacle demo.</a></video>
+            <div class="player-toolbar"><div class="view-buttons" role="group" aria-label="Obstacle camera view"><button type="button" aria-pressed="true" data-player="obstacle-video" data-view="robot" data-src="obstacle-robot" data-height="532">Robot view</button><button type="button" aria-pressed="false" data-player="obstacle-video" data-view="external" data-src="obstacle-external" data-height="404">Overhead view</button></div><span id="obstacle-speed" class="playback-note">1× playback · separate trial excerpts</span></div>
+            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="obstacle-video" controls muted playsinline preload="none" width="1280" height="532" poster="assets/posters/obstacle-robot.webp" aria-label="Obstacle navigation comparison in robot view"><source src="assets/media/obstacle-robot.mp4" type="video/mp4"><a href="assets/media/obstacle-robot.mp4">Watch the Obstacle demo.</a></video></div></div>
           </div>
           <p class="video-key">Robot and overhead views show selected trial excerpts. Overhead playback speeds are marked in the video.</p>
           <details class="inspect"><summary>Show attention maps and a gaze transition</summary><div class="map-detail"><div><h4>Moving gaze from an obstacle to a gap</h4><p>The gaze map changes gradually, so it can briefly cover both the previous and the new location.</p><p class="small-note">Attention and occlusion: FoveaNav at 0:05 in the robot-view clip. The sequence below is a separate example from the paper.</p></div><figure><a href="assets/details/obstacle-attention.webp" data-open-figure data-figure-title="Obstacle · Attention" aria-label="Enlarge Obstacle · Attention"><img src="assets/details/obstacle-attention.webp" alt="FoveaNav attention in the obstacle trial" width="320" height="240" loading="lazy"></a><figcaption>Attention</figcaption></figure><figure><a href="assets/details/obstacle-occlusion.webp" data-open-figure data-figure-title="Obstacle · Occlusion sensitivity" aria-label="Enlarge Obstacle · Occlusion sensitivity"><img src="assets/details/obstacle-occlusion.webp" alt="FoveaNav occlusion sensitivity in the same obstacle frame" width="320" height="240" loading="lazy"></a><figcaption>Occlusion sensitivity</figcaption></figure></div><figure class="transition-figure"><a href="assets/figures/fig13_saccade.webp" data-open-figure data-figure-title="EMA-smoothed gaze transition" aria-label="Enlarge the gaze transition"><img src="assets/figures/fig13_saccade.webp" alt="Published sequence of EMA-smoothed Gaussian gaze during an obstacle-to-gap transition" width="1202" height="452" loading="lazy"></a><figcaption>EMA-smoothed Gaussian gaze during obstacle avoidance (paper Fig. 13).</figcaption></figure></details>
@@ -240,8 +242,8 @@
     <section class="section wrap" id="more-tasks" aria-labelledby="more-title">
       <div class="section-heading"><h2 id="more-title">Navigation with visual instructions</h2></div>
       <div class="more-grid">
-        <article class="task-card" id="sign"><div class="card-heading"><h3>Sign-guided navigation</h3><p>The robot follows arrow signs at junctions. Here, sign positions and backgrounds differ from training.</p></div><video id="sign-video" controls muted playsinline preload="none" width="1280" height="720" poster="assets/posters/sign.webp" aria-label="Sign-guided navigation comparison"><source src="assets/media/sign.mp4" type="video/mp4"><a href="assets/media/sign.mp4">Watch the Sign demo.</a></video><div class="task-stat" data-task="sign"></div></article>
-        <article class="task-card" id="screen"><div class="card-heading"><h3>Screen-cue navigation</h3><p>The robot reads a screen instruction and moves to the matching box. This task uses a familiar box arrangement.</p></div><video id="screen-video" controls muted playsinline preload="none" width="1280" height="720" poster="assets/posters/screen.webp" aria-label="Screen-cue navigation comparison under in-distribution conditions"><source src="assets/media/screen.mp4" type="video/mp4"><a href="assets/media/screen.mp4">Watch the Screen demo.</a></video><div class="task-stat" data-task="screen"></div></article>
+        <article class="task-card" id="sign"><div class="card-heading"><h3>Sign-guided navigation</h3><p>The robot follows arrow signs at junctions. Here, sign positions and backgrounds differ from training.</p></div><div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="sign-video" controls muted playsinline preload="none" width="1280" height="772" poster="assets/posters/sign.webp" aria-label="Sign-guided navigation comparison"><source src="assets/media/sign.mp4" type="video/mp4"><a href="assets/media/sign.mp4">Watch the Sign demo.</a></video></div></div><div class="task-stat" data-task="sign"></div></article>
+        <article class="task-card" id="screen"><div class="card-heading"><h3>Screen-cue navigation</h3><p>The robot reads a screen instruction and moves to the matching box. This task uses a familiar box arrangement. The clips play at double speed.</p></div><div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="screen-video" controls muted playsinline preload="none" width="1280" height="726" poster="assets/posters/screen.webp" aria-label="Screen-cue navigation comparison under in-distribution conditions"><source src="assets/media/screen.mp4" type="video/mp4"><a href="assets/media/screen.mp4">Watch the Screen demo.</a></video></div></div><div class="task-stat" data-task="screen"></div></article>
       </div>
       <p class="small-note section-note">Playback speeds are marked in each video.</p>
     </section>

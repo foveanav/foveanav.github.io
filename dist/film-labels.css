@@ -1,0 +1,21 @@
+/* The MP4 carries the same 52/1280 title strip for native fullscreen and downloads.
+   Inline playback replaces that strip with browser text at a readable size. */
+.film-frame{width:100%;overflow:hidden}
+.film-names{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:36px;background:#162b37;color:white;font-size:15px;font-weight:650;line-height:1.25}
+.film-names>span{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:4px;padding:5px 9px}
+.film-names .film-ours{color:#9edcff}
+.film-names .film-bc{color:#ffbf8b;position:relative}
+.film-names .film-bc small:not(:empty){position:absolute;right:6px;top:calc(100% + 8px);z-index:1;background:#162b37;color:white;border-radius:3px;padding:3px 6px;font-size:12px;white-space:nowrap;pointer-events:none}
+.film-names small,.film-names .film-speed{font-size:13px;font-weight:500;color:#d5e4eb}
+.film-names .film-speed{justify-content:flex-end}
+.film-screen{overflow:hidden}
+.film-screen video:not(:fullscreen){width:100%;margin-top:-4.0625%;border-radius:0;aspect-ratio:auto;height:auto}
+.film-screen video:fullscreen{margin:0;width:100%;height:100%;object-fit:contain}
+.film-screen video:-webkit-full-screen{margin:0;width:100%;height:100%;object-fit:contain}
+@media(max-width:480px){
+  .film-names{font-size:14px;min-height:34px}
+  .film-names>span{padding-inline:6px}
+  .film-names small{font-size:12px}
+}
+
+.film-frame:has(#forest-video[height="1190"]){max-width:640px;margin-inline:auto}
