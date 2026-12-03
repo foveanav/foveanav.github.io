@@ -1,0 +1,112 @@
+/* Keep the live camera and its three measured patch maps in the same reading column. */
+.gaze-figure, .train-animation {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.gaze-heading h2, .outcome-intro h2 { font-size: clamp(1.8rem, 2.6vw, 2.45rem); }
+.gaze-views { margin: .7rem 0 0; }
+.gaze-view, .gaze-tools, .patch-tokens { min-width: 0; }
+.gaze-readout { flex-wrap: wrap; gap: .4rem 1rem; }
+.gaze-readout > div { width: 100%; }
+.gaze-readout p { margin: 0; font-size: .9rem; }
+.gaze-layer { margin-left: 0; }
+.gaze-tools .gaze-hint { line-height: 1.45; }
+.patch-tokens { border: 0; }
+.token-maps { gap: .75rem; }
+.patch-explanation summary, .gaze-path-details summary {
+  padding-block: .4rem;
+  color: var(--blue);
+  font-size: .9rem;
+}
+.patch-explanation p { font-size: .95rem; color: var(--muted); }
+.gaze-path-details { margin: 0; padding: 0; }
+
+@media (min-width: 761px) {
+  .gaze-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: .8rem clamp(2rem, 4vw, 4.5rem);
+    margin-inline: auto;
+    width: min(100%, 58rem, calc(65svh + 23rem));
+    align-items: start;
+  }
+  .gaze-tools { grid-column: 2; grid-row: 1 / span 2; }
+  .gaze-figure .patch-tokens { grid-column: 1; margin: 0; padding: 0; }
+  .gaze-path-details { margin-top: .5rem; }
+  .gaze-tools h4 { margin-block: .8rem .35rem; }
+  .gaze-tools .gaze-views button { min-height: 36px; }
+  .gaze-moments button { min-height: 36px; }
+}
+
+@media (min-width: 900px) and (min-height: 620px) {
+  #outcome-demo, #gaze, #training {
+    min-height: var(--scene-height);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(1160px, calc(100% - 64px));
+    padding-block: clamp(1.2rem, 3svh, 2.5rem);
+    scroll-snap-align: start;
+  }
+  .outcome-intro, .gaze-heading {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .outcome-intro p, .gaze-heading p { margin: 0; color: var(--muted); }
+  #outcome-demo .trial-tabs { margin: 0 0 .8rem; }
+  .outcome-map svg { max-height: 20svh; }
+  .outcome-stats { margin-top: .75rem; }
+  #trial-drive-link { align-self: flex-start; }
+  .gaze-figure {
+    grid-template-columns: minmax(0, min(48svh, 29rem)) minmax(0, 26rem);
+    justify-content: center;
+    width: 100%;
+  }
+  #training .section-heading { margin-bottom: clamp(1rem, 3svh, 2rem); }
+  #training-demo { width: min(100%, 62rem, calc(100svh + 9rem)); margin-inline: auto; }
+}
+
+@media (max-width: 760px) {
+  #outcome-demo, #gaze, #training { padding-block: 2.75rem; }
+  .gaze-view { width: min(100%, 30rem); margin-inline: auto; }
+  .gaze-tools { margin-top: 1.2rem; }
+  .gaze-heading { margin-bottom: 1.2rem; }
+  .gaze-figure .patch-tokens { border-top: 1px solid var(--line); }
+}
+
+.trial-layout figcaption { margin-top: .45rem; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+
+@media (min-width: 900px) and (min-height: 620px) {
+  .trial-layout {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.65fr);
+    grid-template-areas: "copy cameras" "map cameras" "map results";
+    align-items: start;
+    gap: .8rem 2.25rem;
+  }
+  .trial-copy { grid-area: copy; }
+  .outcome-cameras { grid-area: cameras; }
+  .outcome-map { grid-area: map; width: min(100%, 15rem); }
+  .trial-results { grid-area: results; }
+  .trial-copy #trial-description { margin-bottom: 0; }
+  .trial-copy .trial-heading { align-items: start; }
+  .trial-results .outcome-stats { margin: 0; gap: .3rem 1rem; }
+  .trial-results .outcome-stats p { flex: 1 1 12rem; line-height: 1.4; }
+  .trial-results .outcome-key { white-space: nowrap; }
+  .gaze-moments { grid-template-columns: repeat(3, 1fr); }
+  .gaze-moments button { padding: .35rem .45rem; line-height: 1.25; }
+  .gaze-moments span { display: block; }
+  .gaze-tools .gaze-readout { margin-top: .55rem; padding-top: .55rem; }
+}
+@media (max-width: 899px), (max-height: 619px) {
+  .trial-layout { display: grid; gap: 1rem; }
+  .trial-copy #trial-description { margin-bottom: 0; }
+  .trial-results .outcome-stats { margin-top: 0; }
+  .outcome-map { max-width: 28rem; }
+}

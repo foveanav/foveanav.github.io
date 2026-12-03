@@ -57,7 +57,9 @@ URLs and hosting identifiers are not included.
 | File | Purpose |
 | --- | --- |
 | `dist/index.html` | Page structure and text |
-| `dist/styles.css` | Layout and visual style |
+| `dist/styles.css` | Base layout and component styles |
+| `dist/clarity.css` | [Clarity](https://github.com/lorenmt/clarity-template/tree/8dc732f) cover layout, local fonts, and shared scene height |
+| `dist/focus-demos.css`, `dist/focus-results.css` | Responsive layouts for the interactive demos and results |
 | `dist/app.js` | Playback controls and interactions |
 | `dist/site-data.js` | Results and future author, affiliation, code, and arXiv links |
 | `dist/assets/` | Paper, videos, posters, figures, and transcript |

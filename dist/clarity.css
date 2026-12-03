@@ -1,0 +1,97 @@
+/* Adapted from Clarity's minimal.html and its blog-title / blog-cover layout. */
+@font-face {
+  font-family: Poppins;
+  src: url("assets/fonts/poppins-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Charter;
+  src: url("assets/fonts/charter_regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --header-height: 60px;
+  --scene-height: calc(100svh - var(--header-height));
+  --display-font: Poppins, Arial, sans-serif;
+  --reading-font: Charter, Georgia, serif;
+  --ink: #252b2c;
+  --muted: #536164;
+  --line: #d5dede;
+}
+html { scroll-padding-top: var(--header-height); }
+.site-header { border: 0; box-shadow: 0 1px 0 var(--line); }
+.nav-shell { height: var(--header-height); }
+.wordmark { font-family: var(--display-font); font-weight: 400; }
+.hero.container.blog {
+  background: #edf1ee;
+  padding: clamp(36px, 6vw, 96px) 0;
+  text-align: left;
+  display: grid;
+  align-content: center;
+  min-height: var(--scene-height);
+}
+.blog-title {
+  width: min(1240px, calc(100% - 9vw));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 86px);
+}
+.blog-intro { display: flex; flex-direction: column; align-items: flex-start; }
+.blog-intro .project-name {
+  font: 400 clamp(3rem, 5.6vw, 5.7rem)/1.12 var(--display-font);
+  letter-spacing: -.065em;
+  margin-bottom: .18em;
+}
+.hero .title {
+  font: 400 clamp(1.65rem, 2.2vw, 2.3rem)/1.18 var(--reading-font);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.blog-intro .abstract {
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  margin-top: 1.3rem;
+}
+.hero .resource-links { justify-content: flex-start; gap: 8px; }
+.blog-cover img { width: 100%; height: auto; border-radius: 3px; }
+.blog-cover figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.blog-cover a { text-underline-offset: 3px; text-decoration: underline; }
+main h2, main .section-heading h2, .field-heading h2, .analysis-copy h2 {
+  font-family: var(--display-font);
+  font-weight: 400;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.section-heading > p, .outcome-intro > p, .gaze-heading > p,
+.story-heading > p, .field-heading > p, .analysis-copy > p:not(.small-note) {
+  font-family: var(--reading-font);
+}
+@media (min-width: 900px) and (min-height: 620px) {
+  html { scroll-snap-type: y proximity; }
+  .hero { scroll-snap-align: start; }
+}
+@media (max-width: 899px) {
+  .blog-title { grid-template-columns: 1fr; width: min(640px, calc(100% - 40px)); gap: 24px; }
+  .blog-intro .abstract { max-width: none; margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-snap-type: none; }
+}
+@media (max-width: 450px) {
+  .hero .resource-links { gap: 6px; }
+  .hero .button { padding-inline: 11px; }
+}

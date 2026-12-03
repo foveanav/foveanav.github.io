@@ -15,6 +15,9 @@
   <link rel="stylesheet" href="film-labels.css">
   <link rel="stylesheet" href="gaze-demo.css">
   <link rel="stylesheet" href="training-demo.css">
+  <link rel="stylesheet" href="clarity.css">
+  <link rel="stylesheet" href="focus-demos.css">
+  <link rel="stylesheet" href="focus-results.css">
   <script src="assets/gaze-lab/scenes.js" defer></script>
   <script src="assets/gaze-lab/paths.js" defer></script>
   <script src="assets/gaze-lab/model-maps.js" defer></script>
@@ -36,18 +39,25 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero wrap" id="top" aria-labelledby="project-title">
-      <div class="hero-intro">
-        <p class="project-name">FoveaNav</p>
-        <h1 id="project-title">Learning Task-Relevant Gaze<br class="desktop-break"> for Robust Visual Navigation</h1>
-        <p class="hero-detail">Which parts of a scene matter for driving? FoveaNav learns to look at the target, an obstacle in the way, or a gap the robot can pass through.</p>
-        <div class="resource-links" id="resource-links">
-          <a class="button button-dark" href="assets/paper/FoveaNav.pdf">Paper (PDF)</a>
-          <a class="button button-light" href="assets/media/overview.mp4" data-open-overview>Video <span class="button-note">3 min</span></a>
-          <a class="button button-light" href="#results">850 robot trials</a>
+    <section class="hero container blog" id="top" aria-labelledby="project-title">
+      <div class="blog-title">
+        <div class="blog-intro">
+          <p class="project-name">FoveaNav</p>
+          <h1 class="title" id="project-title">Learning Task-Relevant Gaze for Robust Visual Navigation</h1>
+          <div id="authors" class="authors" hidden></div>
+          <div id="affiliations" class="affiliations" hidden></div>
+          <p class="abstract">Which parts of a scene matter for driving? FoveaNav learns to look at the target, an obstacle in the way, or a gap the robot can pass through.</p>
+          <div class="resource-links" id="resource-links">
+            <a class="button button-dark" href="assets/paper/FoveaNav.pdf">Paper (PDF)</a>
+            <a class="button button-light" href="assets/media/overview.mp4" data-open-overview>Video <span class="button-note">3 min</span></a>
+            <a class="button button-light" href="#trial-counts">850 robot trials</a>
+          </div>
         </div>
+        <figure class="blog-cover">
+          <img src="assets/posters/forest-cover.webp" width="1120" height="747" fetchpriority="high" alt="The camera-equipped Clearpath Jackal on the grass at the forest test site.">
+          <figcaption><span>Clearpath Jackal · Forest following</span><a href="#forest">Watch the drive</a></figcaption>
+        </figure>
       </div>
-      <div id="authors" class="authors" hidden></div><div id="affiliations" class="affiliations" hidden></div>
     </section>
 
     <section class="wrap outcome-demo" id="outcome-demo" aria-labelledby="outcome-title">
@@ -62,12 +72,14 @@
         <button type="button" data-task="sign">Signs</button>
         <button type="button" data-task="screen">Screen cues</button>
       </div>
-      <div class="trial-heading">
-        <h3 id="trial-title">Can the robot get past the person?</h3>
-        <div id="trial-variants" role="group" aria-label="Choose a layout" hidden></div>
-      </div>
-      <p id="trial-description">A person stands beside a blue barrier. FoveaNav steers past the person and around the barrier. BC stops beside the person’s shoes.</p>
-      <div class="outcome-comparison">
+      <div class="trial-layout">
+        <div class="trial-copy">
+          <div class="trial-heading">
+            <h3 id="trial-title">Can the robot get past the person?</h3>
+            <div id="trial-variants" role="group" aria-label="Choose a layout" hidden></div>
+          </div>
+          <p id="trial-description">A person stands beside a blue barrier. FoveaNav steers past the person and around the barrier. BC stops beside the person’s shoes.</p>
+        </div>
         <figure class="outcome-cameras">
           <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC<small id="trial-film-ended"></small></span></div><div class="film-screen"><video id="outcome-video" controls muted playsinline preload="none" width="1280" height="532" poster="assets/trials/obstacle.webp" aria-label="FoveaNav and full-image behavior cloning on the unfamiliar obstacle course.">
             <source src="assets/trials/obstacle.mp4" type="video/mp4">
@@ -93,14 +105,16 @@
           </svg>
           <figcaption>Odometry aligned at the start of each excerpt. Forward is up.</figcaption>
         </figure>
+        <div class="trial-results">
+          <div class="outcome-stats">
+            <p id="trial-count-setting">Reported successes on the unfamiliar obstacle course</p>
+            <div><span class="outcome-key outcome-ours">FoveaNav</span><b id="trial-ours-count">9 / 10</b></div>
+            <div><span class="outcome-key outcome-bc">Full-image BC</span><b id="trial-bc-count">0 / 10</b></div>
+          </div>
+          <p class="outcome-total" id="trial-context"></p>
+          <a class="text-link" id="trial-drive-link" href="#obstacle">Watch the full driving comparison →</a>
+        </div>
       </div>
-      <div class="outcome-stats">
-        <p id="trial-count-setting">Reported successes on the unfamiliar obstacle course</p>
-        <div><span class="outcome-key outcome-ours">FoveaNav</span><b id="trial-ours-count">9 / 10</b></div>
-        <div><span class="outcome-key outcome-bc">Full-image BC</span><b id="trial-bc-count">0 / 10</b></div>
-      </div>
-      <p class="outcome-total" id="trial-context"></p>
-      <a class="text-link" id="trial-drive-link" href="#obstacle">Watch the full driving comparison →</a>
     </section>
 
     <section class="wrap gaze-section" id="gaze" aria-labelledby="gaze-title">
@@ -109,35 +123,52 @@
         <p>On this drive, the robot looks away from the bag to check a nearby cone, then looks back. Watch the shift, or choose a frame to see how gaze changes the navigator’s attention.</p>
       </div>
       <div class="gaze-figure" id="gaze-lab">
-        <div class="gaze-views" role="group" aria-label="Gaze weight display">
-          <button type="button" data-gaze-view="patch" aria-pressed="true">Patch grid</button>
-          <button type="button" data-gaze-view="smooth" aria-pressed="false">Smooth overlay</button>
+        <div class="gaze-view">
+          <div class="gaze-frame" id="gaze-input" role="group" tabindex="0" aria-label="Choose a gaze point on the camera frame" aria-describedby="gaze-key" hidden>
+            <img id="gaze-photo" src="assets/gaze-lab/redbag-047.webp" alt="The robot approaches a red bag and an orange cone." width="320" height="240">
+            <canvas id="gaze-surface" width="320" height="240" aria-hidden="true"></canvas>
+            <span id="gaze-marker" aria-hidden="true"></span>
+          </div>
+          <video id="gaze-replay-video" controls muted playsinline preload="metadata" width="640" height="480" poster="assets/gaze-lab/patch-gaze.webp" aria-label="Recorded gaze weights on the 20 by 15 camera patch grid">
+            <source src="assets/gaze-lab/patch-gaze.mp4" type="video/mp4">
+            <a href="assets/gaze-lab/patch-gaze.mp4">Watch the gaze replay</a>
+          </video>
         </div>
-        <div class="gaze-main">
-          <div class="gaze-view">
-            <div class="gaze-frame" id="gaze-input" role="group" tabindex="0" aria-label="Choose a gaze point on the camera frame" aria-describedby="gaze-key" hidden>
-              <img id="gaze-photo" src="assets/gaze-lab/redbag-047.webp" alt="The robot approaches a red bag and an orange cone." width="320" height="240">
-              <canvas id="gaze-surface" width="320" height="240" aria-hidden="true"></canvas>
-              <span id="gaze-marker" aria-hidden="true"></span>
+        <div class="gaze-tools">
+          <h3>Follow the red bag</h3>
+          <div class="gaze-views" role="group" aria-label="Gaze weight display">
+            <button type="button" data-gaze-view="patch" aria-pressed="true">Patch grid</button>
+            <button type="button" data-gaze-view="smooth" aria-pressed="false">Smooth overlay</button>
+          </div>
+          <p id="gaze-view-guide">The white square marks the selected patch. Color stays strongest where the gaze weight is highest.</p>
+          <button id="gaze-film" type="button" aria-pressed="true">Watch the sequence <span>14 s</span></button>
+          <h4>Explore a frame</h4>
+          <div class="gaze-moments" id="gaze-moments" role="group" aria-label="Select a recorded frame"></div>
+          <p class="gaze-hint">Choose a frame, then move the pointer or tap the image. Compare the patch maps as the gaze moves.</p>
+          <div class="gaze-readout" id="gaze-readout" hidden>
+            <div><strong id="gaze-mode">Recorded gaze</strong><p id="gaze-caption" aria-live="polite"></p></div>
+            <label class="gaze-layer"><input id="gaze-overlay" type="checkbox" checked> Show weights</label>
+            <button type="button" id="gaze-reset" disabled>Restore gaze</button>
+          </div>
+          <details class="gaze-path-details" id="gaze-path-details" hidden>
+            <summary>Compare path predictions for this frame</summary>
+            <div class="gaze-path-body">
+              <figure class="gaze-path">
+                <svg id="gaze-trajectory" role="img" aria-label="Two-second predictions with recorded and selected gazes, in the robot’s coordinates" viewBox="0 0 222 198">
+                  <path class="path-grid" d="M24 37h175 M24 80h175 M24 123h175 M24 166h175 M67 24v142 M110 24v142 M153 24v142"/>
+                  <text class="path-tick" x="8" y="39">.6</text><text class="path-tick" x="8" y="82">.4</text><text class="path-tick" x="8" y="125">.2</text>
+                  <text class="path-tick" x="24" y="14">Forward (m)</text>
+                  <path id="gaze-reference-line" class="route reference-route"/>
+                  <path id="gaze-model-line" class="route model-route"/>
+                  <circle id="gaze-endpoint" r="3.8"/>
+                  <circle cx="110" cy="166" r="3.4" fill="#233b43"/>
+                  <text class="path-tick" x="110" y="185" text-anchor="middle">Robot</text>
+                </svg>
+                <figcaption class="route-legend"><span>Policy gaze</span><span>Selected gaze</span></figcaption>
+              </figure>
+              <div><strong id="gaze-shift"></strong><p>Both lines come from the same model on the same camera frame, with the same gaze history. Moving the gaze changes the next two seconds of predicted motion.</p></div>
             </div>
-            <video id="gaze-replay-video" controls muted playsinline preload="metadata" width="640" height="480" poster="assets/gaze-lab/patch-gaze.webp" aria-label="Recorded gaze weights on the 20 by 15 camera patch grid">
-              <source src="assets/gaze-lab/patch-gaze.mp4" type="video/mp4">
-              <a href="assets/gaze-lab/patch-gaze.mp4">Watch the gaze replay</a>
-            </video>
-          </div>
-          <div class="gaze-tools">
-            <h3>Follow the red bag</h3>
-            <p id="gaze-view-guide">The white square marks the selected patch. Color stays strongest where the gaze weight is highest.</p>
-            <button id="gaze-film" type="button" aria-pressed="true">Watch the sequence <span>14 s</span></button>
-            <h4>Explore a frame</h4>
-            <div class="gaze-moments" id="gaze-moments" role="group" aria-label="Select a recorded frame"></div>
-            <p class="gaze-hint">Choose a frame, then move the pointer or tap the image. Watch the gaze weights and navigator attention change below.</p>
-          </div>
-        </div>
-        <div class="gaze-readout" id="gaze-readout" hidden>
-          <div><strong id="gaze-mode">Recorded gaze</strong><p id="gaze-caption" aria-live="polite"></p></div>
-          <label class="gaze-layer"><input id="gaze-overlay" type="checkbox" checked> Show weights</label>
-          <button type="button" id="gaze-reset" disabled>Restore gaze</button>
+          </details>
         </div>
         <section id="patch-tokens" class="patch-tokens" aria-labelledby="patch-tokens-title" hidden>
           <h3 id="patch-tokens-title">What reaches the navigator?</h3>
@@ -155,29 +186,12 @@
             </div></figure>
             <figure><figcaption>Navigator attention</figcaption><canvas id="token-attention" width="20" height="15" role="img" aria-label="Measured final-layer cross-attention averaged across heads and trajectory queries"></canvas></figure>
           </div>
-          <p>Each color in the DINOv3 view represents a patch embedding projected to RGB. In the middle, the dot marks the previous gaze and the square marks the selection. The navigator multiplies its visual attention by the gaze weights and renormalizes. The last panel shows its final attention averaged over four heads and 20 trajectory queries. Brighter cells carry more weight.</p>
+          <details class="patch-explanation"><summary>How to read the patch maps</summary>
+            <p>Each color in the DINOv3 view represents a patch embedding projected to RGB. In the middle, the dot marks the previous gaze and the square marks the selection. The navigator multiplies its visual attention by the gaze weights and renormalizes. The last panel shows its final attention averaged over four heads and 20 trajectory queries. Brighter cells carry more weight.</p>
+            <p class="gaze-foot">The policy’s action token uses the current scene and the recent glimpse history to select a discrete gaze move. A Gaussian spreads weight around the selected location, combining 30% of the new map with 70% of the previous one. The navigator still receives features from the full image.</p>
+          </details>
         </section>
-        <details class="gaze-path-details" id="gaze-path-details" hidden>
-          <summary>Compare path predictions for this frame</summary>
-          <div class="gaze-path-body">
-            <figure class="gaze-path">
-              <svg id="gaze-trajectory" role="img" aria-label="Two-second predictions with recorded and selected gazes, in the robot’s coordinates" viewBox="0 0 222 198">
-                <path class="path-grid" d="M24 37h175 M24 80h175 M24 123h175 M24 166h175 M67 24v142 M110 24v142 M153 24v142"/>
-                <text class="path-tick" x="8" y="39">.6</text><text class="path-tick" x="8" y="82">.4</text><text class="path-tick" x="8" y="125">.2</text>
-                <text class="path-tick" x="24" y="14">Forward (m)</text>
-                <path id="gaze-reference-line" class="route reference-route"/>
-                <path id="gaze-model-line" class="route model-route"/>
-                <circle id="gaze-endpoint" r="3.8"/>
-                <circle cx="110" cy="166" r="3.4" fill="#233b43"/>
-                <text class="path-tick" x="110" y="185" text-anchor="middle">Robot</text>
-              </svg>
-              <figcaption class="route-legend"><span>Policy gaze</span><span>Selected gaze</span></figcaption>
-            </figure>
-            <div><strong id="gaze-shift"></strong><p>Both lines come from the same model on the same camera frame, with the same gaze history. Moving the gaze changes the next two seconds of predicted motion.</p></div>
-          </div>
-        </details>
       </div>
-      <p class="gaze-foot">The policy’s action token uses the current scene and the recent glimpse history to select a discrete gaze move. A Gaussian spreads weight around the selected location, combining 30% of the new map with 70% of the previous one. The navigator still receives features from the full image.</p>
       <p class="visually-hidden" id="gaze-key">Use the arrow keys to move the gaze. Press Home to restore the recorded gaze.</p>
       <noscript><p>Enable JavaScript to explore the gaze weights, or <a href="#redbag">watch the recorded red-bag demonstration</a>.</p></noscript>
     </section>
@@ -188,27 +202,32 @@
     </section>
 
     <section class="section section-tint" id="results" aria-labelledby="results-title"><div class="wrap">
-      <div class="section-heading"><h2 id="results-title">Real-robot results</h2><p>We test whether the robot completes each task when the scene differs from training. These out-of-distribution (OOD) conditions include distractors, new obstacles, and changed signs or backgrounds. FoveaNav achieves 90–100% success across the four tasks below; BC achieves 0–38%.</p></div>
-      <figure class="hero-media">
-        <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="teaser-video" controls muted loop playsinline preload="metadata" width="1280" height="532" poster="assets/posters/teaser.webp" aria-label="Onboard and overhead comparisons from five navigation tasks. FoveaNav on the left and full-image BC on the right.">
-          <source src="assets/media/teaser.mp4" type="video/mp4">
-          <a href="assets/media/teaser.mp4">Watch the short introduction.</a>
-        </video></div></div>
-        <figcaption><span><strong id="teaser-chapter">Obstacle avoidance</strong><span id="teaser-cue">Compare the robots as they pass the barrier.</span> <a href="#outcome-demo">Explore the individual trials and their paths.</a></span><button id="teaser-toggle" type="button" aria-controls="teaser-video">Play preview</button></figcaption>
-      </figure>
-      <div class="results-grid"><div class="ood-results"><div class="results-heading"><span>Success rate in changed scenes (OOD)</span><div class="legend"><span class="ours">FoveaNav</span><span class="baseline">BC</span></div></div><div id="results-chart" class="results-chart" role="list" aria-label="Success rates for the four OOD tasks"></div><div class="chart-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div></div>
-      <aside class="id-results" aria-labelledby="id-results-title"><h3 id="id-results-title">Screen-cue navigation</h3><p>This task is evaluated in a familiar box arrangement: an in-distribution (ID) setting.</p><div class="task-stat" data-task="screen"></div><p class="small-note"><a href="#screen">Watch the screen-cue task ↗</a></p></aside></div>
-      <p class="small-note">Each task uses a separately trained model. Success rates use all trials in each setting; videos show selected examples. Results are from Table I of the paper.</p>
-      <details class="results-details"><summary>All results and trial counts</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Complete evaluation results"><table><caption>Closed-loop success rates (%). n denotes trials per method.</caption><thead><tr><th scope="col">Task</th><th scope="col">Setting</th><th scope="col">n</th><th scope="col">FoveaNav</th><th scope="col">BC</th></tr></thead><tbody id="results-table"></tbody></table></div></details>
-      <p class="evaluation-note"><strong>850 real-robot trials across five tasks.</strong> 425 trials per method.</p>
-      <nav class="task-index" aria-label="Explore all five tasks">
-        <a href="#forest">Forest following</a>
-        <a href="#redbag">Red-bag following</a>
-        <a href="#obstacle">Obstacle avoidance</a>
-        <a href="#sign">Sign navigation</a>
-        <a href="#screen">Screen instructions</a>
-      </nav>
-      <noscript><p>See <a href="assets/paper/FoveaNav.pdf">Table I of the paper</a> for the complete results.</p></noscript>
+      <div class="results-overview">
+        <div class="section-heading"><h2 id="results-title">Real-robot results</h2><p>We test whether the robot completes each task when the scene differs from training. These out-of-distribution (OOD) conditions include distractors, new obstacles, and changed signs or backgrounds. FoveaNav achieves 90–100% success across the four tasks below; BC achieves 0–38%.</p></div>
+        <figure class="hero-media">
+          <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="teaser-video" controls muted loop playsinline preload="metadata" width="1280" height="532" poster="assets/posters/teaser.webp" aria-label="Onboard and overhead comparisons from five navigation tasks. FoveaNav on the left and full-image BC on the right.">
+            <source src="assets/media/teaser.mp4" type="video/mp4">
+            <a href="assets/media/teaser.mp4">Watch the short introduction.</a>
+          </video></div></div>
+          <figcaption><span><strong id="teaser-chapter">Obstacle avoidance</strong><span id="teaser-cue">Compare the robots as they pass the barrier.</span> <a href="#outcome-demo">Explore the individual trials and their paths.</a></span><button id="teaser-toggle" type="button" aria-controls="teaser-video">Play preview</button></figcaption>
+        </figure>
+      </div>
+      <div class="results-counts" id="trial-counts">
+        <h3>850 real-robot trials across five tasks</h3>
+        <p class="evaluation-note">425 trials per method.</p>
+        <div class="results-grid"><div class="ood-results"><div class="results-heading"><span>Success rate in changed scenes (OOD)</span><div class="legend"><span class="ours">FoveaNav</span><span class="baseline">BC</span></div></div><div id="results-chart" class="results-chart" role="list" aria-label="Success rates for the four OOD tasks"></div><div class="chart-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div></div>
+        <aside class="id-results" aria-labelledby="id-results-title"><h3 id="id-results-title">Screen-cue navigation</h3><p>This task is evaluated in a familiar box arrangement: an in-distribution (ID) setting.</p><div class="task-stat" data-task="screen"></div><p class="small-note"><a href="#screen">Watch the screen-cue task ↗</a></p></aside></div>
+        <p class="small-note">Each task uses a separately trained model. Success rates use all trials in each setting; videos show selected examples. Results are from Table I of the paper.</p>
+        <details class="results-details"><summary>All results and trial counts</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Complete evaluation results"><table><caption>Closed-loop success rates (%). n denotes trials per method.</caption><thead><tr><th scope="col">Task</th><th scope="col">Setting</th><th scope="col">n</th><th scope="col">FoveaNav</th><th scope="col">BC</th></tr></thead><tbody id="results-table"></tbody></table></div></details>
+        <nav class="task-index" aria-label="Explore all five tasks">
+          <a href="#forest">Forest following</a>
+          <a href="#redbag">Red-bag following</a>
+          <a href="#obstacle">Obstacle avoidance</a>
+          <a href="#sign">Sign navigation</a>
+          <a href="#screen">Screen instructions</a>
+        </nav>
+        <noscript><p>See <a href="assets/paper/FoveaNav.pdf">Table I of the paper</a> for the complete results.</p></noscript>
+      </div>
     </div></section>
 
     <section id="field" class="section field-section" aria-labelledby="field-title">
@@ -223,45 +242,55 @@
 
     <section id="stories" class="section section-tint" aria-labelledby="stories-title">
       <div class="wrap">
-        <div class="section-heading"><h2 id="stories-title">Robot demonstrations</h2><p>Ride along with each robot, then look below its camera to see the same drive from outside. Each column is a separate trial played at real speed.</p>
-          <div class="drive-legend"><span><i class="path-key ours" aria-hidden="true"></i> FoveaNav prediction</span><span><i class="path-key bc" aria-hidden="true"></i> BC prediction</span><span><i class="patch-key" aria-hidden="true"></i> Peak gaze patch on replay</span></div>
-          <p class="small-note">The lines are the robot’s logged path predictions. White corners mark the strongest gaze patch when the onboard images are replayed through FoveaNav. <a href="#visual-evidence">Compare gaze, attention and occlusion.</a></p>
-        </div>
         <article class="story drive" id="forest" aria-labelledby="forest-title">
-          <div class="story-heading"><h3 id="forest-title">Forest following</h3><p>A second person in a green vest crosses the trail. FoveaNav keeps following the original walker. BC turns toward the vest.</p></div>
-          <div class="task-stat story-result" data-task="forest"></div>
+          <div class="story-copy">
+            <div class="section-heading"><h2 id="stories-title">Robot demonstrations</h2><p>Ride along with each robot, then look below its camera to see the same drive from outside. Each column is a separate trial played at real speed.</p>
+              <div class="drive-legend"><span><i class="path-key ours" aria-hidden="true"></i> FoveaNav prediction</span><span><i class="path-key bc" aria-hidden="true"></i> BC prediction</span><span><i class="patch-key" aria-hidden="true"></i> Peak gaze patch on replay</span></div>
+              <details class="drive-key"><summary>How to read the overlays</summary><p class="small-note">The lines are the robot’s logged path predictions. White corners mark the strongest gaze patch when the onboard images are replayed through FoveaNav. <a href="#visual-evidence">Compare gaze, attention and occlusion.</a></p></details>
+            </div>
+            <div class="story-heading"><h3 id="forest-title">Forest following</h3><p>A second person in a green vest crosses the trail. FoveaNav keeps following the original walker. BC turns toward the vest.</p></div>
+            <div class="task-stat story-result" data-task="forest"></div>
+          </div>
           <div class="player-shell">
             <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="forest-video" controls muted playsinline preload="none" width="1280" height="928" poster="assets/posters/forest-drive.webp" aria-label="Forest following. FoveaNav on the left and full-image BC on the right."><source src="assets/media/forest-drive.mp4" type="video/mp4"><a href="assets/media/forest-drive.mp4">Watch the forest following comparison.</a></video><span class="external-label" aria-hidden="true">External camera</span></div></div>
             <div class="moment-links" aria-label="Forest following video moments"><span>Pause at</span><button type="button" data-seek-player="forest-video" data-time="2.5">Second person enters <span>0:02.5</span></button><button type="button" data-seek-player="forest-video" data-time="8.4">BC turns toward the vest <span>0:08.4</span></button><button type="button" data-seek-player="forest-video" data-time="12.1">Two different targets <span>0:12.1</span></button></div>
           </div>
         </article>
         <article class="story drive" id="redbag" aria-labelledby="redbag-title">
-          <div class="story-heading"><h3 id="redbag-title">Red-bag following</h3><p>The person carrying the bag walks past a red cart. FoveaNav steers around the cart. BC drives toward it. This trial has onboard footage only.</p></div>
-          <div class="task-stat story-result" data-task="redbag"></div>
+          <div class="story-copy">
+            <div class="story-heading"><h3 id="redbag-title">Red-bag following</h3><p>The person carrying the bag walks past a red cart. FoveaNav steers around the cart. BC drives toward it. This trial has onboard footage only.</p></div>
+            <div class="task-stat story-result" data-task="redbag"></div>
+          </div>
           <div class="player-shell">
             <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="redbag-video" controls muted playsinline preload="none" width="1280" height="532" poster="assets/posters/redbag-drive.webp" aria-label="Red-bag following. FoveaNav on the left and full-image BC on the right."><source src="assets/media/redbag-drive.mp4" type="video/mp4"><a href="assets/media/redbag-drive.mp4">Watch the red-bag following comparison.</a></video></div></div>
             <div class="moment-links" aria-label="Red-bag following video moments"><span>Pause at</span><button type="button" data-seek-player="redbag-video" data-time="8">Approach the cart <span>0:08</span></button><button type="button" data-seek-player="redbag-video" data-time="10">Gaze on the cart <span>0:10</span></button><button type="button" data-seek-player="redbag-video" data-time="17.2">Bag or cart? <span>0:17.2</span></button></div>
           </div>
         </article>
         <article class="story drive" id="obstacle" aria-labelledby="obstacle-title">
-          <div class="story-heading"><h3 id="obstacle-title">Obstacle avoidance</h3><p>A person stands on the course before a blue barrier. FoveaNav passes the person and steers around the barrier. BC stops at the person’s shoes.</p></div>
-          <div class="task-stat story-result" data-task="obstacle"></div>
+          <div class="story-copy">
+            <div class="story-heading"><h3 id="obstacle-title">Obstacle avoidance</h3><p>A person stands on the course before a blue barrier. FoveaNav passes the person and steers around the barrier. BC stops at the person’s shoes.</p></div>
+            <div class="task-stat story-result" data-task="obstacle"></div>
+          </div>
           <div class="player-shell">
             <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="obstacle-video" controls muted playsinline preload="none" width="1280" height="928" poster="assets/posters/obstacle-drive.webp" aria-label="Obstacle avoidance. FoveaNav on the left and full-image BC on the right."><source src="assets/media/obstacle-drive.mp4" type="video/mp4"><a href="assets/media/obstacle-drive.mp4">Watch the obstacle avoidance comparison.</a></video><span class="external-label" aria-hidden="true">External camera</span></div></div>
             <div class="moment-links" aria-label="Obstacle avoidance video moments"><span>Pause at</span><button type="button" data-seek-player="obstacle-video" data-time="3.4">Approach the person <span>0:03.4</span></button><button type="button" data-seek-player="obstacle-video" data-time="7.1">At the shoes <span>0:07.1</span></button><button type="button" data-seek-player="obstacle-video" data-time="8.8">Beyond the person <span>0:08.8</span></button></div>
           </div>
         </article>
         <article class="story drive" id="sign" aria-labelledby="sign-title">
-          <div class="story-heading" id="more-tasks"><h3 id="sign-title">Sign-guided navigation</h3><p>Both robots follow the first arrow left. The second arrow points right. Watch the overhead view as FoveaNav turns right and BC turns left. The onboard views are cropped above the signs.</p></div>
-          <div class="task-stat story-result" data-task="sign"></div>
+          <div class="story-copy">
+            <div class="story-heading" id="more-tasks"><h3 id="sign-title">Sign-guided navigation</h3><p>Both robots follow the first arrow left. The second arrow points right. Watch the overhead view as FoveaNav turns right and BC turns left. The onboard views are cropped above the signs.</p></div>
+            <div class="task-stat story-result" data-task="sign"></div>
+          </div>
           <div class="player-shell">
             <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="sign-video" controls muted playsinline preload="none" width="1280" height="800" poster="assets/posters/sign-drive.webp" aria-label="Sign-guided navigation. FoveaNav on the left and full-image BC on the right."><source src="assets/media/sign-drive.mp4" type="video/mp4"><a href="assets/media/sign-drive.mp4">Watch the sign-guided navigation comparison.</a></video><span class="external-label" aria-hidden="true">External camera</span></div></div>
             <div class="moment-links" aria-label="Sign-guided navigation video moments"><span>Pause at</span><button type="button" data-seek-player="sign-video" data-time="3.8">Both follow the first arrow <span>0:03.8</span></button><button type="button" data-seek-player="sign-video" data-time="10.3">Opposite turns <span>0:10.3</span></button></div>
           </div>
         </article>
         <article class="story drive" id="screen" aria-labelledby="screen-title">
-          <div class="story-heading"><h3 id="screen-title">Screen-cue navigation</h3><p>The black screen cues the black box in this trial. From the external view, watch FoveaNav approach the black box while BC heads toward the blue one.</p></div>
-          <div class="task-stat story-result" data-task="screen"></div>
+          <div class="story-copy">
+            <div class="story-heading"><h3 id="screen-title">Screen-cue navigation</h3><p>The black screen cues the black box in this trial. From the external view, watch FoveaNav approach the black box while BC heads toward the blue one.</p></div>
+            <div class="task-stat story-result" data-task="screen"></div>
+          </div>
           <div class="player-shell">
             <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="screen-video" controls muted playsinline preload="none" width="1280" height="1048" poster="assets/posters/screen-drive.webp" aria-label="Screen-cue navigation. FoveaNav on the left and full-image BC on the right."><source src="assets/media/screen-drive.mp4" type="video/mp4"><a href="assets/media/screen-drive.mp4">Watch the screen-cue navigation comparison.</a></video><span class="external-label" aria-hidden="true">External camera</span></div></div>
             <div class="moment-links" aria-label="Screen-cue navigation video moments"><span>Pause at</span><button type="button" data-seek-player="screen-video" data-time="0.3">Screen cue <span>0:00.3</span></button><button type="button" data-seek-player="screen-video" data-time="2.8">BC veers left <span>0:02.8</span></button><button type="button" data-seek-player="screen-video" data-time="5.2">Black or blue? <span>0:05.2</span></button></div>
@@ -271,33 +300,39 @@
     </section>
 
     <section class="section wrap" id="visual-evidence" aria-labelledby="evidence-title">
-      <div class="section-heading"><h2 id="evidence-title">Which image regions guide the robot?</h2><p>Both models see the same recorded frame. Gaze shows where FoveaNav looks. Attention shows which patches the navigator weights. Occlusion shows where hiding a patch changes the predicted path.</p></div>
-      <div class="view-buttons evidence-picker" role="group" aria-label="Choose a recorded scene" hidden><button type="button" aria-controls="maps-bag" aria-pressed="true">Red bag among red objects</button><button type="button" aria-controls="maps-barrier" aria-pressed="false">The edge of a blue barrier</button></div>
-      <article class="evidence-scene" id="maps-bag"><h3>Red bag among red objects</h3><p>The person holds the bag near the doorway. FoveaNav’s attention falls on the bag. BC also gives weight to the red objects on the left.</p>
-        <div class="evidence-row"><h4 class="evidence-ours">FoveaNav</h4><div class="evidence-tiles">
-          <figure><a href="assets/evidence/bag-ours-input.webp" data-open-figure data-figure-title="Red bag among red objects · FoveaNav · Gaussian gaze" aria-label="Enlarge Red bag among red objects · FoveaNav · Gaussian gaze"><img src="assets/evidence/bag-ours-input.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · FoveaNav · Gaussian gaze"></a><figcaption>Gaussian gaze</figcaption></figure>
-          <figure><a href="assets/evidence/bag-ours-attention.webp" data-open-figure data-figure-title="Red bag among red objects · FoveaNav · Attention" aria-label="Enlarge Red bag among red objects · FoveaNav · Attention"><img src="assets/evidence/bag-ours-attention.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · FoveaNav · Attention"></a><figcaption>Attention</figcaption></figure>
-          <figure><a href="assets/evidence/bag-ours-occlusion.webp" data-open-figure data-figure-title="Red bag among red objects · FoveaNav · Occlusion sensitivity" aria-label="Enlarge Red bag among red objects · FoveaNav · Occlusion sensitivity"><img src="assets/evidence/bag-ours-occlusion.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · FoveaNav · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
-        </div></div>
-        <div class="evidence-row"><h4 class="evidence-bc">Full-image BC</h4><div class="evidence-tiles">
-          <figure><a href="assets/evidence/bag-bc-input.webp" data-open-figure data-figure-title="Red bag among red objects · Full-image BC · Camera input" aria-label="Enlarge Red bag among red objects · Full-image BC · Camera input"><img src="assets/evidence/bag-bc-input.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · Full-image BC · Camera input"></a><figcaption>Camera input</figcaption></figure>
-          <figure><a href="assets/evidence/bag-bc-attention.webp" data-open-figure data-figure-title="Red bag among red objects · Full-image BC · Attention" aria-label="Enlarge Red bag among red objects · Full-image BC · Attention"><img src="assets/evidence/bag-bc-attention.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · Full-image BC · Attention"></a><figcaption>Attention</figcaption></figure>
-          <figure><a href="assets/evidence/bag-bc-occlusion.webp" data-open-figure data-figure-title="Red bag among red objects · Full-image BC · Occlusion sensitivity" aria-label="Enlarge Red bag among red objects · Full-image BC · Occlusion sensitivity"><img src="assets/evidence/bag-bc-occlusion.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · Full-image BC · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
-        </div></div>
-      </article>
-      <article class="evidence-scene" id="maps-barrier"><h3>The edge of a blue barrier</h3><p>FoveaNav’s attention follows the right edge of the barrier. Hiding that edge changes its predicted path. BC’s attention extends farther onto the open floor.</p>
-        <div class="evidence-row"><h4 class="evidence-ours">FoveaNav</h4><div class="evidence-tiles">
-          <figure><a href="assets/evidence/barrier-ours-input.webp" data-open-figure data-figure-title="The edge of a blue barrier · FoveaNav · Gaussian gaze" aria-label="Enlarge The edge of a blue barrier · FoveaNav · Gaussian gaze"><img src="assets/evidence/barrier-ours-input.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · FoveaNav · Gaussian gaze"></a><figcaption>Gaussian gaze</figcaption></figure>
-          <figure><a href="assets/evidence/barrier-ours-attention.webp" data-open-figure data-figure-title="The edge of a blue barrier · FoveaNav · Attention" aria-label="Enlarge The edge of a blue barrier · FoveaNav · Attention"><img src="assets/evidence/barrier-ours-attention.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · FoveaNav · Attention"></a><figcaption>Attention</figcaption></figure>
-          <figure><a href="assets/evidence/barrier-ours-occlusion.webp" data-open-figure data-figure-title="The edge of a blue barrier · FoveaNav · Occlusion sensitivity" aria-label="Enlarge The edge of a blue barrier · FoveaNav · Occlusion sensitivity"><img src="assets/evidence/barrier-ours-occlusion.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · FoveaNav · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
-        </div></div>
-        <div class="evidence-row"><h4 class="evidence-bc">Full-image BC</h4><div class="evidence-tiles">
-          <figure><a href="assets/evidence/barrier-bc-input.webp" data-open-figure data-figure-title="The edge of a blue barrier · Full-image BC · Camera input" aria-label="Enlarge The edge of a blue barrier · Full-image BC · Camera input"><img src="assets/evidence/barrier-bc-input.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · Full-image BC · Camera input"></a><figcaption>Camera input</figcaption></figure>
-          <figure><a href="assets/evidence/barrier-bc-attention.webp" data-open-figure data-figure-title="The edge of a blue barrier · Full-image BC · Attention" aria-label="Enlarge The edge of a blue barrier · Full-image BC · Attention"><img src="assets/evidence/barrier-bc-attention.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · Full-image BC · Attention"></a><figcaption>Attention</figcaption></figure>
-          <figure><a href="assets/evidence/barrier-bc-occlusion.webp" data-open-figure data-figure-title="The edge of a blue barrier · Full-image BC · Occlusion sensitivity" aria-label="Enlarge The edge of a blue barrier · Full-image BC · Occlusion sensitivity"><img src="assets/evidence/barrier-bc-occlusion.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · Full-image BC · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
-        </div></div>
-      </article>
-      <p class="small-note">Brighter areas show a stronger response within each map.</p>
+      <div class="evidence-layout">
+        <div class="evidence-intro">
+          <div class="section-heading"><h2 id="evidence-title">Which image regions guide the robot?</h2><p>Both models see the same recorded frame. Gaze shows where FoveaNav looks. Attention shows which patches the navigator weights. Occlusion shows where hiding a patch changes the predicted path.</p></div>
+          <div class="view-buttons evidence-picker" role="group" aria-label="Choose a recorded scene" hidden><button type="button" aria-controls="maps-bag" aria-pressed="true">Red bag among red objects</button><button type="button" aria-controls="maps-barrier" aria-pressed="false">The edge of a blue barrier</button></div>
+          <p class="small-note">Brighter areas show a stronger response within each map.</p>
+        </div>
+        <div>
+          <article class="evidence-scene" id="maps-bag"><h3>Red bag among red objects</h3><p>The person holds the bag near the doorway. FoveaNav’s attention falls on the bag. BC also gives weight to the red objects on the left.</p>
+            <div class="evidence-row"><h4 class="evidence-ours">FoveaNav</h4><div class="evidence-tiles">
+              <figure><a href="assets/evidence/bag-ours-input.webp" data-open-figure data-figure-title="Red bag among red objects · FoveaNav · Gaussian gaze" aria-label="Enlarge Red bag among red objects · FoveaNav · Gaussian gaze"><img src="assets/evidence/bag-ours-input.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · FoveaNav · Gaussian gaze"></a><figcaption>Gaussian gaze</figcaption></figure>
+              <figure><a href="assets/evidence/bag-ours-attention.webp" data-open-figure data-figure-title="Red bag among red objects · FoveaNav · Attention" aria-label="Enlarge Red bag among red objects · FoveaNav · Attention"><img src="assets/evidence/bag-ours-attention.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · FoveaNav · Attention"></a><figcaption>Attention</figcaption></figure>
+              <figure><a href="assets/evidence/bag-ours-occlusion.webp" data-open-figure data-figure-title="Red bag among red objects · FoveaNav · Occlusion sensitivity" aria-label="Enlarge Red bag among red objects · FoveaNav · Occlusion sensitivity"><img src="assets/evidence/bag-ours-occlusion.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · FoveaNav · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
+            </div></div>
+            <div class="evidence-row"><h4 class="evidence-bc">Full-image BC</h4><div class="evidence-tiles">
+              <figure><a href="assets/evidence/bag-bc-input.webp" data-open-figure data-figure-title="Red bag among red objects · Full-image BC · Camera input" aria-label="Enlarge Red bag among red objects · Full-image BC · Camera input"><img src="assets/evidence/bag-bc-input.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · Full-image BC · Camera input"></a><figcaption>Camera input</figcaption></figure>
+              <figure><a href="assets/evidence/bag-bc-attention.webp" data-open-figure data-figure-title="Red bag among red objects · Full-image BC · Attention" aria-label="Enlarge Red bag among red objects · Full-image BC · Attention"><img src="assets/evidence/bag-bc-attention.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · Full-image BC · Attention"></a><figcaption>Attention</figcaption></figure>
+              <figure><a href="assets/evidence/bag-bc-occlusion.webp" data-open-figure data-figure-title="Red bag among red objects · Full-image BC · Occlusion sensitivity" aria-label="Enlarge Red bag among red objects · Full-image BC · Occlusion sensitivity"><img src="assets/evidence/bag-bc-occlusion.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · Full-image BC · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
+            </div></div>
+          </article>
+          <article class="evidence-scene" id="maps-barrier"><h3>The edge of a blue barrier</h3><p>FoveaNav’s attention follows the right edge of the barrier. Hiding that edge changes its predicted path. BC’s attention extends farther onto the open floor.</p>
+            <div class="evidence-row"><h4 class="evidence-ours">FoveaNav</h4><div class="evidence-tiles">
+              <figure><a href="assets/evidence/barrier-ours-input.webp" data-open-figure data-figure-title="The edge of a blue barrier · FoveaNav · Gaussian gaze" aria-label="Enlarge The edge of a blue barrier · FoveaNav · Gaussian gaze"><img src="assets/evidence/barrier-ours-input.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · FoveaNav · Gaussian gaze"></a><figcaption>Gaussian gaze</figcaption></figure>
+              <figure><a href="assets/evidence/barrier-ours-attention.webp" data-open-figure data-figure-title="The edge of a blue barrier · FoveaNav · Attention" aria-label="Enlarge The edge of a blue barrier · FoveaNav · Attention"><img src="assets/evidence/barrier-ours-attention.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · FoveaNav · Attention"></a><figcaption>Attention</figcaption></figure>
+              <figure><a href="assets/evidence/barrier-ours-occlusion.webp" data-open-figure data-figure-title="The edge of a blue barrier · FoveaNav · Occlusion sensitivity" aria-label="Enlarge The edge of a blue barrier · FoveaNav · Occlusion sensitivity"><img src="assets/evidence/barrier-ours-occlusion.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · FoveaNav · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
+            </div></div>
+            <div class="evidence-row"><h4 class="evidence-bc">Full-image BC</h4><div class="evidence-tiles">
+              <figure><a href="assets/evidence/barrier-bc-input.webp" data-open-figure data-figure-title="The edge of a blue barrier · Full-image BC · Camera input" aria-label="Enlarge The edge of a blue barrier · Full-image BC · Camera input"><img src="assets/evidence/barrier-bc-input.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · Full-image BC · Camera input"></a><figcaption>Camera input</figcaption></figure>
+              <figure><a href="assets/evidence/barrier-bc-attention.webp" data-open-figure data-figure-title="The edge of a blue barrier · Full-image BC · Attention" aria-label="Enlarge The edge of a blue barrier · Full-image BC · Attention"><img src="assets/evidence/barrier-bc-attention.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · Full-image BC · Attention"></a><figcaption>Attention</figcaption></figure>
+              <figure><a href="assets/evidence/barrier-bc-occlusion.webp" data-open-figure data-figure-title="The edge of a blue barrier · Full-image BC · Occlusion sensitivity" aria-label="Enlarge The edge of a blue barrier · Full-image BC · Occlusion sensitivity"><img src="assets/evidence/barrier-bc-occlusion.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · Full-image BC · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
+            </div></div>
+          </article>
+        </div>
+      </div>
       <details class="inspect"><summary>See gaze move from an obstacle to a gap</summary><figure class="transition-figure"><a href="assets/figures/fig13_saccade.webp" data-open-figure data-figure-title="Gaze during obstacle avoidance"><img src="assets/figures/fig13_saccade.webp" width="1202" height="452" loading="lazy" alt="A sequence of camera frames and their gaze weights as gaze moves from an obstacle to a gap."></a><figcaption>With temporal smoothing, some weight stays near the obstacle as gaze shifts toward free space (Fig. 13).</figcaption></figure></details>
     </section>
 
@@ -312,6 +347,6 @@
   </main>
   <dialog id="overview-dialog" aria-labelledby="overview-title"><div class="dialog-heading"><h2 id="overview-title">FoveaNav · full video</h2><button type="button" id="close-overview" aria-label="Close full video">✕</button></div><video id="overview-video" controls playsinline preload="none" width="1280" height="720" poster="assets/posters/overview.webp" aria-label="Narrated overview of FoveaNav and all five robot tasks"><source data-src="assets/media/overview.mp4" type="video/mp4"><a href="assets/media/overview.mp4">Download the full video.</a></video><div class="dialog-footer"><span>3-minute narrated overview</span><a href="assets/media/narration.txt">Read the transcript</a></div></dialog>
   <dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-heading"><h2 id="figure-title">Figure</h2><button type="button" id="close-figure" aria-label="Close enlarged figure">✕</button></div><img id="figure-image" alt=""><div class="dialog-footer"><span>Press Esc to close</span><a id="figure-original" href="assets/figures/fig2_foveanav.webp" target="_blank" rel="noopener">Open original image ↗</a></div></dialog>
-  <footer class="footer"><div class="wrap footer-content"><a class="wordmark" href="#top">FoveaNav</a><p>Learning Task-Relevant Gaze for Robust Visual Navigation</p><a href="assets/paper/FoveaNav.pdf">Paper</a></div></footer>
+  <footer class="footer"><div class="wrap footer-content"><a class="wordmark" href="#top">FoveaNav</a><p>Page adapted from <a href="https://github.com/lorenmt/clarity-template">Clarity</a> by Shikun Liu</p><a href="assets/paper/FoveaNav.pdf">Paper</a></div></footer>
 </body>
 </html>
