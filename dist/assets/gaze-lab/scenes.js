@@ -3,6 +3,8 @@ window.FOVEANAV_SCENES = [
   {
     src: "assets/gaze-lab/redbag-047.webp",
     frame: 47,
+    previousCenter: [14, 3],
+    step: "Its center stays on the same patch here.",
     time: 4.7,
     task: "Red-bag following",
     label: "Follow the bag",
@@ -48,6 +50,8 @@ window.FOVEANAV_SCENES = [
   {
     src: "assets/gaze-lab/redbag-096.webp",
     frame: 96,
+    previousCenter: [8, 6],
+    step: "The center moves two patches right and two up.",
     time: 9.6,
     task: "Red-bag following",
     label: "Check the cone",
@@ -93,6 +97,8 @@ window.FOVEANAV_SCENES = [
   {
     src: "assets/gaze-lab/redbag-172.webp",
     frame: 172,
+    previousCenter: [10, 8],
+    step: "The center moves four patches right and four up.",
     time: 17.2,
     task: "Red-bag following",
     label: "Return to the bag",

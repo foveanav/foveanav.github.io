@@ -51,12 +51,12 @@
 }
 .train-gaze {
   position: absolute;
-  width: 8%;
+  width: 5%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
+  border-radius: 1px;
   border: 2px solid white;
-  box-shadow: inset 0 0 0 1px #193937, 0 0 0 1px #193937, 0 0 0 7px #f8e7a344;
+  box-shadow: inset 0 0 0 1px #193937, 0 0 0 1px #193937;
 }
 .train-paths svg { display: block; width: 100%; height: auto; background: #fff; border-radius: 3px; }
 .train-paths svg text { fill: #354c48; font: 14px Arial,sans-serif; }

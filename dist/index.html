@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="training-demo.css">
   <script src="assets/gaze-lab/scenes.js" defer></script>
   <script src="assets/gaze-lab/paths.js" defer></script>
+  <script src="assets/gaze-lab/model-maps.js" defer></script>
+  <script src="assets/gaze-lab/token-film.js" defer></script>
   <script src="gaze-demo.js" defer></script>
   <script src="training-demo.js" defer></script>
   <script src="site-data.js" defer></script>
@@ -103,9 +105,13 @@
     <section class="wrap gaze-section" id="gaze" aria-labelledby="gaze-title">
       <div class="gaze-heading">
         <h2 id="gaze-title">Where should the robot look?</h2>
-        <p>On this drive, the robot looks away from the bag to check a nearby cone, then looks back. Watch the shift or choose a frame to explore.</p>
+        <p>On this drive, the robot looks away from the bag to check a nearby cone, then looks back. Watch the shift, or choose a frame to see how gaze changes the navigator’s attention.</p>
       </div>
       <div class="gaze-figure" id="gaze-lab">
+        <div class="gaze-views" role="group" aria-label="Gaze weight display">
+          <button type="button" data-gaze-view="patch" aria-pressed="true">Patch grid</button>
+          <button type="button" data-gaze-view="smooth" aria-pressed="false">Smooth overlay</button>
+        </div>
         <div class="gaze-main">
           <div class="gaze-view">
             <div class="gaze-frame" id="gaze-input" role="group" tabindex="0" aria-label="Choose a gaze point on the camera frame" aria-describedby="gaze-key" hidden>
@@ -113,18 +119,18 @@
               <canvas id="gaze-surface" width="320" height="240" aria-hidden="true"></canvas>
               <span id="gaze-marker" aria-hidden="true"></span>
             </div>
-            <video id="gaze-replay-video" controls muted playsinline preload="metadata" width="640" height="480" poster="assets/gaze-lab/replay-poster.webp" aria-label="Gaze weights over the recorded camera view, from 4 to 18 seconds">
-              <source src="assets/gaze-lab/recorded-gaze.mp4" type="video/mp4">
-              <a href="assets/gaze-lab/recorded-gaze.mp4">Watch the gaze replay</a>
+            <video id="gaze-replay-video" controls muted playsinline preload="metadata" width="640" height="480" poster="assets/gaze-lab/patch-gaze.webp" aria-label="Recorded gaze weights on the 20 by 15 camera patch grid">
+              <source src="assets/gaze-lab/patch-gaze.mp4" type="video/mp4">
+              <a href="assets/gaze-lab/patch-gaze.mp4">Watch the gaze replay</a>
             </video>
           </div>
           <div class="gaze-tools">
             <h3>Follow the red bag</h3>
-            <p>The white ring marks the gaze point. More heavily weighted regions stay colorful and sharp. The gold outline marks the edge of the highlighted region.</p>
+            <p id="gaze-view-guide">The white square marks the selected patch. Color stays strongest where the gaze weight is highest.</p>
             <button id="gaze-film" type="button" aria-pressed="true">Watch the sequence <span>14 s</span></button>
             <h4>Explore a frame</h4>
             <div class="gaze-moments" id="gaze-moments" role="group" aria-label="Select a recorded frame"></div>
-            <p class="gaze-hint">Move over a frame or tap it to try your own gaze.</p>
+            <p class="gaze-hint">Choose a frame, then move the pointer or tap the image. Watch the gaze weights and navigator attention change below.</p>
           </div>
         </div>
         <div class="gaze-readout" id="gaze-readout" hidden>
@@ -132,6 +138,24 @@
           <label class="gaze-layer"><input id="gaze-overlay" type="checkbox" checked> Show weights</label>
           <button type="button" id="gaze-reset" disabled>Restore gaze</button>
         </div>
+        <section id="patch-tokens" class="patch-tokens" aria-labelledby="patch-tokens-title" hidden>
+          <h3 id="patch-tokens-title">What reaches the navigator?</h3>
+          <div class="token-maps">
+            <figure><figcaption>DINO patch tokens</figcaption><div class="token-field">
+              <canvas id="token-embeddings" width="20" height="15" role="img" aria-label="Three principal components of the DINOv3 patch embeddings"></canvas>
+              <svg class="token-step" viewBox="0 0 320 240" aria-hidden="true"><rect id="token-feature-choice" width="14" height="14"/></svg>
+            </div></figure>
+            <figure><figcaption>Gaze weights</figcaption><div class="token-field">
+              <canvas id="token-prior" width="20" height="15" role="img" aria-label="Smoothed Gaussian weight for each patch"></canvas>
+              <svg class="token-step" viewBox="0 0 320 240" aria-hidden="true">
+                <g id="token-move"><line/><circle r="3"/></g>
+                <rect id="token-choice" width="14" height="14"/>
+              </svg>
+            </div></figure>
+            <figure><figcaption>Navigator attention</figcaption><canvas id="token-attention" width="20" height="15" role="img" aria-label="Measured final-layer cross-attention averaged across heads and trajectory queries"></canvas></figure>
+          </div>
+          <p>Each color in the DINOv3 view represents a patch embedding projected to RGB. In the middle, the dot marks the previous gaze and the square marks the selection. The navigator multiplies its visual attention by the gaze weights and renormalizes. The last panel shows its final attention averaged over four heads and 20 trajectory queries. Brighter cells carry more weight.</p>
+        </section>
         <details class="gaze-path-details" id="gaze-path-details" hidden>
           <summary>Compare path predictions for this frame</summary>
           <div class="gaze-path-body">
@@ -152,13 +176,13 @@
           </div>
         </details>
       </div>
-      <p class="gaze-foot">Blur and color visualize the gaze weights. The robot receives the full image. The weights guide attention over its 20 × 15 grid of image patches. As the gaze shifts, some weight stays near its previous location.</p>
+      <p class="gaze-foot">The policy’s action token uses the current scene and the recent glimpse history to select a discrete gaze move. A Gaussian spreads weight around the selected location, combining 30% of the new map with 70% of the previous one. The navigator still receives features from the full image.</p>
       <p class="visually-hidden" id="gaze-key">Use the arrow keys to move the gaze. Press Home to restore the recorded gaze.</p>
       <noscript><p>Enable JavaScript to explore the gaze weights, or <a href="#redbag">watch the recorded red-bag demonstration</a>.</p></noscript>
     </section>
 
     <section class="section wrap" id="training" aria-labelledby="training-title">
-      <div class="section-heading"><h2 id="training-title">How does the robot learn where to look?</h2><p>Expert demonstrations show how the robot was driven. During training, the difference between a predicted path and the demonstrated motion teaches both the navigator and the gaze policy.</p></div>
+      <div class="section-heading"><h2 id="training-title">How does the robot learn where to look?</h2><p>Expert demonstrations show how the robot was driven. During training, the difference between a predicted path and the demonstrated motion teaches both the navigator and the gaze policy. <a href="#patch-tokens">Inspect the tokens and attention for one decision.</a></p></div>
       <div id="training-demo"><p>The navigation transformer imitates the expert path. The gaze policy earns a higher reward when the predicted positions and headings are closer to the expert’s.</p></div>
     </section>
 

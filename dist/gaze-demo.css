@@ -87,3 +87,30 @@
   .nav-shell { width: calc(100% - 20px); gap: 5px; }
   .nav-links a { font-size: 13px; }
 }
+
+.gaze-views { display: inline-flex; gap: 3px; margin-bottom: 16px; padding: 3px; border: 1px solid #b8cece; border-radius: 6px; }
+.gaze-views button { padding: 6px 12px; min-height: 38px; color: #2e535c; background: transparent; border: 0; border-radius: 3px; font-size: 15px; }
+.gaze-views button[aria-pressed=true] { background: #20565b; color: white; }
+.gaze-frame:not(.smooth-gaze) #gaze-marker { border-radius: 1px; }
+.gaze-frame.show-grid::after, .train-image::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(90deg, #e4f7fa45 1px, transparent 1px), linear-gradient(#e4f7fa45 1px, transparent 1px);
+  background-size: 5% 6.666667%;
+}
+#gaze-marker, .train-gaze { z-index: 1; }
+.patch-tokens { border-top: 1px solid #d3dfdd; margin-top: 16px; padding-top: 14px; }
+.patch-tokens h3 { font-size: 20px; line-height: 1.35; }
+.token-maps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px,2vw,22px); margin: 12px 0; max-width: 690px; }
+.token-maps figcaption { font-size: 15px; font-weight: 600; line-height: 1.35; padding-bottom: 6px; }
+.token-maps canvas { display: block; width: 100%; height: auto; aspect-ratio: 4/3; image-rendering: pixelated; }
+.patch-tokens > p { max-width: 82ch; color: var(--muted); font-size: 15px; line-height: 1.55; }
+@media (max-width: 600px) {
+  .gaze-views button { min-height: 44px; }
+  .token-maps figure { display: grid; grid-template-rows: 1fr auto; }
+  .token-maps figcaption { font-size: 14px; }
+}
+.token-field { position: relative; }
+.token-step { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.token-step rect { fill: none; stroke: white; stroke-width: 2; filter: drop-shadow(0 1px 1px #172b36); }
+.token-step line { stroke: white; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.token-step circle { fill: #143747; stroke: white; stroke-width: 1.5; }

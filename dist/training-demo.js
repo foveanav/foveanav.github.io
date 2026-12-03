@@ -9,7 +9,7 @@
     { start: 4, title: 'Compare the prediction with the demonstration', text: 'The gap in position and heading supplies two signals. A closer prediction earns a higher gaze reward and a smaller imitation loss.' },
     { start: 8, title: 'Update the gaze policy', text: 'After the rollout, PPO uses rewards across many gaze choices to adjust which locations the policy is likely to sample.' },
     { start: 12, title: 'Update the navigator', text: 'Next, behavior cloning uses the trajectory loss to update the navigator on the collected examples. The gaze policy stays fixed during this update.' },
-    { start: 16, title: 'Sample again with the updated models', text: 'On a later visit to this scene, the policy might look near the cone. Here that gaze accompanies a closer path prediction. The loop starts again on new data.' }
+    { start: 16, title: 'Sample again with the updated models', text: 'On a later visit to this scene, the updated policy might select a patch on the cone. Here that gaze accompanies a closer path prediction. The loop starts again on new data.' }
   ];
   const duration = 21;
   const colors = { expert: '#29453e', predicted: '#007b80' };
@@ -103,16 +103,14 @@
   function render() {
     const current = stages.findLastIndex(s => time >= s.start);
     const phase = clamp((time - stages[current].start) / ((stages[current + 1]?.start ?? duration) - stages[current].start));
-    const transition = current === 4 ? clamp(phase * 3) : 0;
-    const gazeProgress = transition * transition * (3 - 2 * transition);
-    gaze.style.left = (82.5 - 30 * gazeProgress) + '%';
-    gaze.style.top = (23.33 + 6.67 * gazeProgress) + '%';
+    const example = Number(current === 4 && phase >= .32);
+    gaze.style.left = example ? '52.5%' : '72.5%';
+    gaze.style.top = '30%';
     if (current !== stage) {
       stage = current;
       find('.train-caption h3').textContent = stages[stage].title;
       find('.train-caption p').textContent = stages[stage].text;
     }
-    const example = Number(current === 4 && phase >= .32);
     if (example !== previousCase) {
       previousCase = example;
       estimatedPath.setAttribute('d', curve(predictions[example]));
