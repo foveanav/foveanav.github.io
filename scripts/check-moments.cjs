@@ -80,6 +80,7 @@ const server = http.createServer((req, res) => {
       return frame.hash;
     };
     await fresh();
+    assert.deepEqual(await evaluate("[...document.querySelectorAll('video')].filter(video => !video.loop).map(video => video.id)"), [], 'every film repeats at its end');
     const bookmarks = await evaluate(`Object.fromEntries([...document.querySelectorAll('.drive')].map(article => [
       article.querySelector('video').id, [...article.querySelectorAll('[data-time]')].map(b => Number(b.dataset.time))
     ]))`);
@@ -117,6 +118,9 @@ const server = http.createServer((req, res) => {
     const playing = id => `!document.getElementById('${id}').paused && document.getElementById('${id}').currentTime > .1`;
     await visit('forest-video');
     await until(playing('forest-video'), 'visible forest film autoplays');
+    await evaluate("const forestFilm = document.getElementById('forest-video'); forestFilm.currentTime = forestFilm.duration - .35");
+    await until("!forestFilm.paused && !forestFilm.seeking && forestFilm.currentTime > .05 && forestFilm.currentTime < 1", 'forest film loops and continues playing');
+    console.log('PASS automatic repeat at the end of the film');
     await visit('screen-video');
     await until(playing('screen-video'), 'new scene autoplays');
     assert(await evaluate("document.getElementById('forest-video').paused"));
