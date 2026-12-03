@@ -99,6 +99,8 @@
       video.querySelector('a').href = base + '.mp4';
       video.load();
     }
+    heldFrames.delete(video);
+    if (video === focusedFilm) schedulePlayback();
     plot(selected.tracks);
     if (updateLink) history.replaceState(null, '', '#trial-' + id);
   }

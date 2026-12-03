@@ -31,8 +31,6 @@
   let filmIndex = -1, videoCallback = null;
   const attention = new Map();
   let view = 'patch', pendingFilm = null;
-  let requestedAutoplay = false;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Linear interpolation between centers of the 16-pixel patches.
   function interpolationAxis(size, count) {
@@ -219,7 +217,6 @@
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(!isFilm && scenes[i] === scene)));
   }
   function select(index) {
-    requestedAutoplay = true;
     pendingFilm = null;
     replay.pause();
     scene = scenes[index];
@@ -294,7 +291,7 @@
     const {time, play} = pendingFilm;
     pendingFilm = null;
     replay.currentTime = Math.min(time, replay.duration);
-    if (play && !document.hidden) replay.play().catch(() => {});
+    if (play && replay === focusedFilm && !heldFrames.has(replay)) replay.play().catch(() => {});
   });
   viewButtons.forEach(b => b.addEventListener('click', () => setStyle(b.dataset.gazeView)));
   function inspectFrame() {
@@ -314,7 +311,7 @@
   });
   film.addEventListener('click', () => {
     pendingFilm = null;
-    requestedAutoplay = true;
+    replay.dispatchEvent(new CustomEvent('mediaintent', {detail: 'play'}));
     switchView(true);
     replay.currentTime = 0;
     syncFilm(0);
@@ -322,14 +319,4 @@
   });
   byId('patch-tokens').hidden = false;
   syncFilm(0);
-  // Start the recorded sequence once. Native controls retain pause and replay control.
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) { if (pendingFilm) pendingFilm.play = false; replay.pause(); return; }
-    if (entry.intersectionRatio >= .25 && !requestedAutoplay && !document.hidden &&
-        !reducedMotion.matches && !navigator.connection?.saveData) {
-      requestedAutoplay = true;
-      replay.play().catch(() => {});
-    }
-  }, {threshold: [0, .25]}).observe(byId('gaze-lab'));
-  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) replay.pause(); });
 })();

@@ -10,26 +10,7 @@
   padding: clamp(12px, 2.2vw, 24px);
   background: #f6f9f8;
 }
-.train-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-  font-size: 14px;
-  color: #475c59;
-}
-.train-controls > div { display: flex; gap: 6px; }
-.train-controls button {
-  min-height: 40px;
-  padding: 5px 11px;
-  border: 1px solid #9fb8b3;
-  border-radius: 5px;
-  color: #1c4b48;
-  background: white;
-  font-size: 14px;
-}
-#train-play { min-width: 67px; color: white; background: #1f535a; border-color: #1f535a; }
+.train-note { margin: 0 0 1rem; color: #475c59; font-size: .875rem; }
 .train-panels {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(255px, 1fr);
@@ -129,15 +110,8 @@
 }
 .train-caption h3 { margin: 0; font-size: 19px; line-height: 1.4; }
 .train-caption p { margin: 5px 0 0; min-height: 3.3em; max-width: 83ch; line-height: 1.65; font-size: 16px; }
-.train-timeline {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #49605a;
-  font-size: 13px;
-}
-.train-timeline input { flex: 1; min-width: 0; height: 30px; margin: 0; accent-color: var(--train-teal); cursor: pointer; }
-.train-timeline output { min-width: 53px; text-align: right; font-variant-numeric: tabular-nums; }
+.train-timeline { margin-top: .375rem; }
+.train-timeline.video-controls button { width: auto; padding-inline: .7rem; font-size: .875rem; }
 @media (max-width: 800px) {
   .train-panels { grid-template-columns: 1fr 1fr; }
   .train-feedback { grid-column: 1/-1; }
@@ -145,8 +119,6 @@
   .train-paths svg { max-height: 250px; }
 }
 @media (max-width: 500px) {
-  .train-controls { align-items: center; font-size: 13px; }
-  .train-controls button { min-height: 44px; padding: 6px 8px; }
   .train-panels { gap: 12px; }
   .train-caption p { min-height: 6.6em; font-size: 15px; }
   .train-caption h3 { font-size: 17px; }

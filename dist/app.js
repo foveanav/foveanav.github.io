@@ -3,10 +3,9 @@ const project = window.FOVEANAV;
 const byId = (id) => document.getElementById(id);
 const percent = (value) => `${value}%`;
 const videos = [...document.querySelectorAll('video')];
-const hero = byId('teaser-video');
+const inlineVideos = videos.filter(video => !video.closest('dialog'));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let autoPreview = !reducedMotion.matches && !navigator.connection?.saveData;
-let automaticHeroPauses = 0;
+const heldFrames = new Set();
 const pendingSeeks = new Map();
 videos.forEach((video) => {
   const message = document.createElement('p');
@@ -30,56 +29,82 @@ function cancelSeek(video) {
   if (seek) video.removeEventListener('canplay', seek);
   pendingSeeks.delete(video);
 }
-function pausePreviewAutomatically() {
-  if (hero.paused) return;
-  automaticHeroPauses += 1;
-  hero.pause();
+// Pick one visible film. Waiting briefly avoids starting every clip crossed by a long scroll.
+const visibility = new Map();
+let focusedFilm = null;
+let startTimer;
+function canAutoplay() {
+  return !reducedMotion.matches && !navigator.connection?.saveData;
 }
+function schedulePlayback() {
+  clearTimeout(startTimer);
+  const video = focusedFilm;
+  if (!video || !canAutoplay() || heldFrames.has(video) || !video.muted) return;
+  startTimer = setTimeout(() => {
+    if (!heldFrames.has(video) && !video.hidden && !document.hidden && !document.querySelector('dialog[open]')) {
+      video.play().catch(() => {}); // Manual playback remains available if autoplay is blocked.
+    }
+  }, 150);
+}
+function updateVisibleFilm() {
+  let next = null;
+  let best = 0;
+  if (!document.hidden && !document.querySelector('dialog[open]')) {
+    for (const [video, ratio] of visibility) {
+      if (!video.hidden && ratio >= .35 && ratio > best) {
+        best = ratio;
+        next = video;
+      }
+    }
+  }
+  if (next === focusedFilm) return;
+  focusedFilm?.pause();
+  focusedFilm = next;
+  schedulePlayback();
+}
+const filmObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting && entry.target.preload === 'none' && !navigator.connection?.saveData) {
+      entry.target.preload = 'metadata';
+    }
+    visibility.set(entry.target, entry.intersectionRatio);
+    if (!entry.isIntersecting) entry.target.pause();
+  }
+  updateVisibleFilm();
+}, {rootMargin: '-60px 0px 0px', threshold: [0, .35, .5, .75, 1]});
+inlineVideos.forEach(video => filmObserver.observe(video));
 
-videos.forEach((active) => active.addEventListener('play', () => {
-  if (active.paused) return; // A stopped clip may still have a queued play event.
-  cancelSeek(active);
-  videos.forEach((other) => { if (other !== active) { cancelSeek(other); other.pause(); } });
-  if (active !== hero) autoPreview = false;
-}));
-const updatePreviewButton = () => { byId('teaser-toggle').textContent = hero.paused ? 'Play preview' : 'Pause preview'; };
-hero.addEventListener('play', updatePreviewButton);
-hero.addEventListener('pause', () => {
-  if (automaticHeroPauses) automaticHeroPauses -= 1;
-  else autoPreview = false; // Native controls must also disable automatic restart.
-  updatePreviewButton();
-});
-byId('teaser-toggle').addEventListener('click', () => {
-  autoPreview = false;
-  if (hero.paused) hero.play().catch(() => {}); else hero.pause();
-});
-// Only the muted introduction may auto-play; respect motion and data preferences.
-new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) pausePreviewAutomatically();
-  else if (autoPreview && !document.hidden) hero.play().catch(() => {});
-}, {threshold: 0.35}).observe(hero);
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) { autoPreview = false; hero.pause(); }
-});
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) videos.forEach((video) => {
+videos.forEach(video => {
+  video.addEventListener('mediaintent', event => {
+    clearTimeout(startTimer);
+    if (event.detail === 'play') videos.forEach(cancelSeek);
+    else cancelSeek(video);
+    if (event.detail === 'pause' || (event.detail === 'seek' && video.paused)) heldFrames.add(video);
+    if (event.detail === 'play') heldFrames.delete(video);
+  });
+  video.addEventListener('play', () => {
+    if (video.paused) return;
     cancelSeek(video);
-    if (video === hero) pausePreviewAutomatically(); else video.pause();
+    videos.forEach(other => { if (other !== video) other.pause(); });
   });
 });
-const mediaObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    if (entry.target.preload === 'none') entry.target.preload = 'metadata';
-    observer.unobserve(entry.target);
-  });
-}, {rootMargin: '250px'});
-videos.filter((video) => video !== hero && video.id !== 'overview-video').forEach((video) => mediaObserver.observe(video));
-
+let previousPreference = canAutoplay();
+function refreshPreference() {
+  if (canAutoplay() === previousPreference) return;
+  previousPreference = canAutoplay();
+  if (!previousPreference) focusedFilm?.pause();
+  schedulePlayback();
+}
+reducedMotion.addEventListener('change', refreshPreference);
+navigator.connection?.addEventListener('change', refreshPreference);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) videos.forEach(video => video.pause());
+  updateVisibleFilm();
+});
 document.querySelectorAll('[data-seek-player]').forEach((button) => button.addEventListener('click', () => {
   const video = byId(button.dataset.seekPlayer);
   videos.forEach((other) => { cancelSeek(other); other.pause(); });
-  autoPreview = false;
+  heldFrames.add(video);
   // Load a decoded frame even on the first click, while remaining paused.
   video.preload = 'auto';
   const seek = () => {
@@ -101,11 +126,11 @@ const figureDialog = byId('figure-dialog');
 const modalState = new WeakMap();
 function openModal(modal, opener) {
   if (document.querySelector('dialog[open]')) return false;
-  autoPreview = false;
   videos.forEach((video) => { cancelSeek(video); video.pause(); });
   modalState.set(modal, {opener, overflow: document.documentElement.style.overflow});
   document.documentElement.style.overflow = 'hidden';
   modal.showModal();
+  updateVisibleFilm();
   return true;
 }
 document.querySelectorAll('[data-open-overview]').forEach((link) => link.addEventListener('click', (event) => {
@@ -114,7 +139,7 @@ document.querySelectorAll('[data-open-overview]').forEach((link) => link.addEven
   if (!openModal(dialog, link)) return;
   const source = overview.querySelector('source');
   if (!source.getAttribute('src')) { source.src = source.dataset.src; overview.load(); }
-  overview.play().catch(() => {}); // Native controls remain available if playback is blocked.
+  overview.play().catch(() => {}); // The overview can also be started with its play button.
 }));
 byId('close-overview').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => overview.pause());
@@ -133,6 +158,7 @@ byId('close-figure').addEventListener('click', () => figureDialog.close());
     const state = modalState.get(modal);
     document.documentElement.style.overflow = state.overflow;
     state.opener.focus({preventScroll: true});
+    updateVisibleFilm();
   });
   modal.addEventListener('click', (event) => {
     if (event.target !== modal) return;

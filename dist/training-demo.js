@@ -52,10 +52,7 @@
 
   root.innerHTML = `
     <div class="train-animation">
-      <div class="train-controls">
-        <span>Illustration · schematic paths and values</span>
-        <div><button type="button" id="train-play">Pause</button><button type="button" id="train-restart">Restart</button></div>
-      </div>
+      <p class="train-note">Illustration · schematic paths and values</p>
       <div class="train-panels">
         <figure class="train-camera"><figcaption>Sampled gaze</figcaption>
           <div class="train-image">
@@ -82,9 +79,11 @@
         </div>
       </div>
       <div class="train-caption"><h3></h3><p></p></div>
-      <div class="train-timeline"><label for="train-time">Training loop</label>
-        <input id="train-time" type="range" min="0" max="${duration}" value="0" step="0.1">
-        <output for="train-time"></output>
+      <div class="train-timeline video-controls" role="group" aria-label="Training animation playback">
+        <button type="button" id="train-play" class="video-toggle">Pause</button>
+        <input id="train-time" class="video-timeline" aria-label="Training loop" type="range" min="0" max="${duration}" value="0" step="0.1">
+        <output class="video-time" for="train-time" aria-live="off"></output>
+        <button type="button" id="train-restart" class="video-action">Restart</button>
       </div>
     </div>`;
 
@@ -132,6 +131,7 @@
       label.textContent = ready ? signals[example][i === 0 ? 'reward' : 'loss'] : '…';
     });
     slider.value = String(time);
+    slider.style.setProperty('--played', (time / duration * 100) + '%');
     slider.setAttribute('aria-valuetext', stages[stage].title + ', ' + Math.floor(time) + ' seconds');
     find('output').textContent = Math.floor(time) + ' / ' + duration + ' s';
   }

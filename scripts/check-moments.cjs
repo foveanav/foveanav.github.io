@@ -112,6 +112,23 @@ const server = http.createServer((req, res) => {
       await cdp('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false});
       assert(await evaluate("document.documentElement.scrollWidth <= innerWidth && !document.querySelector('#maps-barrier').hidden && document.querySelector('#maps-bag').hidden"));
     }
+    await fresh();
+    const visit = id => evaluate(`document.getElementById('${id}').scrollIntoView({behavior:'instant', block:'center'})`);
+    const playing = id => `!document.getElementById('${id}').paused && document.getElementById('${id}').currentTime > .1`;
+    await visit('forest-video');
+    await until(playing('forest-video'), 'visible forest film autoplays');
+    await visit('screen-video');
+    await until(playing('screen-video'), 'new scene autoplays');
+    assert(await evaluate("document.getElementById('forest-video').paused"));
+    await evaluate("document.querySelector('.video-toggle[aria-controls=screen-video]').click()");
+    await visit('forest-video');
+    await until(playing('forest-video'), 'forest film resumes');
+    await visit('screen-video'); await wait(600);
+    assert(await evaluate("document.getElementById('screen-video').paused"), 'manual pause survives a return visit');
+    await cdp('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    await visit('sign-video'); await wait(600);
+    assert(await evaluate("document.getElementById('sign-video').paused"), 'reduced motion disables autoplay');
+    console.log('PASS viewport autoplay, offscreen pause, explicit pause and reduced motion');
     assert.deepEqual(errors, []);
     console.log('PASS all real-media moment regressions; no JavaScript errors');
   } finally {
