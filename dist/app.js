@@ -237,3 +237,16 @@ if (project.citation) {
   byId("citation-text").textContent = project.citation;
   byId("citation").hidden = false;
 }
+
+const scenePicker = document.querySelector('.evidence-picker');
+const sceneButtons = [...scenePicker.querySelectorAll('button')];
+function showEvidence(active) {
+  for (const button of sceneButtons) {
+    const selected = button === active;
+    button.setAttribute('aria-pressed', String(selected));
+    byId(button.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+sceneButtons.forEach(button => button.addEventListener('click', () => showEvidence(button)));
+showEvidence(sceneButtons[0]);
+scenePicker.hidden = false;
