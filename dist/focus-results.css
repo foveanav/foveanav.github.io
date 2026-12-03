@@ -6,6 +6,7 @@
 .results-counts .evaluation-note { margin: .45rem 0 1rem; }
 #stories .story-copy { min-width: 0; }
 .evidence-intro { margin-bottom: 1rem; }
+.stories-intro h2 + p, .analysis-copy h2 + p { margin-top: .875rem; }
 .drive-key summary { padding-block: .4rem; }
 
 @media (min-width: 900px) and (min-height: 620px) {
@@ -21,16 +22,15 @@
     scroll-snap-align: start;
   }
 
-  #results .hero-media {
-    width: min(100%, 118svh);
-    margin: 0 auto;
-  }
+  .results-overview { width: min(100%, 118svh); margin-inline: auto; }
+  .results-overview .section-heading { margin-bottom: clamp(1rem, 2.8svh, 1.75rem); }
+  #results .hero-media { margin: 0; }
   .results-counts { border-top: 1px solid var(--line); }
   .results-counts .chart-row { padding-block: clamp(.45rem, 1.4svh, 1.2rem); }
   .results-counts .results-details { margin-top: .65rem; }
   .results-counts .task-index { margin-bottom: 0; }
 
-  #field > .wrap, .stories-intro, #stories .drive, .evidence-layout, #method {
+  #field > .wrap, .stories-intro, #stories .drive, .evidence-layout, #method, .analysis-layout {
     display: grid;
     grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.9fr);
     gap: clamp(2rem, 4vw, 4.5rem);
@@ -40,7 +40,7 @@
   #stories .drive { margin: 0; }
   #stories .player-shell {
     width: min(100%, 98svh);
-    justify-self: center;
+    justify-self: start;
   }
   #stories .story-result {
     flex-direction: column;
@@ -66,4 +66,5 @@
 
 @media (max-width: 899px), (max-height: 619px) {
   .results-counts { margin-top: 2rem; }
+  .analysis-layout { grid-template-columns: 1fr; }
 }

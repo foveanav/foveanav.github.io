@@ -96,12 +96,8 @@
 @media (min-width: 900px) and (min-height: 620px) and (max-height: 760px) {
   #outcome-demo { padding-block: 2.1svh; }
   .trial-layout { row-gap: .5rem; }
-  .trial-layout .outcome-cameras {
-    width: min(100%, calc(100svh - 8.5rem));
-    justify-self: center;
-  }
-  .gaze-figure { grid-template-columns: minmax(0, min(45svh, 29rem)) minmax(0, 26rem); }
-  #results .hero-media { width: min(100%, 109svh); }
+  #gaze { --camera-width: min(45svh, 29rem); }
+  .results-overview { width: min(100%, 109svh); }
   #stories .player-shell { width: min(100%, 82svh); }
 }
 @media (max-width: 899px), (max-height: 619px) {

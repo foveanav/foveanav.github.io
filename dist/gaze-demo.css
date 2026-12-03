@@ -101,12 +101,12 @@
 .patch-tokens { border-top: 1px solid #d3dfdd; margin-top: 16px; padding-top: 14px; }
 .patch-tokens h3 { font-size: 20px; line-height: 1.35; }
 .token-maps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px,2vw,22px); margin: 12px 0; max-width: 690px; }
+.token-maps figure { display: grid; grid-template-rows: 1fr auto; }
 .token-maps figcaption { font-size: 15px; font-weight: 600; line-height: 1.35; padding-bottom: 6px; }
 .token-maps canvas { display: block; width: 100%; height: auto; aspect-ratio: 4/3; image-rendering: pixelated; }
 .patch-tokens > p { max-width: 82ch; color: var(--muted); font-size: 15px; line-height: 1.55; }
 @media (max-width: 600px) {
   .gaze-views button { min-height: 44px; }
-  .token-maps figure { display: grid; grid-template-rows: 1fr auto; }
   .token-maps figcaption { font-size: 14px; }
 }
 .token-field { position: relative; }

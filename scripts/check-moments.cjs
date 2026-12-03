@@ -109,9 +109,17 @@ const server = http.createServer((req, res) => {
     await evaluate("document.querySelector('[aria-controls=maps-barrier]').click();document.querySelector('#maps-barrier a').click()");
     assert(await evaluate("document.querySelector('#figure-dialog').open && document.querySelector('#figure-image').src.endsWith('barrier-ours-input.webp')"));
     await evaluate("document.getElementById('close-figure').click()");
-    for(const width of [320,390,980]) {
+    for(const width of [320,390,760,980,1280]) {
       await cdp('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false});
       assert(await evaluate("document.documentElement.scrollWidth <= innerWidth && !document.querySelector('#maps-barrier').hidden && document.querySelector('#maps-bag').hidden"));
+      const positions = await evaluate(`[
+        ['#gaze-title', '.gaze-view'],
+        ['.gaze-heading p', '.gaze-tools'],
+        ['#training-title', '.train-panels']
+      ].map(pair => pair.map(selector => document.querySelector(selector).getBoundingClientRect().left))`);
+      for (const [heading, panel] of positions) {
+        assert(Math.abs(heading - panel) < 1, `heading and panel align at ${width}px`);
+      }
     }
     await fresh();
     const visit = id => evaluate(`document.getElementById('${id}').scrollIntoView({behavior:'instant', block:'center'})`);
