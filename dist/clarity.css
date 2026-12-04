@@ -112,3 +112,36 @@ main .story-heading h3, .gaze-heading h2, .field-heading h2, .analysis-copy h2 {
   .hero .resource-links { gap: 6px; }
   .hero .button { padding-inline: 11px; }
 }
+
+@media (max-width: 600px) {
+  .blog-intro .abstract { margin-top: .5rem; font-size: 1rem; line-height: 1.5; }
+  .hero .resource-links { margin-top: .875rem; }
+
+  main :is(.section-heading, .field-heading, .story-heading, .outcome-intro,
+           .gaze-heading, .analysis-copy, .evidence-scene) > p:first-of-type,
+  #results .section-heading > p:first-of-type, #trial-description, .gaze-tools #gaze-view-guide,
+  .train-caption p, .ablation p:not(.small-note) {
+    font-size: .92rem;
+    line-height: 1.55;
+  }
+  main :is(.section-heading, .field-heading, .story-heading, .outcome-intro,
+           .gaze-heading, .analysis-copy) > p:first-of-type,
+  #results .section-heading > p:first-of-type { margin-top: .45rem; }
+
+  main :is(.section-heading, .field-heading, .story-heading, .outcome-intro, .gaze-heading) {
+    margin-bottom: .75rem;
+  }
+  #outcome-demo .trial-tabs { margin-block: .75rem; }
+  #outcome-demo .trial-layout, .analysis-layout { gap: .75rem; }
+  #gaze .gaze-tools { margin-top: .75rem; }
+  .train-note { margin-bottom: .625rem; }
+  .train-caption { margin-top: .625rem; padding-top: .625rem; }
+  .results-counts .chart-row { padding-block: .75rem; }
+  .results-counts .results-grid { gap: 1rem; }
+  .drive-legend { margin-top: .625rem; }
+  .stories-intro .text-link, .analysis-copy .text-link { margin-top: .65rem; }
+  .story-copy .story-result { padding-bottom: .75rem; }
+  .evidence-picker { margin-bottom: .625rem; }
+  .evidence-scene > p, .evidence-row { margin-bottom: .625rem; }
+  .ablation { margin-top: 1rem; padding-top: 1rem; gap: 1rem; }
+}
