@@ -90,7 +90,7 @@
   view-timeline-name: --mosaic;
 }
 .closing-mosaic picture, .mosaic-caption { grid-area: 1 / 1; }
-.closing-mosaic img { width: 100%; height: auto; }
+.closing-mosaic img { width: 100%; height: auto; max-height: var(--scene-height); object-fit: contain; }
 .mosaic-caption {
   z-index: 1;
   align-self: end;
