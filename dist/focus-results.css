@@ -80,14 +80,14 @@
 
 /* The closing contact sheet reflows the same frames for each screen shape. */
 .closing-mosaic {
-  position: relative;
-  display: grid;
-  isolation: isolate;
-  overflow: clip;
   background: #162123;
   color: white;
-  scroll-snap-align: end;
-  view-timeline-name: --mosaic;
+  scroll-snap-align: start;
+}
+.mosaic-stage {
+  display: grid;
+  isolation: isolate;
+  overflow: hidden;
 }
 .closing-mosaic picture, .mosaic-caption { grid-area: 1 / 1; }
 .closing-mosaic img { width: 100%; height: auto; max-height: var(--scene-height); object-fit: contain; }
@@ -105,15 +105,12 @@
 }
 .mosaic-caption p { margin-top: .6rem; max-width: 46ch; line-height: 1.5; }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .closing-mosaic picture {
-      animation: reveal-mosaic linear both;
-      animation-timeline: --mosaic;
-      animation-range: entry 0% entry 100%;
-    }
-    @keyframes reveal-mosaic {
-      from { transform: scale(1.24); }
-      to { transform: scale(1); }
-    }
+  .closing-mosaic.scroll-zoom { height: calc(var(--scene-height) + 135svh); }
+  .scroll-zoom .mosaic-stage {
+    position: sticky;
+    top: var(--header-height);
+    height: var(--scene-height);
   }
+  .scroll-zoom picture { min-height: 0; transform: scale(var(--mosaic-scale, 4)); }
+  .scroll-zoom img { height: 100%; }
 }

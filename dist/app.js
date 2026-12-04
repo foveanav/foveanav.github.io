@@ -261,3 +261,25 @@ function showEvidence(active) {
 sceneButtons.forEach(button => button.addEventListener('click', () => showEvidence(button)));
 showEvidence(sceneButtons[0]);
 scenePicker.hidden = false;
+
+const mosaic = byId('trial-mosaic');
+const mosaicStage = mosaic.querySelector('.mosaic-stage');
+mosaic.classList.add('scroll-zoom');
+function updateMosaicZoom() {
+  const section = mosaic.getBoundingClientRect();
+  const stage = mosaicStage.getBoundingClientRect();
+  const travel = section.height - stage.height;
+  if (travel <= 0) return;
+  const progress = Math.max(0, Math.min(1, (stage.top - section.top) / travel));
+  mosaicStage.style.setProperty('--mosaic-scale', 4 ** (1 - progress));
+}
+new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) {
+    updateMosaicZoom();
+    window.addEventListener('scroll', updateMosaicZoom, {passive: true});
+  } else {
+    window.removeEventListener('scroll', updateMosaicZoom);
+  }
+}).observe(mosaic);
+window.addEventListener('resize', updateMosaicZoom);
+reducedMotion.addEventListener('change', updateMosaicZoom);
