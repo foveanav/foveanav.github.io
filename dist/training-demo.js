@@ -5,13 +5,13 @@
   if (!root) return;
 
   const stages = [
-    { start: 0, title: 'Sample a gaze and predict a path', text: 'Both models stay fixed while the robot’s recorded frames are replayed. Here the gaze policy samples a patch on the wall.' },
-    { start: 4, title: 'Compare the prediction with the demonstration', text: 'The gap in position and heading supplies two signals. A closer prediction earns a higher gaze reward and a smaller imitation loss.' },
-    { start: 8, title: 'Update the gaze policy', text: 'After the rollout, PPO uses rewards across many gaze choices to adjust which locations the policy is likely to sample.' },
-    { start: 12, title: 'Update the navigator', text: 'Next, behavior cloning uses the trajectory loss to update the navigator on the collected examples. The gaze policy stays fixed during this update.' },
-    { start: 16, title: 'Sample again with the updated models', text: 'On a later visit to this scene, the updated policy might select a patch on the cone. Here that gaze accompanies a closer path prediction. The loop starts again on new data.' }
+    { start: 0, title: 'Sample a gaze and predict a path', text: 'Both models stay fixed during replay. Here the policy selects a wall patch.' },
+    { start: 3, title: 'Compare the prediction with the demonstration', text: 'Matching the expert’s position and heading raises the gaze reward and lowers imitation loss.' },
+    { start: 6, title: 'Update the gaze policy', text: 'After replay, PPO makes gaze choices with higher rewards more likely.' },
+    { start: 9, title: 'Update the navigator', text: 'Behavior cloning trains the navigator on the expert path. The gaze policy stays fixed.' },
+    { start: 12, title: 'Sample again with the updated models', text: 'This time the policy might select the cone. Here the predicted path runs closer to the expert’s.' }
   ];
-  const duration = 21;
+  const duration = 16;
   const colors = { expert: '#29453e', predicted: '#007b80' };
   function makePath(bend) {
     return Array.from({length: 20}, (_, i) => {
