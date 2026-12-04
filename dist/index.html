@@ -353,6 +353,17 @@
 
     <section class="section section-tint" id="analysis" aria-labelledby="analysis-title"><div class="wrap analysis-layout"><div class="analysis-copy"><h2 id="analysis-title">What happens when noise hides the target?</h2><p>When image noise leaves the red bag visible, FoveaNav predicts the trajectory more accurately than BC. When noise also covers the bag, the difference between the methods becomes smaller.</p><p class="small-note">This test evaluates predictions on recorded images. Lower loss means a more accurate trajectory. The 71% label measures how much the difference in loss between the two methods shrinks.</p><a class="text-link" href="assets/paper/FoveaNav.pdf">Details in the paper</a></div><figure><a href="assets/figures/fig11_noise.webp" data-open-figure data-figure-title="Target-preserving corruption" aria-label="Enlarge the corruption results"><img src="assets/figures/fig11_noise.webp" alt="Trajectory loss from clean images to weak and strong target-preserving corruption, then full-image corruption. FoveaNav has lower loss under the three corruption conditions; the gap shrinks by 71 percent when strong corruption also affects the target." width="1212" height="770" loading="lazy"></a></figure></div></section>
     <section class="wrap citation-section" id="citation" hidden aria-labelledby="citation-title"><h2 id="citation-title">Citation</h2><pre><code id="citation-text"></code></pre></section>
+    <section id="trial-mosaic" class="closing-mosaic" aria-labelledby="mosaic-title">
+      <picture>
+        <source media="(max-aspect-ratio: 2/3)" srcset="assets/posters/onboard-mosaic-tall.webp" width="720" height="1512">
+        <source media="(max-aspect-ratio: 4/3)" srcset="assets/posters/onboard-mosaic-square.webp" width="1120" height="1200">
+        <img src="assets/posters/onboard-mosaic-wide.webp" width="2000" height="1050" loading="lazy" decoding="async" alt="Onboard camera views of forest paths, red bags, obstacles, arrow signs and screen cues.">
+      </picture>
+      <div class="mosaic-caption">
+        <h2 id="mosaic-title">850 real-robot trials</h2>
+        <p>Views from 70 separate recordings across all five navigation tasks.</p>
+      </div>
+    </section>
   </main>
   <dialog id="overview-dialog" aria-labelledby="overview-title"><div class="dialog-heading"><h2 id="overview-title">FoveaNav · full video</h2><button type="button" id="close-overview" aria-label="Close full video">×</button></div><div class="overview-player"><video id="overview-video" controls loop playsinline preload="none" width="1280" height="720" poster="assets/posters/overview.webp" aria-label="Narrated overview of FoveaNav and all five robot tasks"><source data-src="assets/media/overview.mp4" type="video/mp4"><a href="assets/media/overview.mp4">Download the full video.</a></video></div><div class="dialog-footer"><span>3-minute narrated overview</span><a href="assets/media/narration.txt">Read the transcript</a></div></dialog>
   <dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-heading"><h2 id="figure-title">Figure</h2><button type="button" id="close-figure" aria-label="Close enlarged figure">×</button></div><img id="figure-image" alt=""><div class="dialog-footer"><span>Press Esc to close</span><a id="figure-original" href="assets/figures/fig2_foveanav.webp" target="_blank" rel="noopener">Open original image ↗</a></div></dialog>

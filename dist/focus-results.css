@@ -77,3 +77,43 @@
     padding-top: var(--scene-inset);
   }
 }
+
+/* The closing contact sheet reflows the same frames for each screen shape. */
+.closing-mosaic {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  overflow: clip;
+  background: #162123;
+  color: white;
+  scroll-snap-align: end;
+  view-timeline-name: --mosaic;
+}
+.closing-mosaic picture, .mosaic-caption { grid-area: 1 / 1; }
+.closing-mosaic img { width: 100%; height: auto; }
+.mosaic-caption {
+  z-index: 1;
+  align-self: end;
+  padding: clamp(4rem, 11vw, 10rem) 5vw clamp(1.75rem, 4vw, 3.5rem);
+  background: linear-gradient(transparent, rgb(9 19 22 / 90%));
+  text-shadow: 0 1px 5px #000;
+}
+.mosaic-caption h2 {
+  font-size: clamp(2.2rem, 5.5vw, 5rem);
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+.mosaic-caption p { margin-top: .6rem; max-width: 46ch; line-height: 1.5; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .closing-mosaic picture {
+      animation: reveal-mosaic linear both;
+      animation-timeline: --mosaic;
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes reveal-mosaic {
+      from { transform: scale(1.24); }
+      to { transform: scale(1); }
+    }
+  }
+}
