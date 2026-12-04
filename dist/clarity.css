@@ -1,29 +1,27 @@
 /* Adapted from Clarity's minimal.html and its blog-title / blog-cover layout. */
 @font-face {
-  font-family: Poppins;
-  src: url("assets/fonts/poppins-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: Charter;
-  src: url("assets/fonts/charter_regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: Inter;
+  src: url("assets/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 :root {
   --header-height: 60px;
   --scene-height: calc(100svh - var(--header-height));
-  --display-font: Poppins, Arial, sans-serif;
-  --reading-font: Charter, Georgia, serif;
+  --site-font: Inter, Arial, sans-serif;
   --ink: #252b2c;
   --muted: #536164;
   --line: #d5dede;
 }
+input, pre, code { font-family: inherit; }
 html { scroll-padding-top: var(--header-height); }
 .site-header { border: 0; box-shadow: 0 1px 0 var(--line); }
 .nav-shell { height: var(--header-height); }
-.wordmark { font-family: var(--display-font); font-weight: 400; }
+.wordmark { font-weight: 550; }
+.nav-shell .wordmark { flex-shrink: 0; }
+@media (max-width: 360px) {
+  .nav-shell .wordmark img { display: none; }
+}
 /* A full-bleed field photograph, following Roman Hauksson's academic project cover. */
 .hero.container.blog {
   position: relative;
@@ -55,12 +53,16 @@ html { scroll-padding-top: var(--header-height); }
 .blog-title { width: min(1200px, calc(100% - 10vw)); margin-inline: auto; }
 .blog-intro { max-width: 49%; }
 .blog-intro .project-name {
-  font: 400 clamp(3rem, 6.4vw, 6.3rem)/1.05 var(--display-font);
+  font-size: clamp(3rem, 6.4vw, 6.3rem);
+  font-weight: 550;
+  line-height: 1.05;
   letter-spacing: -.065em;
   margin-bottom: .2em;
 }
 .hero .title {
-  font: 400 clamp(1.65rem, 2.5vw, 2.8rem)/1.12 var(--reading-font);
+  font-size: clamp(1.65rem, 2.5vw, 2.8rem);
+  font-weight: 450;
+  line-height: 1.15;
   letter-spacing: -.025em;
   text-wrap: balance;
 }
@@ -88,21 +90,16 @@ html { scroll-padding-top: var(--header-height); }
   font-size: .875rem;
 }
 .stories-intro .text-link { margin-top: 1rem; }
-.stories-intro figcaption { margin-top: .4rem; font: .875rem/1.5 Arial, sans-serif; color: var(--muted); }
+.stories-intro figcaption { margin-top: .4rem; font-size: .875rem; line-height: 1.5; color: var(--muted); }
 .stories-intro { padding-bottom: 2rem; }
 .site-photo img { width: 100%; height: auto; border-radius: 3px; }
 main h2, main .section-heading h2, #results .section-heading h2,
 .gaze-heading h2, .field-heading h2, .analysis-copy h2 {
   font-size: clamp(1.625rem, 2.4vw, 2rem);
-  font-family: var(--display-font);
-  font-weight: 400;
+  font-weight: 550;
   letter-spacing: -.04em;
   line-height: 1.2;
   text-wrap: balance;
-}
-.section-heading > p, .outcome-intro > p, .gaze-heading > p,
-.story-heading > p, .field-heading > p, .analysis-copy > p:not(.small-note) {
-  font-family: var(--reading-font);
 }
 @media (min-width: 900px) and (min-height: 620px) {
   html { scroll-snap-type: y proximity; }

@@ -59,7 +59,7 @@
 .gaze-foot { margin: 12px 0 0; }
 #gaze-trajectory { display: block; width: 100%; background: white; }
 .path-grid { fill: none; stroke: #dde7e6; stroke-width: 1; }
-.path-tick { fill: #486264; font: 11px Arial,sans-serif; }
+.path-tick { fill: #486264; font-size: 11px; }
 .route { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .reference-route { stroke: #34454c; stroke-width: 3; }
 .model-route { stroke: #007c80; stroke-width: 2; stroke-dasharray: 5 3; }
