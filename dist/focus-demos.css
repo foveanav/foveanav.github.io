@@ -91,7 +91,7 @@
   .trial-results .outcome-stats { margin: 0; gap: .3rem 1rem; }
   .trial-results .outcome-stats p { flex: 1 1 12rem; line-height: 1.4; }
   .trial-results .outcome-key { white-space: nowrap; }
-  .gaze-moments { grid-template-columns: repeat(3, 1fr); }
+  .gaze-moments { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .gaze-moments button { padding: .35rem .45rem; line-height: 1.25; }
   .gaze-moments span { display: block; }
   .gaze-tools .gaze-readout { margin-top: .55rem; padding-top: .55rem; }

@@ -158,6 +158,17 @@ const server = http.createServer((req, res) => {
     await visit('sign-video'); await wait(600);
     assert(await evaluate("document.getElementById('sign-video').paused"), 'reduced motion disables autoplay');
     console.log('PASS viewport autoplay, offscreen pause, explicit pause and reduced motion');
+    await visit('gaze-replay-video');
+    await evaluate("const gazeReplay = document.getElementById('gaze-replay-video'); gazeReplay.preload = 'auto'; gazeReplay.load()");
+    await until("gazeReplay.readyState >= 2", 'gaze replay decoded');
+    assert.equal(await evaluate("gazeReplay.duration"), 18.5);
+    for (const [time, frame, title] of [[0, 300, 'Green cart trial'], [10, 84, 'Traffic cone trial'], [13.3, 128, 'Traffic cone trial']]) {
+      await evaluate(`gazeReplay.currentTime = ${time}`);
+      await until(`!gazeReplay.seeking && document.getElementById('token-embeddings').dataset.frame === '${frame}'`, 'maps match the source frame after a cut');
+      assert.equal(await evaluate("document.getElementById('gaze-trial').textContent"), title);
+      assert.equal(await evaluate("document.getElementById('token-move').style.visibility"), 'hidden');
+    }
+    console.log('PASS gaze replay uses the correct source frame and trial at each cut');
     assert.deepEqual(errors, []);
     console.log('PASS all real-media moment regressions; no JavaScript errors');
   } finally {

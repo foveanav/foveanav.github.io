@@ -24,6 +24,7 @@
   const viewGuide = byId('gaze-view-guide');
   const maps = window.FOVEANAV_MODEL_MAPS;
   const trace = window.FOVEANAV_TOKEN_FILM;
+  const trialHeading = byId('gaze-trial');
   const bytes = encoded => Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
   const centers = bytes(trace.centers), tokenColors = bytes(trace.pca);
   const filmWeights = new DataView(bytes(trace.prior).buffer);
@@ -149,18 +150,25 @@
     drawWeights(i => weights[i], i => measured.getUint16(2 * (choice * 300 + i), true) / 65535);
     markMove(exploring ? null : scene.previousCenter, gx, gy);
   }
+  function showTrialAt(index) {
+    const segment = trace.segments.findLast(part => part.start <= index);
+    const title = segment.label + ' trial';
+    if (trialHeading.textContent !== title) trialHeading.textContent = title;
+    return segment;
+  }
   function syncFilm(time) {
     if (replay.hidden || pendingFilm) return;
     const index = Math.min(trace.count - 1, Math.floor(time * trace.fps + .0001));
     if (filmIndex === index) return;
     filmIndex = index;
+    const segment = showTrialAt(index);
     const offset = index * columns * rows;
     paintMap('token-embeddings', i => tokenColors.subarray(3*(offset+i), 3*(offset+i)+3));
-    byId('token-embeddings').dataset.frame = index + trace.first;
+    byId('token-embeddings').dataset.frame = segment.first + index - segment.start;
     drawWeights(i => filmWeights.getUint16(2*(offset+i), true) / 65535,
                 i => filmAttention.getUint16(2*(offset+i), true) / 65535);
     const xy = index * 2;
-    markMove(index ? centers.subarray(xy-2,xy) : null, centers[xy], centers[xy+1]);
+    markMove(index > segment.start ? centers.subarray(xy-2,xy) : null, centers[xy], centers[xy+1]);
   }
   function followFrame(_, metadata) {
     syncFilm(metadata.mediaTime);
@@ -220,6 +228,7 @@
     pendingFilm = null;
     replay.pause();
     scene = scenes[index];
+    showTrialAt(Math.round(scene.time * trace.fps));
     original = null;
     photo.src = scene.src;
     photo.alt = scene.alt;
@@ -276,7 +285,7 @@
       ? 'The white square marks the selected patch. Color stays strongest where the gaze weight is highest.'
       : 'The white ring marks the selected gaze. The gold contour connects locations with the same gaze weight.';
     const track = patch ? 'patch-gaze' : 'recorded-gaze';
-    const url = 'assets/gaze-lab/' + track + '.mp4';
+    const url = 'assets/gaze-lab/' + track + '.mp4?v=cart-cone';
     pendingFilm = replay.hidden ? null : pendingFilm || { time: replay.currentTime, play: !replay.paused };
     replay.pause();
     replay.querySelector('source').src = url;

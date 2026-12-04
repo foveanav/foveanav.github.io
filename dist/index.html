@@ -17,14 +17,14 @@
   <link rel="stylesheet" href="gaze-demo.css">
   <link rel="stylesheet" href="training-demo.css">
   <link rel="stylesheet" href="clarity.css">
-  <link rel="stylesheet" href="focus-demos.css">
+  <link rel="stylesheet" href="focus-demos.css?v=cart-cone">
   <link rel="stylesheet" href="focus-results.css">
   <link rel="stylesheet" href="video-player.css">
-  <script src="assets/gaze-lab/scenes.js" defer></script>
-  <script src="assets/gaze-lab/paths.js" defer></script>
-  <script src="assets/gaze-lab/model-maps.js" defer></script>
-  <script src="assets/gaze-lab/token-film.js" defer></script>
-  <script src="gaze-demo.js" defer></script>
+  <script src="assets/gaze-lab/scenes.js?v=cart-cone" defer></script>
+  <script src="assets/gaze-lab/paths.js?v=cart-cone" defer></script>
+  <script src="assets/gaze-lab/model-maps.js?v=cart-cone" defer></script>
+  <script src="assets/gaze-lab/token-film.js?v=cart-cone" defer></script>
+  <script src="gaze-demo.js?v=cart-cone" defer></script>
   <script src="training-demo.js" defer></script>
   <script src="site-data.js" defer></script>
   <script src="app.js" defer></script>
@@ -120,7 +120,7 @@
     <section class="wrap gaze-section" id="gaze" aria-labelledby="gaze-title">
       <div class="gaze-heading">
         <h2 id="gaze-title">Where should the robot look?</h2>
-        <p>A person with a red bag stands beyond a green cart. As the robot passes the cart, its gaze shifts between the bag, the cart’s edge and the open floor.</p>
+        <p>Watch the robot follow a red bag in two trials. In the first, its gaze shifts to the edge of a green cart. In the second, it checks an orange cone before looking back at the bag.</p>
       </div>
       <div class="gaze-figure" id="gaze-lab">
         <div class="gaze-view">
@@ -130,21 +130,21 @@
             <span id="gaze-marker" aria-hidden="true"></span>
           </div>
           <video id="gaze-replay-video" controls muted loop playsinline preload="metadata" width="640" height="480" poster="assets/gaze-lab/patch-gaze.webp" aria-label="Recorded gaze weights on the 20 by 15 camera patch grid">
-            <source src="assets/gaze-lab/patch-gaze.mp4" type="video/mp4">
-            <a href="assets/gaze-lab/patch-gaze.mp4">Watch the gaze replay</a>
+            <source src="assets/gaze-lab/patch-gaze.mp4?v=cart-cone" type="video/mp4">
+            <a href="assets/gaze-lab/patch-gaze.mp4?v=cart-cone">Watch the gaze replay</a>
           </video>
         </div>
         <div class="gaze-tools">
-          <h3>Follow the red bag</h3>
+          <h3 id="gaze-trial">Green cart trial</h3>
           <div class="gaze-views" role="group" aria-label="Gaze weight display">
             <button type="button" data-gaze-view="patch" aria-pressed="true">Patch grid</button>
             <button type="button" data-gaze-view="smooth" aria-pressed="false">Smooth overlay</button>
           </div>
           <p id="gaze-view-guide">The white square marks the selected patch. Color stays strongest where the gaze weight is highest.</p>
-          <button id="gaze-film" type="button" aria-pressed="true">Watch the sequence <span>10 s</span></button>
+          <button id="gaze-film" type="button" aria-pressed="true">Watch both trials <span>18.5 s</span></button>
           <h4>Explore a frame</h4>
           <div class="gaze-moments" id="gaze-moments" role="group" aria-label="Select a recorded frame"></div>
-          <p class="gaze-hint">Choose a frame, then move the pointer or tap the image. Compare the patch maps as the gaze moves.</p>
+          <p class="gaze-hint">Choose a frame, then point or tap to move the gaze.</p>
           <div class="gaze-readout" id="gaze-readout" hidden>
             <div><strong id="gaze-mode">Recorded gaze</strong><p id="gaze-caption" aria-live="polite"></p></div>
             <label class="gaze-layer"><input id="gaze-overlay" type="checkbox" checked> Show weights</label>
