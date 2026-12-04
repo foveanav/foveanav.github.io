@@ -126,6 +126,14 @@ const server = http.createServer((req, res) => {
     const playing = id => `!document.getElementById('${id}').paused && document.getElementById('${id}').currentTime > .1`;
     await visit('forest-video');
     await until(playing('forest-video'), 'visible forest film autoplays');
+    const controls = "getComputedStyle(document.querySelector('#forest .video-controls')).opacity";
+    await cdp('Input.dispatchMouseEvent', {type:'mouseMoved', x:1, y:1});
+    await until(controls + " === '0'", 'video controls hidden away from the film');
+    const center = await evaluate("(() => { const r = document.getElementById('forest-video').getBoundingClientRect(); return {x:r.left + r.width / 2, y:r.top + r.height / 2}; })()");
+    await cdp('Input.dispatchMouseEvent', {type:'mouseMoved', ...center});
+    await until(controls + " === '1'", 'video controls appear on hover');
+    await cdp('Input.dispatchMouseEvent', {type:'mouseMoved', x:1, y:1});
+    await until(controls + " === '0'", 'video controls hide after the pointer leaves');
     await evaluate("const forestFilm = document.getElementById('forest-video'); forestFilm.currentTime = forestFilm.duration - .35");
     await until("!forestFilm.paused && !forestFilm.seeking && forestFilm.currentTime > .05 && forestFilm.currentTime < 1", 'forest film loops and continues playing');
     console.log('PASS automatic repeat at the end of the film');

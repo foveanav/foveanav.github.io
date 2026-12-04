@@ -62,7 +62,9 @@
       }
     }
     toggle.addEventListener('click', togglePlayback);
-    video.addEventListener('click', togglePlayback);
+    video.addEventListener('click', event => {
+      if (!event.defaultPrevented) togglePlayback();
+    });
     timeline.addEventListener('input', () => {
       intent('seek');
       video.currentTime = timeline.valueAsNumber;
@@ -114,5 +116,46 @@
     shell.append(bar);
     shell.classList.add('video-player');
     video.controls = false;
+  }
+
+  let tappedPlayer = null;
+  document.addEventListener('pointerdown', event => {
+    if (tappedPlayer && !tappedPlayer.contains(event.target)) {
+      tappedPlayer.classList.remove('controls-tapped');
+      tappedPlayer = null;
+    }
+  });
+
+  for (const shell of document.querySelectorAll('.video-player, .train-animation')) {
+    const bar = shell.querySelector('.video-controls');
+    let pointerType, idleTimer;
+    shell.addEventListener('pointerdown', event => { pointerType = event.pointerType; });
+
+    function fullscreenIdle() {
+      clearTimeout(idleTimer);
+      if (document.fullscreenElement === shell && !bar.matches(':hover')) {
+        idleTimer = setTimeout(() => shell.classList.remove('controls-hovered'), 2400);
+      }
+    }
+    function showOnHover(event) {
+      if (event.pointerType !== 'mouse') return;
+      shell.classList.add('controls-hovered');
+      fullscreenIdle();
+    }
+    document.addEventListener('fullscreenchange', fullscreenIdle);
+    shell.addEventListener('pointerenter', showOnHover);
+    shell.addEventListener('pointermove', showOnHover);
+    shell.addEventListener('pointerleave', () => {
+      clearTimeout(idleTimer);
+      shell.classList.remove('controls-hovered');
+    });
+    shell.addEventListener('click', event => {
+      const source = event.pointerType || pointerType;
+      if ((source !== 'touch' && source !== 'pen') || bar.contains(event.target)
+          || event.target.closest('a, button, input, #gaze-input')) return;
+      // A tap on the film reveals its controls without pausing the scene.
+      event.preventDefault();
+      tappedPlayer = shell.classList.toggle('controls-tapped') ? shell : null;
+    }, true);
   }
 })();
