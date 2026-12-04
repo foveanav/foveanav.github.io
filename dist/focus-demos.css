@@ -29,14 +29,14 @@
     --gaze-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     --gaze-gap: clamp(2rem, 4vw, 4.5rem);
   }
-  .gaze-heading, .gaze-figure {
+  .gaze-figure {
     display: grid;
     grid-template-columns: var(--gaze-columns);
     column-gap: var(--gaze-gap);
     align-items: start;
   }
   .gaze-heading { margin-bottom: 1rem; }
-  .gaze-heading p { margin: 0; }
+  .outcome-intro p, .gaze-heading p { max-width: 80ch; margin: .875rem 0 0; }
   .gaze-figure { row-gap: .8rem; }
   .gaze-tools { grid-column: 2; grid-row: 1 / span 2; }
   .gaze-figure .patch-tokens { grid-column: 1; margin: 0; padding: 0; }
@@ -59,11 +59,8 @@
     scroll-snap-align: start;
   }
   #outcome-demo { width: min(1160px, calc(100% - 64px)); }
-  .outcome-intro {
-    align-items: center;
-    margin-bottom: 1rem;
-  }
-  .outcome-intro p, .gaze-heading p { margin: 0; color: var(--muted); }
+  .outcome-intro { margin-bottom: 1rem; }
+  .outcome-intro p, .gaze-heading p { color: var(--muted); }
   #outcome-demo .trial-tabs { margin: 0 0 .8rem; }
   .outcome-map svg { max-height: 20svh; }
   #gaze {
@@ -73,12 +70,10 @@
   }
   #training { width: min(calc(100% - 64px), 62rem, calc(100svh + 9rem)); }
   #training .section-heading { margin-bottom: clamp(1rem, 2.5svh, 2rem); }
-  .outcome-intro, .trial-layout {
+  .trial-layout {
     display: grid;
     grid-template-columns: minmax(15rem, 1fr) minmax(0, min(60%, calc(100svh - 8.5rem)));
     column-gap: 2.25rem;
-  }
-  .trial-layout {
     grid-template-areas: "copy cameras" "map cameras" "map results";
     align-items: start;
     row-gap: .8rem;
@@ -103,7 +98,7 @@
 }
 
 @media (max-width: 760px) {
-  #outcome-demo, #gaze, #training { padding-block: 2.75rem; }
+  #outcome-demo, #gaze, #training { padding-block: var(--scene-inset); }
   #gaze { width: min(calc(100% - 36px), 30rem); }
   .gaze-tools { margin-top: 1.2rem; }
   .gaze-heading { margin-bottom: 1.2rem; }

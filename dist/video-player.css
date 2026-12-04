@@ -117,7 +117,7 @@
 }
 /* Keep each film and its accompanying figures together on short desktop screens. */
 @media (min-width: 900px) and (min-height: 620px) and (max-height: 760px) {
-  #outcome-demo { padding-block: 2.1svh; }
+  #outcome-demo, #gaze { padding-block: 1.25svh; }
   .trial-layout { row-gap: .5rem; }
   #gaze { --camera-width: min(45svh, 29rem); }
   .results-overview { width: min(100%, 109svh); }

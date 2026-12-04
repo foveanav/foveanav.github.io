@@ -114,11 +114,20 @@ const server = http.createServer((req, res) => {
       assert(await evaluate("document.documentElement.scrollWidth <= innerWidth && !document.querySelector('#maps-barrier').hidden && document.querySelector('#maps-bag').hidden"));
       const positions = await evaluate(`[
         ['#gaze-title', '.gaze-view'],
-        ['.gaze-heading p', '.gaze-tools'],
+        ['#outcome-title', '.trial-layout'],
         ['#training-title', '.train-panels']
       ].map(pair => pair.map(selector => document.querySelector(selector).getBoundingClientRect().left))`);
       for (const [heading, panel] of positions) {
         assert(Math.abs(heading - panel) < 1, `heading and panel align at ${width}px`);
+      }
+      for (const header of ['.outcome-intro', '.gaze-heading']) {
+        const stacked = await evaluate(`(() => {
+          const header = document.querySelector('${header}');
+          const title = header.querySelector('h2').getBoundingClientRect();
+          const copy = header.querySelector('p').getBoundingClientRect();
+          return Math.abs(copy.left - title.left) < 1 && copy.top >= title.bottom;
+        })()`);
+        assert(stacked, `${header} description follows the title at ${width}px`);
       }
     }
     await fresh();
