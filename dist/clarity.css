@@ -113,16 +113,46 @@ main .story-heading h3, .gaze-heading h2, .field-heading h2, .analysis-copy h2 {
   .hero .button { padding-inline: 11px; }
 }
 
+.phone-disclosure { display: none; }
 @media (max-width: 600px) {
-  .blog-intro .abstract { margin-top: .5rem; font-size: 1rem; line-height: 1.5; }
-  .hero .resource-links { margin-top: .875rem; }
+  .hero.container.blog { padding-block: clamp(6rem, 20svh, 12rem) 1.5rem; }
+  .blog-intro .abstract { margin-top: .5rem; font-size: .9375rem; line-height: 1.45; }
+  .hero .resource-links { margin-top: .75rem; gap: .375rem; }
+  .hero .button { font-size: .8125rem; padding-inline: .5rem; }
+
+  .phone-disclosure[aria-expanded] {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .4rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--blue);
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: start;
+    cursor: pointer;
+  }
+  .phone-disclosure::before {
+    content: '';
+    flex: none;
+    width: .45rem;
+    height: .45rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+  }
+  .phone-disclosure[aria-expanded="true"]::before { transform: rotate(45deg); }
+  main .phone-collapsed { display: none; }
 
   main :is(.section-heading, .field-heading, .story-heading, .outcome-intro,
            .gaze-heading, .analysis-copy, .evidence-scene) > p:first-of-type,
   #results .section-heading > p:first-of-type, #trial-description, .gaze-tools #gaze-view-guide,
   .train-caption p, .ablation p:not(.small-note) {
-    font-size: .92rem;
-    line-height: 1.55;
+    font-size: .875rem;
+    line-height: 1.48;
   }
   main :is(.section-heading, .field-heading, .story-heading, .outcome-intro,
            .gaze-heading, .analysis-copy) > p:first-of-type,

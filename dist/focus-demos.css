@@ -110,3 +110,38 @@
   .trial-results .outcome-stats { margin-top: 0; }
   .outcome-map { max-width: 28rem; }
 }
+
+@media (max-width: 600px) {
+  #outcome-demo .trial-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(min-content, auto));
+    gap: .125rem;
+    margin-block: .5rem;
+  }
+  .trial-tabs.view-buttons button { min-width: 0; padding-inline: .125rem; font-size: .8125rem; line-height: 1.2; }
+  .trial-heading { gap: .375rem; }
+  .trial-heading h3 { font-size: 1.125rem; }
+  .trial-copy { display: contents; }
+  .trial-heading { grid-row: 1; }
+  .outcome-cameras { grid-row: 2; }
+  #trial-description { grid-row: 3; margin: 0; }
+  .trial-layout > .phone-disclosure, .gaze-figure > .phone-disclosure { width: 100%; border-top: 1px solid var(--line); }
+  .outcome-map:not(.phone-collapsed) { display: block; }
+  .outcome-map svg { max-height: none; width: min(100%, 16rem); margin-inline: auto; }
+  .outcome-map figcaption { margin-top: .3rem; }
+  .trial-layout figcaption, .outcome-total, .gaze-tools .gaze-hint, .patch-explanation p, .train-note {
+    font-size: .8125rem;
+    line-height: 1.42;
+  }
+  .gaze-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .gaze-tools > * { grid-column: 1 / -1; }
+  .gaze-tools h3 { grid-column: 1; padding-right: .4rem; }
+  .gaze-tools .gaze-views { grid-column: 2; margin: 0; }
+  .gaze-views button { font-size: .8125rem; padding-inline: .5rem; }
+  .gaze-tools #gaze-view-guide { font-size: .8125rem; line-height: 1.42; margin: .35rem 0 .5rem; }
+  #gaze-film { justify-self: start; }
+  .gaze-tools h4 { margin: .65rem 0 .3rem; }
+  .gaze-figure > .phone-disclosure { margin-top: .65rem; }
+  .train-caption p { min-height: 3lh; }
+  .train-paths svg text { font-size: 1.5rem; }
+}

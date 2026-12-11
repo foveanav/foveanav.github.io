@@ -304,6 +304,8 @@
   });
   viewButtons.forEach(b => b.addEventListener('click', () => setStyle(b.dataset.gazeView)));
   function inspectFrame() {
+    const toggle = document.querySelector('.phone-disclosure[aria-controls="patch-tokens"]');
+    if (toggle.getAttribute('aria-expanded') === 'false') toggle.click();
     if (frame.hidden) select(1);
   }
   document.querySelector('a[href="#patch-tokens"]').addEventListener('click', inspectFrame);

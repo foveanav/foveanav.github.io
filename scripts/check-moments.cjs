@@ -112,6 +112,13 @@ const server = http.createServer((req, res) => {
     for(const width of [320,390,760,980,1280]) {
       await cdp('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false});
       assert(await evaluate("document.documentElement.scrollWidth <= innerWidth && !document.querySelector('#maps-barrier').hidden && document.querySelector('#maps-bag').hidden"));
+      assert.equal(await evaluate("document.querySelector('#patch-tokens').checkVisibility()"), width > 600);
+      if (width === 320) {
+        await evaluate("document.querySelector('a[href=\"#patch-tokens\"]').click()");
+        await until("document.querySelector('#patch-tokens').checkVisibility()", 'phone link reveals the patch maps');
+        await evaluate("document.querySelector('.phone-disclosure[aria-controls=patch-tokens]').click()");
+        assert.equal(await evaluate("document.querySelector('#patch-tokens').checkVisibility()"), false);
+      }
       const positions = await evaluate(`[
         ['#gaze-title', '.gaze-view'],
         ['#outcome-title', '.trial-layout'],

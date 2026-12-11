@@ -16,18 +16,18 @@
   <link rel="stylesheet" href="film-labels.css">
   <link rel="stylesheet" href="gaze-demo.css">
   <link rel="stylesheet" href="training-demo.css">
-  <link rel="stylesheet" href="clarity.css">
-  <link rel="stylesheet" href="focus-demos.css?v=cart-cone">
-  <link rel="stylesheet" href="focus-results.css?v=150">
-  <link rel="stylesheet" href="video-player.css">
+  <link rel="stylesheet" href="clarity.css?v=phone-2">
+  <link rel="stylesheet" href="focus-demos.css?v=phone-2">
+  <link rel="stylesheet" href="focus-results.css?v=phone-2">
+  <link rel="stylesheet" href="video-player.css?v=phone-2">
   <script src="assets/gaze-lab/scenes.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/paths.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/model-maps.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/token-film.js?v=cart-cone" defer></script>
-  <script src="gaze-demo.js?v=cart-cone" defer></script>
+  <script src="gaze-demo.js?v=phone-2" defer></script>
   <script src="training-demo.js" defer></script>
   <script src="site-data.js" defer></script>
-  <script src="app.js?v=150" defer></script>
+  <script src="app.js?v=phone-2" defer></script>
   <script src="assets/trials/trial-data.js" defer></script>
   <script src="outcome-demo.js" defer></script>
   <script src="film-labels.js" defer></script>
@@ -89,7 +89,8 @@
             <button type="button" class="trial-moment" data-seek-player="outcome-video" data-time="3.6" hidden>BC stops at the shoes · 3.6 s</button>
           </figcaption>
         </figure>
-        <figure class="outcome-map" hidden>
+        <button type="button" class="phone-disclosure" aria-controls="outcome-paths outcome-success">Paths and trial results</button>
+        <figure class="outcome-map" id="outcome-paths" hidden>
           <h4>Where each robot went</h4>
           <svg viewBox="0 0 216 185" role="img" aria-labelledby="outcome-map-title outcome-map-desc">
             <title id="outcome-map-title">Measured paths in the two camera recordings</title>
@@ -105,7 +106,7 @@
           </svg>
           <figcaption>Odometry aligned at the start of each excerpt. Forward is up.</figcaption>
         </figure>
-        <div class="trial-results">
+        <div class="trial-results" id="outcome-success">
           <div class="outcome-stats">
             <p id="trial-count-setting">Reported successes on the unfamiliar obstacle course</p>
             <div><span class="outcome-key outcome-ours">FoveaNav</span><b id="trial-ours-count">9 / 10</b></div>
@@ -170,6 +171,7 @@
             </div>
           </details>
         </div>
+        <button type="button" class="phone-disclosure" aria-controls="patch-tokens">Explore the patch maps</button>
         <section id="patch-tokens" class="patch-tokens" aria-labelledby="patch-tokens-title" hidden>
           <h3 id="patch-tokens-title">What reaches the navigator?</h3>
           <div class="token-maps">
@@ -216,7 +218,8 @@
         <h3>850 real-robot trials across five tasks</h3>
         <p class="evaluation-note">425 trials per method.</p>
         <div class="results-grid"><div class="ood-results"><div class="results-heading"><span>Success rate in changed scenes (OOD)</span><div class="legend"><span class="ours">FoveaNav</span><span class="baseline">BC</span></div></div><div id="results-chart" class="results-chart" role="list" aria-label="Success rates for the four OOD tasks"></div><div class="chart-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div></div>
-        <aside class="id-results" aria-labelledby="id-results-title"><h3 id="id-results-title">Screen-cue navigation</h3><p>This task is evaluated in a familiar box arrangement: an in-distribution (ID) setting.</p><div class="task-stat" data-task="screen"></div><p class="small-note"><a href="#screen">Watch the screen-cue task ↗</a></p></aside></div>
+        <button type="button" class="phone-disclosure" aria-controls="screen-cue-results">Screen-cue results in the familiar setting</button>
+        <aside class="id-results" id="screen-cue-results" aria-labelledby="id-results-title"><h3 id="id-results-title">Screen-cue navigation</h3><p>This task is evaluated in a familiar box arrangement: an in-distribution (ID) setting.</p><div class="task-stat" data-task="screen"></div><p class="small-note"><a href="#screen">Watch the screen-cue task ↗</a></p></aside></div>
         <p class="small-note">Each task uses a separately trained model. Success rates use all trials in each setting; videos show selected examples. Results are from Table I of the paper.</p>
         <details class="results-details"><summary>All results and trial counts</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Complete evaluation results"><table><caption>Closed-loop success rates (%). n denotes trials per method.</caption><thead><tr><th scope="col">Task</th><th scope="col">Setting</th><th scope="col">n</th><th scope="col">FoveaNav</th><th scope="col">BC</th></tr></thead><tbody id="results-table"></tbody></table></div></details>
         <nav class="task-index" aria-label="Explore all five tasks">
@@ -311,7 +314,7 @@
     <section class="section wrap" id="visual-evidence" aria-labelledby="evidence-title">
       <div class="evidence-layout">
         <div class="evidence-intro">
-          <div class="section-heading"><h2 id="evidence-title">Which image regions guide the robot?</h2><p>Both models see the same recorded frame. Gaze shows where FoveaNav looks. Attention shows which patches the navigator weights. Occlusion shows where hiding a patch changes the predicted path.</p></div>
+          <div class="section-heading"><h2 id="evidence-title">Which image regions guide the robot?</h2><p>Both models see the same recorded frame. <button type="button" class="phone-disclosure" aria-controls="evidence-definitions">How to read the three maps</button><span id="evidence-definitions">Gaze shows where FoveaNav looks. Attention shows which patches the navigator weights. Occlusion shows where hiding a patch changes the predicted path.</span></p></div>
           <div class="view-buttons evidence-picker" role="group" aria-label="Choose a recorded scene" hidden><button type="button" aria-controls="maps-bag" aria-pressed="true">Red bag among red objects</button><button type="button" aria-controls="maps-barrier" aria-pressed="false">The edge of a blue barrier</button></div>
           <p class="small-note">Brighter areas show a stronger response within each map.</p>
         </div>
@@ -351,7 +354,7 @@
       <div class="ablation"><div><h3>Full-image gaze weighting vs. a crop</h3><p>For red-bag following with obstacles, we compare Gaussian weighting over the full image with a gaze-centered crop. Both variants use an RL-trained gaze policy.</p><p class="small-note">Successful trials out of 10 attempts per variant (paper Table II). This is a separate ablation experiment.</p></div><div class="ablation-scores"><div><span>RL + Gaussian gaze <b class="ours">10 / 10</b></span><div class="trial-dots ours" aria-label="10 successful trials out of 10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><span>RL + hard crop <b>1 / 10</b></span><div class="trial-dots baseline" aria-label="1 successful trial out of 10"><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div></div></div></div>
     </section>
 
-    <section class="section section-tint" id="analysis" aria-labelledby="analysis-title"><div class="wrap analysis-layout"><div class="analysis-copy"><h2 id="analysis-title">What happens when noise hides the target?</h2><p>When image noise leaves the red bag visible, FoveaNav predicts the trajectory more accurately than BC. When noise also covers the bag, the difference between the methods becomes smaller.</p><p class="small-note">This test evaluates predictions on recorded images. Lower loss means a more accurate trajectory. The 71% label measures how much the difference in loss between the two methods shrinks.</p><a class="text-link" href="assets/paper/FoveaNav.pdf">Details in the paper</a></div><figure><a href="assets/figures/fig11_noise.webp" data-open-figure data-figure-title="Target-preserving corruption" aria-label="Enlarge the corruption results"><img src="assets/figures/fig11_noise.webp" alt="Trajectory loss from clean images to weak and strong target-preserving corruption, then full-image corruption. FoveaNav has lower loss under the three corruption conditions; the gap shrinks by 71 percent when strong corruption also affects the target." width="1212" height="770" loading="lazy"></a></figure></div></section>
+    <section class="section section-tint" id="analysis" aria-labelledby="analysis-title"><div class="wrap analysis-layout"><div class="analysis-copy"><h2 id="analysis-title">What happens when noise hides the target?</h2><p>When image noise leaves the red bag visible, FoveaNav predicts the trajectory more accurately than BC. When noise also covers the bag, the difference between the methods becomes smaller.</p><button type="button" class="phone-disclosure" aria-controls="analysis-reading-note">How to read the loss plot</button><p class="small-note" id="analysis-reading-note">This test evaluates predictions on recorded images. Lower loss means a more accurate trajectory. The 71% label measures how much the difference in loss between the two methods shrinks.</p><a class="text-link" href="assets/paper/FoveaNav.pdf">Details in the paper</a></div><figure><a href="assets/figures/fig11_noise.webp" data-open-figure data-figure-title="Target-preserving corruption" aria-label="Enlarge the corruption results"><img src="assets/figures/fig11_noise.webp" alt="Trajectory loss from clean images to weak and strong target-preserving corruption, then full-image corruption. FoveaNav has lower loss under the three corruption conditions; the gap shrinks by 71 percent when strong corruption also affects the target." width="1212" height="770" loading="lazy"></a></figure></div></section>
     <section class="wrap citation-section" id="citation" hidden aria-labelledby="citation-title"><h2 id="citation-title">Citation</h2><pre><code id="citation-text"></code></pre></section>
     <section id="trial-mosaic" class="closing-mosaic" aria-labelledby="mosaic-title">
       <div class="mosaic-stage">

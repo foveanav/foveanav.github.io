@@ -114,3 +114,17 @@
   .scroll-zoom picture { min-height: 0; transform: scale(var(--mosaic-scale, 4)); }
   .scroll-zoom img { height: 100%; }
 }
+
+@media (max-width: 600px) {
+  :is(#results, #field, #stories .stories-intro, #visual-evidence, #method, #analysis)
+    :is(.small-note, figcaption, .evaluation-note),
+  #stories .drive-legend > span {
+    font-size: .8125rem;
+    line-height: 1.42;
+  }
+
+  .results-counts .evaluation-note { margin-bottom: .65rem; }
+  .stories-intro .drive-legend { row-gap: .25rem; }
+  .evidence-intro { margin-bottom: .75rem; }
+  .mosaic-caption p { font-size: .875rem; line-height: 1.45; margin-top: .4rem; }
+}

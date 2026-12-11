@@ -5,6 +5,17 @@ const percent = (value) => `${value}%`;
 const videos = [...document.querySelectorAll('video')];
 const inlineVideos = videos.filter(video => !video.closest('dialog'));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const phoneToggles = document.querySelectorAll('.phone-disclosure');
+for (const button of phoneToggles) {
+  const panels = button.getAttribute('aria-controls').split(' ').map(byId);
+  function setExpanded(expanded) {
+    button.setAttribute('aria-expanded', String(expanded));
+    for (const panel of panels) panel.classList.toggle('phone-collapsed', !expanded);
+  }
+  const linkedPanel = byId(location.hash.slice(1));
+  setExpanded(panels.some(panel => panel.contains(linkedPanel)));
+  button.addEventListener('click', () => setExpanded(button.getAttribute('aria-expanded') !== 'true'));
+}
 const heldFrames = new Set();
 const pendingSeeks = new Map();
 videos.forEach((video) => {
