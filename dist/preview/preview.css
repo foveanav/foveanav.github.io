@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #223134; background: #fff; font: 1rem/1.5 system-ui, sans-serif; word-break: keep-all; }
+h1, h2, p, figure { margin: 0; }
+h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h2 { font-size: 1.4rem; }
+a { color: #145e73; text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible { outline: 3px solid #176a81; outline-offset: 3px; }
+.review { max-width: 72rem; margin: auto; padding: 2rem clamp(1rem, 3vw, 2rem); }
+.review > p, .desktop-view p { margin-top: .5rem; color: #506366; }
+.review section { margin-top: 1.75rem; border-top: 1px solid #d5dede; padding-top: 1.2rem; }
+nav, .desktop-view header { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+nav a, header a { display: inline-flex; align-items: center; min-height: 44px; }
+.captures { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 7fr); align-items: start; gap: 1rem; }
+figcaption { margin-bottom: .35rem; font-size: .9rem; color: #506366; }
+figure a { display: block; width: fit-content; max-width: 100%; }
+figure img { display: block; max-width: 100%; width: auto; height: auto; max-height: 32rem; border: 1px solid #cfdbdc; }
+.desktop-view { max-width: 1440px; margin: 0 auto; }
+.desktop-view header { justify-content: space-between; padding: .4rem 1rem; }
+.desktop-view h1 { font-size: 1.1rem; }
+.desktop-view small, .desktop-view p { font-size: .875rem; font-weight: 400; }
+.desktop-view p { margin-inline: 1rem; }
+.viewport { aspect-ratio: 1440 / 900; width: 100%; overflow: hidden; background: #f3f5f5; }
+header button {
+  min-height: 44px;
+  padding: 0 .75rem;
+  color: #145e73;
+  background: white;
+  border: 1px solid #a1b5b9;
+  border-radius: .25rem;
+  font: inherit;
+  cursor: pointer;
+}
+header button[aria-pressed="true"] { color: white; background: #145e73; }
+.viewport.original { aspect-ratio: auto; height: min(900px, 80svh); overflow: auto; }
+.viewport iframe { display: block; width: 1440px; height: 900px; border: 0; transform-origin: top left; }
+.studies { margin-top: 2rem; border-top: 1px solid #d5dede; }
+.studies summary { padding: .8rem 0; cursor: pointer; font-weight: 600; }
+.studies .captures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.studies figcaption { margin: .4rem 0 0; }
+@media (max-width: 42rem) {
+  .captures, .studies .captures { grid-template-columns: 1fr; }
+  .captures img { max-height: 52svh; }
+}

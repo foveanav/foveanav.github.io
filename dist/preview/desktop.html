@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>FoveaNav 데스크톱 보기</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <main class="desktop-view">
+    <header>
+      <h1>데스크톱 보기 <small>1440 × 900</small></h1>
+      <nav aria-label="미리보기 조작">
+        <button type="button" aria-pressed="false" aria-controls="desktop-viewport">원본 크기</button>
+        <a href="./">미리보기 목록</a>
+      </nav>
+    </header>
+    <div class="viewport" id="desktop-viewport"><iframe src="../#top" title="FoveaNav 프로젝트 페이지 데스크톱 화면" allowfullscreen></iframe></div>
+    <p>원본 크기에서는 화면을 좌우로 이동할 수 있습니다.</p>
+  </main>
+  <script>
+    const frame = document.querySelector('iframe');
+    const viewport = frame.parentElement;
+    const zoom = document.querySelector('button');
+    function resize() {
+      frame.style.transform = viewport.classList.contains('original') ? 'none' : 'scale(' + viewport.clientWidth / 1440 + ')';
+    }
+    zoom.addEventListener('click', () => {
+      zoom.setAttribute('aria-pressed', String(viewport.classList.toggle('original')));
+      viewport.scrollTo(0, 0);
+      resize();
+    });
+    function showSection() {
+      const target = location.hash === '#gaze' ? '../#gaze' : '../#top';
+      if (frame.getAttribute('src') !== target) frame.src = target;
+    }
+    resize();
+    new ResizeObserver(resize).observe(viewport);
+    showSection();
+    window.addEventListener('hashchange', showSection);
+  </script>
+</body>
+</html>

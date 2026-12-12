@@ -227,7 +227,6 @@ document.querySelectorAll('.task-stat').forEach((container) => {
   note.textContent = `${task.setting} success rate · ${task.n} trials per method`;
   container.append(pair, note);
 });
-// Metadata is intentionally absent until the authors approve it for publication.
 if (project.authors.length) {
   const container = byId("authors");
   project.authors.forEach((author) => {

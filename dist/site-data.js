@@ -1,6 +1,11 @@
 // Add confirmed public metadata here. Empty fields remain hidden on the page.
 window.FOVEANAV = {
-  authors: [], // Example: { name: "Author Name", url: "https://...", affiliations: [1] }
+  authors: [
+    { name: "Seongjun Bae" },
+    { name: "Junyoung Kim", url: "https://kjyoung.github.io/Homepage/" },
+    { name: "Seongil Hong", url: "https://scholar.google.com/citations?hl=en&user=7z5V0LgAAAAJ&view_op=list_works&sortby=pubdate" },
+    { name: "Jungill Kang", url: "https://jgkang1210.github.io/" }
+  ],
   affiliations: [], // Example: "Department, University"
   links: { arxiv: "", code: "" },
   citation: "", // Add BibTeX after authors and public publication metadata are final.

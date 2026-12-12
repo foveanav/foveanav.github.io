@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="film-labels.css">
   <link rel="stylesheet" href="gaze-demo.css">
   <link rel="stylesheet" href="training-demo.css">
-  <link rel="stylesheet" href="clarity.css?v=phone-2">
+  <link rel="stylesheet" href="clarity.css?v=forest-gaze">
   <link rel="stylesheet" href="focus-demos.css?v=phone-2">
   <link rel="stylesheet" href="focus-results.css?v=phone-2">
   <link rel="stylesheet" href="video-player.css?v=phone-2">
@@ -26,7 +26,7 @@
   <script src="assets/gaze-lab/token-film.js?v=cart-cone" defer></script>
   <script src="gaze-demo.js?v=phone-2" defer></script>
   <script src="training-demo.js" defer></script>
-  <script src="site-data.js" defer></script>
+  <script src="site-data.js?v=authors" defer></script>
   <script src="app.js?v=phone-2" defer></script>
   <script src="assets/trials/trial-data.js" defer></script>
   <script src="outcome-demo.js" defer></script>
@@ -38,82 +38,30 @@
   <header class="site-header">
     <nav class="nav-shell" aria-label="Main navigation">
       <a class="wordmark" href="#top"><img src="assets/favicon.svg" alt="" width="27" height="27">FoveaNav</a>
-      <div class="nav-links"><a href="#gaze">Gaze</a><a href="#training">Training</a><a href="#results">Results</a><a href="#outcome-demo">Demos</a><a class="nav-paper" href="assets/paper/FoveaNav.pdf">Paper</a></div>
+      <div class="nav-links"><a href="#gaze">Gaze</a><a href="#outcome-demo">Demos</a><a href="#training">Training</a><a href="#results">Results</a><a class="nav-paper" href="assets/paper/FoveaNav.pdf">Paper</a></div>
     </nav>
   </header>
   <main id="main">
     <section class="hero container blog" id="top" aria-labelledby="project-title">
-      <img class="cover-photo" src="assets/posters/forest-hero.webp" width="1680" height="945" alt="The Clearpath Jackal beside a rock on the forest floor." fetchpriority="high">
+      <figure class="cover-figure">
+        <picture>
+          <source media="(max-width: 600px), (max-aspect-ratio: 1/1)" srcset="assets/posters/forest-gaze-phone.webp">
+          <img class="cover-photo" src="assets/posters/forest-gaze.webp" width="1680" height="945" alt="A Jackal in the forest. Lines from its front camera lead to an example onboard image of a walker." fetchpriority="high">
+        </picture>
+        <figcaption><strong>Onboard gaze</strong> In a replay of a separate forest run, gaze peaks at the walker’s feet.</figcaption>
+      </figure>
       <div class="blog-title">
         <div class="blog-intro">
           <p class="project-name">FoveaNav</p>
           <h1 class="title" id="project-title">Learning Task-Relevant Gaze for Robust Visual Navigation</h1>
           <div id="authors" class="authors" hidden></div>
           <div id="affiliations" class="affiliations" hidden></div>
-          <p class="abstract">Which parts of a scene matter for navigation? FoveaNav learns to look at the target, an obstacle in the way, or a gap the robot can pass through.</p>
+          <p class="abstract" id="tldr"><strong>TL;DR</strong> FoveaNav plans a path from the full camera image and learns which regions to emphasize. Across four tasks in unfamiliar conditions, it achieved 90–100% success, compared with 0–38% for full-image behavior cloning.</p>
           <div class="resource-links" id="resource-links">
             <a class="button button-dark" href="assets/paper/FoveaNav.pdf">Paper (PDF)</a>
             <a class="button button-light" href="assets/media/overview.mp4" data-open-overview>Video <span class="button-note">3 min</span></a>
             <a class="button button-light" href="#trial-counts">850 robot trials</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap outcome-demo" id="outcome-demo" aria-labelledby="outcome-title">
-      <header class="outcome-intro">
-        <h2 id="outcome-title">What happens on the robot?</h2>
-        <p>See how FoveaNav and BC navigate the same challenge in separate trials. The map shows the path each robot took.</p>
-      </header>
-      <div class="trial-tabs view-buttons" role="group" aria-label="Choose a navigation task" hidden>
-        <button type="button" data-task="obstacle">Obstacles</button>
-        <button type="button" data-task="forest">Forest</button>
-        <button type="button" data-task="redbag">Red bag</button>
-        <button type="button" data-task="sign">Signs</button>
-        <button type="button" data-task="screen">Screen cues</button>
-      </div>
-      <div class="trial-layout">
-        <div class="trial-copy">
-          <div class="trial-heading">
-            <h3 id="trial-title">Can the robot get past the person?</h3>
-            <div id="trial-variants" role="group" aria-label="Choose a layout" hidden></div>
-          </div>
-          <p id="trial-description">A person stands beside a blue barrier. FoveaNav steers past the person and around the barrier. BC stops beside the person’s shoes.</p>
-        </div>
-        <figure class="outcome-cameras">
-          <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC<small id="trial-film-ended"></small></span></div><div class="film-screen"><video id="outcome-video" controls muted loop playsinline preload="none" width="1280" height="532" poster="assets/trials/obstacle.webp" aria-label="FoveaNav and full-image behavior cloning on the unfamiliar obstacle course.">
-            <source src="assets/trials/obstacle.mp4" type="video/mp4">
-            <a href="assets/trials/obstacle.mp4">Watch the two robot trials</a>
-          </video></div></div>
-          <figcaption><span id="trial-caption">FoveaNav on the left, full-image BC on the right. Separate trials at 10 fps.</span>
-            <button type="button" class="trial-moment" data-seek-player="outcome-video" data-time="3.6" hidden>BC stops at the shoes · 3.6 s</button>
-          </figcaption>
-        </figure>
-        <button type="button" class="phone-disclosure" aria-controls="outcome-paths outcome-success">Paths and trial results</button>
-        <figure class="outcome-map" id="outcome-paths" hidden>
-          <h4>Where each robot went</h4>
-          <svg viewBox="0 0 216 185" role="img" aria-labelledby="outcome-map-title outcome-map-desc">
-            <title id="outcome-map-title">Measured paths in the two camera recordings</title>
-            <desc id="outcome-map-desc">The solid line is FoveaNav. The dashed line is full-image BC. Both start at the open circle facing the top of the map.</desc>
-            <path class="outcome-grid"/>
-            <polyline class="outcome-trace outcome-ours"/>
-            <polyline class="outcome-trace outcome-bc"/>
-            <circle class="outcome-origin" r="3.5"/>
-            <circle class="outcome-dot outcome-ours" r="4.5"/>
-            <circle class="outcome-dot outcome-bc" r="4.5"/>
-            <circle class="outcome-origin" cx="19" cy="173" r="3.5"/><text x="28" y="177">Start</text>
-            <path class="outcome-scale"/><text id="trial-scale" x="200" y="177" text-anchor="end"></text>
-          </svg>
-          <figcaption>Odometry aligned at the start of each excerpt. Forward is up.</figcaption>
-        </figure>
-        <div class="trial-results" id="outcome-success">
-          <div class="outcome-stats">
-            <p id="trial-count-setting">Reported successes on the unfamiliar obstacle course</p>
-            <div><span class="outcome-key outcome-ours">FoveaNav</span><b id="trial-ours-count">9 / 10</b></div>
-            <div><span class="outcome-key outcome-bc">Full-image BC</span><b id="trial-bc-count">0 / 10</b></div>
-          </div>
-          <p class="outcome-total" id="trial-context"></p>
-          <a class="text-link" id="trial-drive-link" href="#obstacle">Watch the full task comparison</a>
         </div>
       </div>
     </section>
@@ -196,6 +144,64 @@
       </div>
       <p class="visually-hidden" id="gaze-key">Use the arrow keys to move the gaze. Press Home to restore the recorded gaze.</p>
       <noscript><p>Enable JavaScript to explore the gaze weights, or <a href="#redbag">watch the recorded red-bag demonstration</a>.</p></noscript>
+    </section>
+
+    <section class="wrap outcome-demo" id="outcome-demo" aria-labelledby="outcome-title">
+      <header class="outcome-intro">
+        <h2 id="outcome-title">What happens on the robot?</h2>
+        <p>See how FoveaNav and BC navigate the same challenge in separate trials. The map shows the path each robot took.</p>
+      </header>
+      <div class="trial-tabs view-buttons" role="group" aria-label="Choose a navigation task" hidden>
+        <button type="button" data-task="obstacle">Obstacles</button>
+        <button type="button" data-task="forest">Forest</button>
+        <button type="button" data-task="redbag">Red bag</button>
+        <button type="button" data-task="sign">Signs</button>
+        <button type="button" data-task="screen">Screen cues</button>
+      </div>
+      <div class="trial-layout">
+        <div class="trial-copy">
+          <div class="trial-heading">
+            <h3 id="trial-title">Can the robot get past the person?</h3>
+            <div id="trial-variants" role="group" aria-label="Choose a layout" hidden></div>
+          </div>
+          <p id="trial-description">A person stands beside a blue barrier. FoveaNav steers past the person and around the barrier. BC stops beside the person’s shoes.</p>
+        </div>
+        <figure class="outcome-cameras">
+          <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC<small id="trial-film-ended"></small></span></div><div class="film-screen"><video id="outcome-video" controls muted loop playsinline preload="none" width="1280" height="532" poster="assets/trials/obstacle.webp" aria-label="FoveaNav and full-image behavior cloning on the unfamiliar obstacle course.">
+            <source src="assets/trials/obstacle.mp4" type="video/mp4">
+            <a href="assets/trials/obstacle.mp4">Watch the two robot trials</a>
+          </video></div></div>
+          <figcaption><span id="trial-caption">FoveaNav on the left, full-image BC on the right. Separate trials at 10 fps.</span>
+            <button type="button" class="trial-moment" data-seek-player="outcome-video" data-time="3.6" hidden>BC stops at the shoes · 3.6 s</button>
+          </figcaption>
+        </figure>
+        <button type="button" class="phone-disclosure" aria-controls="outcome-paths outcome-success">Paths and trial results</button>
+        <figure class="outcome-map" id="outcome-paths" hidden>
+          <h4>Where each robot went</h4>
+          <svg viewBox="0 0 216 185" role="img" aria-labelledby="outcome-map-title outcome-map-desc">
+            <title id="outcome-map-title">Measured paths in the two camera recordings</title>
+            <desc id="outcome-map-desc">The solid line is FoveaNav. The dashed line is full-image BC. Both start at the open circle facing the top of the map.</desc>
+            <path class="outcome-grid"/>
+            <polyline class="outcome-trace outcome-ours"/>
+            <polyline class="outcome-trace outcome-bc"/>
+            <circle class="outcome-origin" r="3.5"/>
+            <circle class="outcome-dot outcome-ours" r="4.5"/>
+            <circle class="outcome-dot outcome-bc" r="4.5"/>
+            <circle class="outcome-origin" cx="19" cy="173" r="3.5"/><text x="28" y="177">Start</text>
+            <path class="outcome-scale"/><text id="trial-scale" x="200" y="177" text-anchor="end"></text>
+          </svg>
+          <figcaption>Odometry aligned at the start of each excerpt. Forward is up.</figcaption>
+        </figure>
+        <div class="trial-results" id="outcome-success">
+          <div class="outcome-stats">
+            <p id="trial-count-setting">Reported successes on the unfamiliar obstacle course</p>
+            <div><span class="outcome-key outcome-ours">FoveaNav</span><b id="trial-ours-count">9 / 10</b></div>
+            <div><span class="outcome-key outcome-bc">Full-image BC</span><b id="trial-bc-count">0 / 10</b></div>
+          </div>
+          <p class="outcome-total" id="trial-context"></p>
+          <a class="text-link" id="trial-drive-link" href="#obstacle">Watch the full task comparison</a>
+        </div>
+      </div>
     </section>
 
     <section class="section wrap" id="training" aria-labelledby="training-title">
@@ -373,6 +379,6 @@
   </main>
   <dialog id="overview-dialog" aria-labelledby="overview-title"><div class="dialog-heading"><h2 id="overview-title">FoveaNav · full video</h2><button type="button" id="close-overview" aria-label="Close full video">×</button></div><div class="overview-player"><video id="overview-video" controls loop playsinline preload="none" width="1280" height="720" poster="assets/posters/overview.webp" aria-label="Narrated overview of FoveaNav and all five robot tasks"><source data-src="assets/media/overview.mp4" type="video/mp4"><a href="assets/media/overview.mp4">Download the full video.</a></video></div><div class="dialog-footer"><span>3-minute narrated overview</span><a href="assets/media/narration.txt">Read the transcript</a></div></dialog>
   <dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-heading"><h2 id="figure-title">Figure</h2><button type="button" id="close-figure" aria-label="Close enlarged figure">×</button></div><img id="figure-image" alt=""><div class="dialog-footer"><span>Press Esc to close</span><a id="figure-original" href="assets/figures/fig2_foveanav.webp" target="_blank" rel="noopener">Open original image ↗</a></div></dialog>
-  <footer class="footer"><div class="wrap footer-content"><a class="wordmark" href="#top">FoveaNav</a><p>Page adapted from <a href="https://github.com/lorenmt/clarity-template">Clarity</a> by Shikun Liu</p><a href="assets/paper/FoveaNav.pdf">Paper</a></div></footer>
+  <footer class="footer"><div class="wrap footer-content"><a class="wordmark" href="#top">FoveaNav</a><p>Page adapted from <a href="https://github.com/lorenmt/clarity-template">Clarity</a> by Shikun Liu</p><a href="preview/">Layout preview</a><a href="assets/paper/FoveaNav.pdf">Paper</a></div></footer>
 </body>
 </html>

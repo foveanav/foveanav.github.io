@@ -1,7 +1,7 @@
 # FoveaNav project website
 
 This repository hosts the FoveaNav project website, including the paper PDF and
-edited demonstration videos. Author and affiliation fields remain empty.
+edited demonstration videos. The author list and profile links are in `dist/site-data.js`.
 
 - Website: <https://foveanav.github.io/>
 - Repository: <https://github.com/foveanav/foveanav.github.io>
@@ -62,7 +62,7 @@ URLs and hosting identifiers are not included.
 | `dist/focus-demos.css`, `dist/focus-results.css` | Responsive layouts for the interactive demos and results |
 | `dist/app.js` | In-view playback, timestamp selection, and page interactions |
 | `dist/video-player.js`, `dist/video-player.css` | Shared video controls |
-| `dist/site-data.js` | Results and future author, affiliation, code, and arXiv links |
+| `dist/site-data.js` | Results, authors, profile links, and other publication metadata |
 | `dist/assets/` | Paper, videos, posters, figures, and transcript |
 | `.github/workflows/pages.yml` | Manual deployment workflow |
 | `scripts/set-pages-url.py` | Deployment-specific canonical and sharing URLs |
