@@ -9,6 +9,18 @@
 .stories-intro h2 + p, .analysis-copy h2 + p { margin-top: .875rem; }
 .drive-key summary { padding-block: .4rem; }
 
+#results .ours, .story-result .ours, .evidence-ours { color: #236075; }
+#results .baseline, .story-result .baseline, .evidence-bc { color: #89502e; }
+@media (hover: none) { #figure-dialog .keyboard-hint { display: none; } }
+.evidence-picker button { min-height: 32px; padding: .25rem .7rem; }
+.ablation .trial-dots { gap: .35rem; margin-top: .45rem; }
+.ablation .trial-dots i { width: .9rem; }
+.ablation .crop-score { color: #616f72; }
+.chart-axis { position: relative; height: 1.2em; }
+.chart-axis span { position: absolute; left: 0; transform: translateX(-50%); }
+.chart-axis span:nth-child(2) { left: 50%; }
+.chart-axis span:last-child { left: 100%; }
+
 @media (min-width: 900px) and (min-height: 620px) {
   #results, #stories { padding-block: 0; }
 
@@ -123,6 +135,8 @@
     line-height: 1.42;
   }
 
+  .results-details :is(th, td) { padding: .45rem .25rem; line-height: 1.35; }
+  .results-details th[scope=row] { white-space: normal; }
   .results-counts .evaluation-note { margin-bottom: .65rem; }
   .stories-intro .drive-legend { row-gap: .25rem; }
   .evidence-intro { margin-bottom: .75rem; }

@@ -25,6 +25,7 @@
   const maps = window.FOVEANAV_MODEL_MAPS;
   const trace = window.FOVEANAV_TOKEN_FILM;
   const trialHeading = byId('gaze-trial');
+  const momentCue = byId('gaze-moment-cue');
   const bytes = encoded => Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
   const centers = bytes(trace.centers), tokenColors = bytes(trace.pca);
   const filmWeights = new DataView(bytes(trace.prior).buffer);
@@ -53,10 +54,10 @@
     surround = pixels.getImageData(0, 0, width, height).data;
     patchSurround = new Uint8ClampedArray(surround.length);
     for (let i = 0; i < surround.length; i += 4) {
-      const base = .55 * (.2126 * original[i] + .7152 * original[i+1] + .0722 * original[i+2]);
-      patchSurround[i] = base + .45 * 18;
-      patchSurround[i+1] = base + .45 * 37;
-      patchSurround[i+2] = base + .45 * 48;
+      const base = .29 * (.2126 * original[i] + .7152 * original[i+1] + .0722 * original[i+2]);
+      patchSurround[i] = base + 4;
+      patchSurround[i+1] = base + 9;
+      patchSurround[i+2] = base + 12;
       const luma = .55 * (.2126 * surround[i] + .7152 * surround[i + 1] + .0722 * surround[i + 2]);
       surround[i] = luma + .45 * 18;
       surround[i + 1] = luma + .45 * 37;
@@ -221,13 +222,14 @@
     byId('gaze-readout').hidden = isFilm;
     byId('gaze-path-details').hidden = isFilm;
     filmIndex = -1;
-    film.setAttribute('aria-pressed', String(isFilm));
+    momentCue.hidden = isFilm;
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(!isFilm && scenes[i] === scene)));
   }
   function select(index) {
     pendingFilm = null;
     replay.pause();
     scene = scenes[index];
+    momentCue.textContent = scene.label;
     showTrialAt(Math.round(scene.time * trace.fps));
     original = null;
     photo.src = scene.src;
@@ -268,9 +270,8 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
-    const stamp = document.createElement('span');
-    stamp.textContent = item.time.toFixed(1) + ' s';
-    button.append(stamp, document.createTextNode(item.label));
+    button.textContent = item.time.toFixed(1) + ' s';
+    button.setAttribute('aria-label', button.textContent + ' · ' + item.label);
     button.addEventListener('click', () => select(i));
     byId('gaze-moments').append(button);
     return button;
@@ -282,15 +283,14 @@
     frame.classList.toggle('smooth-gaze', !patch);
     viewButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gazeView === view)));
     viewGuide.textContent = patch
-      ? 'The white square marks the selected patch. Color stays strongest where the gaze weight is highest.'
-      : 'The white ring marks the selected gaze. The gold contour connects locations with the same gaze weight.';
-    const track = patch ? 'patch-gaze' : 'recorded-gaze';
-    const url = 'assets/gaze-lab/' + track + '.mp4?v=cart-cone';
+      ? 'The square marks the selected patch. Low-weight patches are dimmed.'
+      : 'The ring marks the gaze point. The gold line connects points of equal gaze weight.';
+    const url = 'assets/gaze-lab/' + (patch ? 'patch-gaze.mp4?v=contrast' : 'recorded-gaze.mp4?v=cart-cone');
     pendingFilm = replay.hidden ? null : pendingFilm || { time: replay.currentTime, play: !replay.paused };
     replay.pause();
     replay.querySelector('source').src = url;
     replay.querySelector('a').href = url;
-    replay.poster = 'assets/gaze-lab/' + (patch ? 'patch-gaze' : 'replay-poster') + '.webp';
+    replay.poster = 'assets/gaze-lab/' + (patch ? 'patch-gaze.webp?v=contrast' : 'replay-poster.webp');
     replay.setAttribute('aria-label', patch ? 'Recorded gaze weights on the 20 by 15 camera patch grid' : 'Recorded gaze weights with smooth interpolation');
     replay.load();
     if (scene && !frame.hidden) paintWeights();

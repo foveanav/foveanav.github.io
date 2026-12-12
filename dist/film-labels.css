@@ -1,26 +1,53 @@
-/* The MP4 carries the same 52/1280 title strip for native fullscreen and downloads.
-   Inline playback replaces that strip with browser text at a readable size. */
-.film-frame{width:100%;overflow:hidden}
-.film-names{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:36px;background:#162b37;color:white;font-size:15px;font-weight:650;line-height:1.25}
-.film-names>span{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:4px;padding:5px 9px}
-.film-names .film-ours{color:#9edcff}
-.film-names .film-bc{color:#ffbf8b;position:relative}
-.film-names .film-bc small:not(:empty){position:absolute;right:6px;top:calc(100% + 8px);z-index:1;background:#162b37;color:white;border-radius:3px;padding:3px 6px;font-size:12px;white-space:nowrap;pointer-events:none}
-.film-names small,.film-names .film-speed{font-size:13px;font-weight:500;color:#d5e4eb}
-.film-names .film-speed{justify-content:flex-end}
-.film-screen{overflow:hidden}
-.film-screen video:not(:fullscreen){width:100%;margin-top:-4.0625%;border-radius:0;aspect-ratio:auto;height:auto}
-.film-screen video:fullscreen{margin:0;width:100%;height:100%;object-fit:contain}
-.film-screen video:-webkit-full-screen{margin:0;width:100%;height:100%;object-fit:contain}
-@media(max-width:480px){
-  .film-names{font-size:14px;min-height:34px}
-  .film-names>span{padding-inline:6px}
-  .film-names small{font-size:12px}
+/* Inline labels replace the 36px header in the 1280px movie. Native fullscreen uses the movie. */
+.film-frame { width: 100%; overflow: hidden; }
+.film-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  min-height: 28px;
+  background: #f4f7f6;
+  color: #495c60;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.film-names > span { display: flex; align-items: center; gap: .45em; padding: 2px 8px; }
+.film-ours { color: #236075; }
+.film-bc { position: relative; color: #89502e; }
+.film-names :is(.film-ours, .film-bc)::before {
+  content: "";
+  width: .8em;
+  height: 2px;
+  flex: none;
+  background: currentColor;
+}
+.film-bc small:not(:empty) {
+  position: absolute;
+  right: 5px;
+  top: calc(100% + 6px);
+  z-index: 1;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #f4f7f6f2;
+  color: #364a50;
+  font-size: .75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.film-names .film-speed { justify-content: flex-end; font-size: .8125rem; font-weight: 500; }
+.film-screen { overflow: hidden; }
+.film-screen video:not(:fullscreen) { width: 100%; margin-top: -2.8125%; border-radius: 0; aspect-ratio: auto; height: auto; }
+.film-screen video:fullscreen { margin: 0; width: 100%; height: 100%; object-fit: contain; }
+.film-screen video:-webkit-full-screen { margin: 0; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 600px) {
+  .film-names { min-height: 24px; font-size: .8125rem; }
+  .film-names > span { padding-inline: 6px; }
 }
 
 /* Both cameras share one video clock, including in native fullscreen. */
 .drive .film-screen{position:relative;container-type:inline-size}
-.drive .external-label{position:absolute;inset-inline:0;top:37.5cqw;min-height:2.8125cqw;padding:0 8px;display:flex;align-items:center;background:#162b37;color:#dceaf0;font-size:14px;line-height:1.3;pointer-events:none}
+.drive .external-label{position:absolute;inset-inline:0;top:37.5cqw;min-height:max(1rem,2.1875cqw);padding:0 8px;display:flex;align-items:center;background:#f4f7f6;color:#495c60;font-size:.75rem;line-height:1.25;pointer-events:none}
 #sign .external-label{top:27.5cqw}
 .drive-legend{display:flex;flex-wrap:wrap;gap:7px 20px;margin:16px 0 7px}
 .drive-legend>span{display:inline-flex;align-items:center;gap:7px;font-size:14px}

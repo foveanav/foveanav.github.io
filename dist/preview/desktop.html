@@ -33,7 +33,8 @@
       resize();
     });
     function showSection() {
-      const target = location.hash === '#gaze' ? '../#gaze' : '../#top';
+      const section = ['#gaze', '#outcome-demo'].includes(location.hash) ? location.hash : '#top';
+      const target = '../' + section;
       if (frame.getAttribute('src') !== target) frame.src = target;
     }
     resize();

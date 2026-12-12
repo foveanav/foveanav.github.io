@@ -54,7 +54,12 @@ html { scroll-padding-top: var(--header-height); }
   line-height: 1.45;
 }
 .cover-figure strong { font-weight: 650; display: block; }
-.blog-title { position: relative; z-index: 2; width: min(1200px, calc(100% - 10vw)); margin-inline: auto; }
+.blog-title {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, calc(100% - 10vw));
+  margin-inline: clamp(5vw, calc((100% - 1200px) / 2), 18vw) auto;
+}
 .blog-intro { max-width: 49%; }
 .blog-intro .project-name {
   font-size: clamp(3rem, 6.4vw, 6.3rem);
@@ -114,7 +119,7 @@ main .story-heading h3, .gaze-heading h2, .field-heading h2, .analysis-copy h2 {
   main { --scene-inset: clamp(3.5rem, 8svh, 5rem); }
   main > .section { padding-block: var(--scene-inset); }
 }
-@media (max-width: 1100px), (max-aspect-ratio: 4/3) {
+@media (max-width: 1100px), (max-aspect-ratio: 3/2) {
   .hero.container.blog { display: flex; flex-direction: column; padding: 0; }
   .cover-figure { position: relative; height: auto; }
   .cover-photo { height: auto; aspect-ratio: 4 / 3; }
@@ -128,7 +133,7 @@ main .story-heading h3, .gaze-heading h2, .field-heading h2, .analysis-copy h2 {
     background: transparent;
   }
   .cover-figure strong { display: inline; color: #fff; margin-right: .35em; }
-  .blog-title { width: min(36rem, calc(100% - 40px)); padding-block: 1.2rem 1.75rem; margin-block: auto; }
+  .blog-title { width: min(36rem, calc(100% - 40px)); padding-block: 1.2rem 1.75rem; margin: auto; }
   .blog-intro { max-width: none; }
   .blog-intro .abstract { margin-top: .8rem; }
   @media (min-width: 601px) and (orientation: landscape) {
@@ -190,7 +195,7 @@ main .story-heading h3, .gaze-heading h2, .field-heading h2, .analysis-copy h2 {
 
   main :is(.section-heading, .field-heading, .story-heading, .outcome-intro,
            .gaze-heading, .analysis-copy, .evidence-scene) > p:first-of-type,
-  #results .section-heading > p:first-of-type, #trial-description, .gaze-tools #gaze-view-guide,
+  #results .section-heading > p:first-of-type, #trial-description,
   .train-caption p, .ablation p:not(.small-note) {
     font-size: .875rem;
     line-height: 1.48;

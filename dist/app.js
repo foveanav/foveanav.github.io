@@ -131,6 +131,28 @@ document.querySelectorAll('[data-seek-player]').forEach((button) => button.addEv
   }
   video.scrollIntoView({block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
 }));
+for (const group of document.querySelectorAll('.moment-links')) {
+  const buttons = [...group.querySelectorAll('button')];
+  const video = byId(buttons[0].dataset.seekPlayer);
+  const caption = document.createElement('span');
+  caption.className = 'moment-caption';
+  caption.setAttribute('role', 'status');
+  group.append(caption);
+  for (const button of buttons) {
+    button.setAttribute('aria-label', button.textContent + ' · ' + button.title);
+  }
+  function showMoment() {
+    const selected = video.paused && !video.seeking && buttons.find(button => Math.abs(video.currentTime - Number(button.dataset.time)) < .05);
+    for (const button of buttons) {
+      if (button === selected) button.setAttribute('aria-current', 'time');
+      else button.removeAttribute('aria-current');
+    }
+    const text = selected ? selected.title : 'Key moments';
+    if (caption.textContent !== text) caption.textContent = text;
+  }
+  for (const event of ['play', 'pause', 'seeking', 'seeked', 'emptied']) video.addEventListener(event, showMoment);
+  showMoment();
+}
 const dialog = byId('overview-dialog');
 const overview = byId('overview-video');
 const figureDialog = byId('figure-dialog');
@@ -156,6 +178,7 @@ byId('close-overview').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => overview.pause());
 document.querySelectorAll('[data-open-figure]').forEach((link) => link.addEventListener('click', (event) => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (link.hasAttribute('data-mobile-original') && matchMedia('(max-width: 600px)').matches) return;
   event.preventDefault();
   if (!openModal(figureDialog, link)) return;
   byId('figure-title').textContent = link.dataset.figureTitle;
@@ -199,7 +222,7 @@ project.tasks.forEach((task) => {
     const label = document.createElement('div');
     label.className = 'chart-label';
     const title = document.createElement('strong'); title.textContent = task.short;
-    const note = document.createElement('span'); note.textContent = `${task.n} trials each`;
+    const note = document.createElement('span'); note.textContent = `${task.n} trials`;
     label.append(title, note); row.append(label);
     const bars = document.createElement('div'); bars.className = 'chart-bars';
     bars.setAttribute('role', 'img');

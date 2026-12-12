@@ -4,7 +4,7 @@
   let currentTrial, showingPoster = true;
   function updateTrial(sourceChanged) {
     if (sourceChanged) {
-      const url = trial.querySelector('source').getAttribute('src');
+      const url = trial.querySelector('source').getAttribute('src').split('?')[0];
       currentTrial = Object.values(window.FOVEANAV_TRIALS).find(scene => url === scene.base + '.mp4');
     }
     if (!currentTrial) return;

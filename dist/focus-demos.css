@@ -1,4 +1,4 @@
-/* Keep the live camera and its three measured patch maps in the same reading column. */
+/* Keep the camera beside its controls and measured patch maps on wide screens. */
 .gaze-figure, .train-animation {
   background: transparent;
   border: 0;
@@ -6,8 +6,7 @@
   padding: 0;
 }
 
-.gaze-views { margin: .7rem 0 0; }
-.gaze-view, .gaze-tools, .patch-tokens { min-width: 0; }
+.gaze-camera, .gaze-tools, .patch-tokens { min-width: 0; }
 .gaze-readout { flex-wrap: wrap; gap: .4rem 1rem; }
 .gaze-readout > div { width: 100%; }
 .gaze-readout p { margin: 0; font-size: .9rem; }
@@ -37,13 +36,11 @@
   }
   .gaze-heading { margin-bottom: 1rem; }
   .outcome-intro p, .gaze-heading p { max-width: 80ch; margin: .875rem 0 0; }
-  .gaze-figure { row-gap: .8rem; }
-  .gaze-tools { grid-column: 2; grid-row: 1 / span 2; }
-  .gaze-figure .patch-tokens { grid-column: 1; margin: 0; padding: 0; }
+  .gaze-figure { row-gap: 1rem; grid-template-rows: auto 1fr; }
+  .gaze-camera { grid-column: 1; grid-row: 1 / span 2; }
+  .gaze-tools { grid-column: 2; grid-row: 1; }
+  .gaze-figure .patch-tokens { grid-column: 2; grid-row: 2; margin: 0; padding: 0; }
   .gaze-path-details { margin-top: .5rem; }
-  .gaze-tools h4 { margin-block: .8rem .35rem; }
-  .gaze-tools .gaze-views button { min-height: 36px; }
-  .gaze-moments button { min-height: 36px; }
 }
 
 .trial-copy #trial-description { margin-bottom: 0; }
@@ -91,9 +88,6 @@
   .trial-results .outcome-stats { margin: 0; gap: .3rem 1rem; }
   .trial-results .outcome-stats p { flex: 1 1 12rem; line-height: 1.4; }
   .trial-results .outcome-key { white-space: nowrap; }
-  .gaze-moments { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .gaze-moments button { padding: .35rem .45rem; line-height: 1.25; }
-  .gaze-moments span { display: block; }
   .gaze-tools .gaze-readout { margin-top: .55rem; padding-top: .55rem; }
 }
 
@@ -133,14 +127,6 @@
     font-size: .8125rem;
     line-height: 1.42;
   }
-  .gaze-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  .gaze-tools > * { grid-column: 1 / -1; }
-  .gaze-tools h3 { grid-column: 1; padding-right: .4rem; }
-  .gaze-tools .gaze-views { grid-column: 2; margin: 0; }
-  .gaze-views button { font-size: .8125rem; padding-inline: .5rem; }
-  .gaze-tools #gaze-view-guide { font-size: .8125rem; line-height: 1.42; margin: .35rem 0 .5rem; }
-  #gaze-film { justify-self: start; }
-  .gaze-tools h4 { margin: .65rem 0 .3rem; }
   .gaze-figure > .phone-disclosure { margin-top: .65rem; }
   .train-caption p { min-height: 3lh; }
   .train-paths svg text { font-size: 1.5rem; }

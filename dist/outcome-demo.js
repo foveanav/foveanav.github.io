@@ -90,13 +90,16 @@
     find('#trial-context').hidden = !context;
     find('#trial-drive-link').href = '#' + task;
     moment.dataset.time = at;
-    moment.textContent = action + ' · ' + at.toFixed(1) + ' s';
+    find('#trial-caption').textContent = action;
+    moment.textContent = at.toFixed(1) + ' s';
+    moment.setAttribute('aria-label', action + ', ' + at.toFixed(1) + ' seconds');
     moment.hidden = false;
     video.setAttribute('aria-label', title + ' FoveaNav on the left and full-image behavior cloning on the right.');
-    if (video.querySelector('source').getAttribute('src') !== base + '.mp4') {
-      video.poster = selected.poster;
-      video.querySelector('source').src = base + '.mp4';
-      video.querySelector('a').href = base + '.mp4';
+    const movie = base + '.mp4?v=light';
+    if (video.querySelector('source').getAttribute('src') !== movie) {
+      video.poster = selected.poster + '?v=light';
+      video.querySelector('source').src = movie;
+      video.querySelector('a').href = movie;
       video.load();
     }
     heldFrames.delete(video);

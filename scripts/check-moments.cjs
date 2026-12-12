@@ -72,6 +72,11 @@ const server = http.createServer((req, res) => {
     const click = (id, time) => `document.querySelector('[data-seek-player="${id}"][data-time="${time}"]').click()`;
     const verify = async (id, time, label) => {
       await until(`(()=>{const v=document.getElementById('${id}');return v.readyState>=2&&!v.seeking&&v.paused&&Math.abs(v.currentTime-${time})<0.12})()`, label);
+      await until(`(() => {
+        const group = document.getElementById('${id}').closest('.player-shell').querySelector('.moment-links');
+        const button = group.querySelector('[aria-current="time"]');
+        return button?.dataset.time === '${time}' && group.querySelector('.moment-caption').textContent === button.title;
+      })()`, label + ' caption');
       const frame = await evaluate(`(()=>{const v=document.getElementById('${id}'),c=document.createElement('canvas');c.width=64;c.height=36;const x=c.getContext('2d');x.drawImage(v,0,0,64,36);const a=x.getImageData(0,0,64,36).data;let h=2166136261,lit=0;for(let i=0;i<a.length;i+=4){h=Math.imul(h^a[i],16777619);if(a[i]+a[i+1]+a[i+2]>40)lit++;}return {hash:h,lit,t:v.currentTime}})()`);
       assert(frame.lit > 100, `${label}: decoded image must not be blank`);
       await wait(1000);
