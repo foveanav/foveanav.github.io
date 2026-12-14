@@ -18,7 +18,21 @@ for (const button of phoneToggles) {
 }
 const heldFrames = new Set();
 const pendingSeeks = new Map();
-videos.forEach((video) => {
+const cover = byId('cover-replay');
+const coverToggle = byId('cover-toggle');
+coverToggle.hidden = false;
+function showCoverState() {
+  coverToggle.classList.toggle('playing', !cover.paused);
+  coverToggle.setAttribute('aria-label', cover.paused ? 'Play gaze animation' : 'Pause gaze animation');
+}
+coverToggle.addEventListener('click', () => {
+  cover.dispatchEvent(new CustomEvent('mediaintent', {detail: cover.paused ? 'play' : 'pause'}));
+  if (cover.paused) cover.play().catch(showCoverState);
+  else cover.pause();
+});
+for (const event of ['play', 'pause']) cover.addEventListener(event, showCoverState);
+cover.querySelector('source').addEventListener('error', () => { coverToggle.hidden = true; });
+videos.filter(video => video !== cover).forEach((video) => {
   const message = document.createElement('p');
   message.className = 'media-error';
   message.setAttribute('role', 'status');

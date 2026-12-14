@@ -86,6 +86,11 @@ const server = http.createServer((req, res) => {
     };
     await fresh();
     assert.deepEqual(await evaluate("[...document.querySelectorAll('video')].filter(video => !video.loop).map(video => video.id)"), [], 'every film repeats at its end');
+    await until("!document.getElementById('cover-replay').paused && document.getElementById('cover-replay').currentTime > 0", 'cover animation starts');
+    await evaluate("document.getElementById('cover-toggle').click()");
+    assert(await evaluate("document.getElementById('cover-replay').paused"));
+    await evaluate("document.getElementById('cover-toggle').click()");
+    await until("!document.getElementById('cover-replay').paused", 'cover animation resumes');
     const bookmarks = await evaluate(`Object.fromEntries([...document.querySelectorAll('.drive')].map(article => [
       article.querySelector('video').id, [...article.querySelectorAll('[data-time]')].map(b => Number(b.dataset.time))
     ]))`);
