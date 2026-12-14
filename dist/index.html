@@ -50,8 +50,8 @@
               <source media="(max-width: 1100px), (max-aspect-ratio: 3/2)" srcset="assets/posters/forest-gaze-phone.webp?v=forest-motion">
               <img class="cover-photo" src="assets/posters/forest-gaze.webp?v=forest-motion" width="2560" height="1440" alt="A Jackal in the forest. Four lines connect its camera to an inset showing the view ahead." fetchpriority="high">
             </picture>
-            <video id="cover-replay" muted loop playsinline preload="none" poster="assets/posters/forest-glimpse.webp" aria-label="Slow forest footage with an illustrative gaze moving between the walker and nearby trees">
-              <source src="assets/media/forest-glimpse.mp4" type="video/mp4">
+            <video id="cover-replay" muted loop playsinline preload="none" poster="assets/posters/forest-glimpse.webp?v=forest-turn" aria-label="Onboard forest footage with an illustrative gaze following a walker around a tree">
+              <source src="assets/media/forest-glimpse.mp4?v=forest-turn" type="video/mp4">
             </video>
             <svg class="cover-projection" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
               <defs>
@@ -79,7 +79,7 @@
           <button id="cover-toggle" type="button" aria-controls="cover-replay" aria-label="Play gaze animation" hidden>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="cover-play" d="M4 2.5 13 8l-9 5.5z"/><path class="cover-pause" d="M3.5 3h3v10h-3zM9.5 3h3v10h-3z"/></svg>
           </button>
-          <strong>Illustrative gaze</strong> The glow shifts between the walker and nearby trees in a separate forest run.
+          <strong>Illustrative gaze</strong> In a separate forest run, the gaze glances at a tree trunk, then follows the walker around it.
         </figcaption>
       </figure>
       <div class="blog-title">
