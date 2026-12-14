@@ -1,0 +1,103 @@
+/* Desktop cover study B. The preview opts into this stylesheet. */
+#top.cover-b {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: var(--scene-height);
+  min-height: 38rem;
+  padding: 0;
+  color: var(--ink);
+  background: white;
+  text-align: center;
+}
+#top .blog-title {
+  width: min(70rem, 92%);
+  margin: 0;
+  padding: clamp(1.15rem, 3svh, 2.5rem) 0 .5rem;
+}
+#top .blog-intro { max-width: none; }
+#top .project-name {
+  font-size: clamp(2.75rem, 4vw, 4rem);
+  line-height: 1;
+  margin: 0 0 .4rem;
+}
+#top .title {
+  font-size: clamp(1.5rem, 2.1vw, 2.15rem);
+  font-weight: 500;
+}
+#top .authors, #top .resource-links { justify-content: center; }
+#top .authors { margin-top: .6rem; font-size: .97rem; }
+#top .authors, #top .affiliations { color: var(--muted); }
+#top .authors a { color: #245d64; text-decoration-color: #98b4b5; }
+#top .authors a:hover, #top .authors a:focus-visible { text-decoration-color: currentColor; }
+#top .abstract {
+  max-width: 99ch;
+  margin: .75rem auto 0;
+  color: #465557;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+#top .abstract strong { color: var(--ink); }
+#top .resource-links { gap: .5rem; margin: .85rem 0 0; }
+#top .button { padding: .4rem 1rem; }
+#top .button-dark { color: white; background: #224e50; border-color: #224e50; }
+#top .button-light { color: #294a4e; background: white; border-color: #b4c4c4; }
+#top .button-note { color: #4c6061; }
+#top .button:hover { color: #173e40; background: #eaf2f1; }
+
+#top .cover-figure {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: auto;
+  max-height: min(44vw, 44rem);
+  text-align: left;
+}
+#top .cover-window { height: 100%; aspect-ratio: auto; container-type: size; }
+#top .cover-art {
+  inset: 0 auto auto 50%;
+  width: min(calc(100cqw - 4rem), 234cqh, 90rem);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -12%);
+}
+#top .cover-art picture {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, transparent 12%, #0002 16%, #0009 23%, #000 35%);
+}
+#top #cover-replay {
+  left: 24.6%; top: 22.1%; width: 23.5%; height: 35.321%;
+  transform: perspective(23.5cqw) matrix3d(1.233831,.252374,-.233831,0, 0,1,0,0, 0,0,1,0, 0,0,0,1);
+}
+#top .projection-phone, #top .projection-wide { display: none; }
+#top .projection-bottom { display: inline; }
+#top .cover-figure figcaption {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: .6rem 1rem;
+  color: var(--muted);
+  background: white;
+}
+#top .cover-figure strong { color: var(--ink); margin: 0; }
+#top #cover-toggle {
+  order: 1;
+  flex: none;
+  margin: 0 0 0 .25rem;
+  width: 27px;
+  height: 27px;
+  border-color: #afc2c2;
+  color: #245354;
+}

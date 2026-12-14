@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="focus-demos.css?v=compact-grid">
   <link rel="stylesheet" href="focus-results.css?v=reading">
   <link rel="stylesheet" href="video-player.css?v=reading">
+  <link id="cover-b-layout" rel="stylesheet" href="cover-b.css" media="not all">
   <script src="assets/gaze-lab/scenes.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/paths.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/model-maps.js?v=cart-cone" defer></script>
@@ -27,7 +28,7 @@
   <script src="gaze-demo.js?v=compact-grid" defer></script>
   <script src="training-demo.js" defer></script>
   <script src="site-data.js?v=authors" defer></script>
-  <script src="app.js?v=forest-motion" defer></script>
+  <script src="app.js?v=cover-ab" defer></script>
   <script src="assets/trials/trial-data.js" defer></script>
   <script src="outcome-demo.js?v=light" defer></script>
   <script src="film-labels.js?v=light" defer></script>
@@ -47,6 +48,7 @@
         <div class="cover-window">
           <div class="cover-art">
             <picture>
+              <source id="cover-b-photo" media="not all" srcset="assets/posters/forest-gaze-daylight.webp">
               <source media="(max-width: 1100px), (max-aspect-ratio: 3/2)" srcset="assets/posters/forest-gaze-phone.webp?v=forest-motion">
               <img class="cover-photo" src="assets/posters/forest-gaze.webp?v=forest-motion" width="2560" height="1440" alt="A Jackal in the forest. Four lines connect its camera to an inset showing the view ahead." fetchpriority="high">
             </picture>
@@ -58,6 +60,9 @@
                 <path vector-effect="non-scaling-stroke" id="wide-far" d="M472 87 L645.15 433.17 L637 147"/>
                 <path vector-effect="non-scaling-stroke" id="wide-near" d="M472 335 L645.15 433.17 L637 348"/>
                 <path vector-effect="non-scaling-stroke" id="wide-rim" d="M472 87 L637 147 V348 L472 335 Z"/>
+                <path vector-effect="non-scaling-stroke" id="bottom-far" d="M246 221 L645.15 433.17 L481 306.45"/>
+                <path vector-effect="non-scaling-stroke" id="bottom-near" d="M246 574.21 L645.15 433.17 L481 592.73"/>
+                <path vector-effect="non-scaling-stroke" id="bottom-rim" d="M246 221 L481 306.45 V592.73 L246 574.21 Z"/>
                 <path vector-effect="non-scaling-stroke" id="phone-far" d="M40 45 L495.09 458.78 L449 119"/>
                 <path vector-effect="non-scaling-stroke" id="phone-near" d="M40 433 L495.09 458.78 L449 414"/>
                 <path vector-effect="non-scaling-stroke" id="phone-rim" d="M40 45 L449 119 V414 L40 433 Z"/>
@@ -66,6 +71,11 @@
                 <use href="#wide-far" class="ray-halo far"/><use href="#wide-far" class="ray far"/>
                 <use href="#wide-near" class="ray-halo"/><use href="#wide-near" class="ray"/>
                 <use href="#wide-rim" class="rim-halo"/><use href="#wide-rim" class="rim"/>
+              </g>
+              <g class="projection-bottom" display="none">
+                <use href="#bottom-far" class="ray-halo far"/><use href="#bottom-far" class="ray far"/>
+                <use href="#bottom-near" class="ray-halo"/><use href="#bottom-near" class="ray"/>
+                <use href="#bottom-rim" class="rim-halo"/><use href="#bottom-rim" class="rim"/>
               </g>
               <g class="projection-phone">
                 <use href="#phone-far" class="ray-halo far"/><use href="#phone-far" class="ray far"/>

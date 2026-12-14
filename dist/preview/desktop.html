@@ -6,24 +6,30 @@
   <meta name="robots" content="noindex, nofollow">
   <title>FoveaNav 데스크톱 보기</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="preview.css">
+  <link rel="stylesheet" href="preview.css?v=cover-ab">
 </head>
 <body>
   <main class="desktop-view">
     <header>
       <h1>데스크톱 보기 <small>1440 × 900</small></h1>
+      <div class="cover-choices" role="group" aria-label="표지 선택">
+        <button type="button" data-cover="a" aria-pressed="true" aria-controls="desktop-viewport">A · 현재 표지</button>
+        <button type="button" data-cover="b" aria-pressed="false" aria-controls="desktop-viewport">B · 흰 배경</button>
+      </div>
       <nav aria-label="미리보기 조작">
-        <button type="button" aria-pressed="false" aria-controls="desktop-viewport">원본 크기</button>
+        <button id="zoom" type="button" aria-pressed="false" aria-controls="desktop-viewport">원본 크기</button>
         <a href="./">미리보기 목록</a>
       </nav>
     </header>
-    <div class="viewport" id="desktop-viewport"><iframe src="../#top" title="FoveaNav 프로젝트 페이지 데스크톱 화면" allowfullscreen></iframe></div>
+    <div class="viewport" id="desktop-viewport"><iframe title="FoveaNav 프로젝트 페이지 데스크톱 화면" allowfullscreen></iframe></div>
+    <noscript><a href="../#top">프로젝트 페이지 열기</a></noscript>
     <p>원본 크기에서는 화면을 좌우로 이동할 수 있습니다.</p>
   </main>
   <script>
     const frame = document.querySelector('iframe');
     const viewport = frame.parentElement;
-    const zoom = document.querySelector('button');
+    const zoom = document.getElementById('zoom');
+    const choices = document.querySelector('.cover-choices');
     function resize() {
       frame.style.transform = viewport.classList.contains('original') ? 'none' : 'scale(' + viewport.clientWidth / 1440 + ')';
     }
@@ -32,15 +38,32 @@
       viewport.scrollTo(0, 0);
       resize();
     });
-    function showSection() {
+    function updatePreview() {
+      const variant = new URLSearchParams(location.search).get('cover') === 'b' ? 'b' : 'a';
       const section = ['#gaze', '#outcome-demo'].includes(location.hash) ? location.hash : '#top';
-      const target = '../' + section;
-      if (frame.getAttribute('src') !== target) frame.src = target;
+      choices.hidden = section !== '#top';
+      for (const button of choices.children) button.setAttribute('aria-pressed', String(button.dataset.cover === variant));
+      if (frame.contentDocument?.getElementById('top') && frame.contentWindow.setCoverVariant) {
+        frame.contentWindow.setCoverVariant(variant);
+        if (section === '#top') frame.contentWindow.scrollTo({top: 0, behavior: 'instant'});
+        else frame.contentDocument.querySelector(section).scrollIntoView({behavior: 'instant'});
+      } else {
+        frame.src = '../' + (variant === 'b' ? '?cover=b' : '') + section;
+      }
     }
+    choices.addEventListener('click', event => {
+      const variant = event.target.closest('[data-cover]')?.dataset.cover;
+      if (!variant) return;
+      const url = new URL(location.href);
+      url.searchParams.set('cover', variant);
+      if (url.href !== location.href) history.pushState(null, '', url);
+      updatePreview();
+    });
     resize();
     new ResizeObserver(resize).observe(viewport);
-    showSection();
-    window.addEventListener('hashchange', showSection);
+    updatePreview();
+    window.addEventListener('popstate', updatePreview);
+    window.addEventListener('hashchange', updatePreview);
   </script>
 </body>
 </html>

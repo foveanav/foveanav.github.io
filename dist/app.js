@@ -1,6 +1,26 @@
 /* Local static page: all media and scientific results are supplied assets. */
 const project = window.FOVEANAV;
 const byId = (id) => document.getElementById(id);
+const desktopCover = matchMedia('(min-width: 1000px)');
+let coverVariant = new URLSearchParams(location.search).get('cover');
+function applyCoverVariant() {
+  const useB = coverVariant === 'b' && desktopCover.matches;
+  const hero = byId('top');
+  if (hero.classList.contains('cover-b') === useB) return;
+  hero.classList.toggle('cover-b', useB);
+  byId('cover-b-photo').media = byId('cover-b-layout').media = useB ? 'all' : 'not all';
+  // Move the text so the reading and keyboard order follow the visible layout.
+  const title = hero.querySelector('.blog-title');
+  if (useB) hero.prepend(title);
+  else hero.append(title);
+}
+window.setCoverVariant = variant => {
+  coverVariant = variant;
+  applyCoverVariant();
+};
+desktopCover.addEventListener('change', applyCoverVariant);
+applyCoverVariant();
+
 const percent = (value) => `${value}%`;
 const videos = [...document.querySelectorAll('video')];
 const inlineVideos = videos.filter(video => !video.closest('dialog'));

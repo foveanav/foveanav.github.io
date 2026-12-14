@@ -6,22 +6,27 @@
   <meta name="robots" content="noindex, nofollow">
   <title>FoveaNav 화면 미리보기</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="preview.css">
+  <link rel="stylesheet" href="preview.css?v=cover-ab">
 </head>
 <body>
   <main class="review">
     <h1>FoveaNav 화면 미리보기</h1>
     <p>페이지를 열어 직접 조작하거나, 캡처를 눌러 원본 크기로 볼 수 있습니다.</p>
     <section aria-labelledby="hero-heading">
-      <h2 id="hero-heading">첫 화면</h2>
+      <h2 id="hero-heading">데스크톱 표지 A/B</h2>
       <nav aria-label="첫 화면 열기">
-        <a href="../#top">현재 기기에서 열기</a>
-        <a href="desktop.html#top">데스크톱 크기로 열기</a>
+        <a href="desktop.html?cover=b">같은 화면에서 A/B 전환</a>
+        <a href="../#top">현재 프로젝트 페이지</a>
+        <a class="desktop-cover-link" href="../?cover=b#top">B 전체 화면 보기</a>
       </nav>
-      <div class="captures">
-        <figure><figcaption>모바일 · 390 × 844</figcaption><a href="mobile.webp?v=forest-turn"><img src="mobile.webp?v=forest-turn" width="780" height="1688" alt="FoveaNav 모바일 첫 화면 캡처 원본"></a></figure>
-        <figure><figcaption>데스크톱 · 1440 × 900</figcaption><a href="desktop.webp?v=forest-turn"><img src="desktop.webp?v=forest-turn" width="1440" height="900" alt="FoveaNav 데스크톱 첫 화면 캡처 원본"></a></figure>
+      <div class="captures cover-pair">
+        <figure><figcaption>A · 현재 표지</figcaption><a href="desktop.webp?v=forest-turn"><img src="desktop.webp?v=forest-turn" width="1440" height="900" alt="숲 사진 왼쪽에 제목과 저자를 배치한 현재 표지"></a></figure>
+        <figure><figcaption>B · 흰 배경</figcaption><a href="desktop-b.webp"><img src="desktop-b.webp" width="1440" height="900" alt="흰 배경에 제목과 저자를 올리고 그 아래에 숲 사진을 배치한 표지"></a></figure>
       </div>
+      <details class="mobile-cover">
+        <summary>모바일 첫 화면 · 390 × 844</summary>
+        <figure><a href="mobile.webp?v=forest-turn"><img src="mobile.webp?v=forest-turn" width="780" height="1688" loading="lazy" alt="FoveaNav 모바일 첫 화면 캡처 원본"></a></figure>
+      </details>
     </section>
     <section aria-labelledby="gaze-heading">
       <h2 id="gaze-heading">게이즈 데모 · 11.2초 프레임</h2>
