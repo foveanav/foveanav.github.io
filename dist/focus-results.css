@@ -116,6 +116,12 @@
   line-height: 1.08;
 }
 .mosaic-caption p { margin-top: .6rem; max-width: 46ch; line-height: 1.5; }
+.mosaic-caption .mosaic-period {
+  margin: 0 0 .55rem;
+  font-size: .875rem;
+  font-weight: 550;
+}
+.mosaic-period span { white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
   .closing-mosaic.scroll-zoom { height: calc(var(--scene-height) + 135svh); }
   .scroll-zoom .mosaic-stage {

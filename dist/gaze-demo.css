@@ -51,7 +51,7 @@
 .gaze-moments { display: flex; flex-wrap: wrap; gap: .35rem; }
 .gaze-moments button { min-width: 2.75rem; padding-inline: .4rem; font-variant-numeric: tabular-nums; }
 #gaze-film { border: 0; background: transparent; padding-inline: .3rem; color: var(--blue); font-weight: 600; }
-#gaze-film::before { content: ''; display: inline-block; margin-right: .35em; border-block: .31em solid transparent; border-left: .48em solid currentColor; }
+#gaze-film svg { width: 1rem; height: 1rem; vertical-align: -.15em; margin-right: .3em; }
 #gaze-film span { color: var(--muted); margin-left: .25em; font-weight: 450; }
 #gaze-film:hover { text-decoration: underline; }
 .gaze-tools .gaze-hint { color: #52666c; font-size: 14px; margin-bottom: 0; }

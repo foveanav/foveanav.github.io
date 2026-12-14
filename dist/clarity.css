@@ -74,21 +74,6 @@ html { scroll-padding-top: var(--header-height); }
 .cover-projection .ray.far { stroke-width: 1.1; opacity: .75; }
 .cover-projection .rim-halo { stroke: #193333; stroke-width: 4; }
 .cover-projection .rim { stroke: #fffdf5; stroke-width: 2; }
-#cover-toggle {
-  float: right;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-left: .45rem;
-  color: #fff;
-  background: transparent;
-  border: 1px solid #ffffff80;
-  border-radius: 50%;
-}
-#cover-toggle svg { fill: currentColor; }
-#cover-toggle .cover-pause, #cover-toggle.playing .cover-play { display: none; }
-#cover-toggle.playing .cover-pause { display: block; }
 .cover-figure figcaption {
   position: absolute;
   right: 4vw;

@@ -80,10 +80,10 @@
       </div>
       <div class="train-caption"><h3></h3><p></p></div>
       <div class="train-timeline video-controls" role="group" aria-label="Training animation playback">
-        <button type="button" id="train-play" class="video-toggle">Pause</button>
+        <button type="button" id="train-play" class="video-toggle" aria-controls="training-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><use/></svg></button>
         <input id="train-time" class="video-timeline" aria-label="Training loop" type="range" min="0" max="${duration}" value="0" step="0.1">
         <output class="video-time" for="train-time" aria-live="off"></output>
-        <button type="button" id="train-restart" class="video-action">Restart</button>
+        <button type="button" id="train-restart" class="video-action" aria-controls="training-demo" aria-label="Restart training animation" title="Restart training animation"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/playback.svg#restart"/></svg></button>
       </div>
     </div>`;
 
@@ -133,7 +133,8 @@
     slider.value = String(time);
     slider.style.setProperty('--played', (time / duration * 100) + '%');
     slider.setAttribute('aria-valuetext', stages[stage].title + ', ' + Math.floor(time) + ' seconds');
-    find('output').textContent = Math.floor(time) + ' / ' + duration + ' s';
+    const seconds = (Math.floor(time * 10) / 10).toFixed(1).padStart(4, '0');
+    find('output').textContent = '0:' + seconds + ' / 0:' + duration.toFixed(1);
   }
   function tick(timestamp) {
     if (lastFrame !== null) time = (time + (timestamp - lastFrame) / 1000) % duration;
@@ -145,8 +146,10 @@
     if (animation !== null) cancelAnimationFrame(animation);
     animation = null;
     lastFrame = null;
-    toggle.textContent = wantsPlayback ? 'Pause' : 'Play';
-    toggle.setAttribute('aria-label', (wantsPlayback ? 'Pause' : 'Play') + ' training animation');
+    const action = wantsPlayback ? 'Pause' : 'Play';
+    toggle.title = action + ' training animation';
+    toggle.setAttribute('aria-label', toggle.title);
+    toggle.querySelector('use').setAttribute('href', 'assets/playback.svg#' + action.toLowerCase());
     if (wantsPlayback && visible && !document.hidden) animation = requestAnimationFrame(tick);
   }
   toggle.addEventListener('click', () => { wantsPlayback = !wantsPlayback; playback(); });

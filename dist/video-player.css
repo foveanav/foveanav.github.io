@@ -3,12 +3,14 @@
   --control-ink: #20565b;
   display: flex;
   align-items: center;
-  gap: clamp(.45rem, 1.3vw, 1rem);
-  min-height: 44px;
-  padding: 3px 10px;
-  background: #f2f6f5;
+  gap: .55rem;
+  min-height: 40px;
+  padding: 2px .65rem 2px .25rem;
+  border: 1px solid #bdd0cc;
+  border-radius: .65rem;
+  background: rgb(249 252 251 / .97);
+  box-shadow: 0 2px 8px #0b25231a;
   color: #38545a;
-  border-bottom: 1px solid #d5dfdd;
 }
 .video-controls button {
   flex: none;
@@ -18,19 +20,22 @@
   width: 36px;
   padding: 0;
   border: 0;
-  border-radius: .35rem;
+  border-radius: 50%;
   background: transparent;
   color: var(--control-ink);
 }
-.video-controls .video-toggle {
+.video-controls svg { width: 18px; height: 18px; pointer-events: none; }
+.video-controls .video-toggle svg {
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 50%;
   background: var(--control-ink);
-  color: white;
+  fill: white;
 }
-.video-controls .video-toggle:hover { background: #133e43; }
+.video-controls .video-toggle:hover svg { background: #133e43; }
 .video-controls .video-action:hover { background: #dbe8e5; }
-.video-controls svg { width: 18px; height: 18px; }
-.video-toggle svg { fill: currentColor; }
-.video-action svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.video-action svg, #gaze-film svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .video-time {
   font-size: .82rem;
   font-weight: 500;
@@ -72,8 +77,16 @@
 .video-player > .video-controls {
   position: absolute;
   z-index: 2;
-  inset: auto 0 0;
-  background: rgb(242 246 245 / .96);
+  inset: auto .5rem .5rem;
+}
+.cover-window > .video-controls {
+  inset: auto auto .65rem 50%;
+  width: min(18rem, calc(100% - 1rem));
+  transform: translateX(-50%);
+}
+@media (min-width: 1101px) and (min-aspect-ratio: 3/2) {
+  #top:not(.cover-b) .blog-title { pointer-events: none; }
+  #top:not(.cover-b) .blog-intro { pointer-events: auto; }
 }
 .video-controls {
   opacity: 0;

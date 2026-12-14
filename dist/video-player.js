@@ -1,25 +1,17 @@
 // Keep native controls until the inline transport is ready.
 (() => {
-  const paths = {
-    play: 'M7 4.5 19 12 7 19.5z',
-    pause: 'M6 5h4v14H6z M14 5h4v14h-4z',
-    expand: 'M9 4H4v5 M15 4h5v5 M4 15v5h5 M20 15v5h-5',
-    shrink: 'M4 9h5V4 M15 4v5h5 M9 20v-5H4 M20 15h-5v5',
-    sound: 'M4 9h4l5-4v14l-5-4H4z M16 8a6 6 0 0 1 0 8 M19 5a10 10 0 0 1 0 14',
-    muted: 'M4 9h4l5-4v14l-5-4H4z M16 9l5 6 M21 9l-5 6'
-  };
   function setButton(button, label, icon) {
     if (button.title === label) return;
     button.title = label;
     button.setAttribute('aria-label', label);
-    button.querySelector('path').setAttribute('d', paths[icon]);
+    button.querySelector('use').setAttribute('href', 'assets/playback.svg#' + icon);
   }
   function button(className, video) {
     const node = document.createElement('button');
     node.type = 'button';
     node.className = className;
     node.setAttribute('aria-controls', video.id);
-    node.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path/></svg>';
+    node.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use/></svg>';
     return node;
   }
   function clock(seconds, tenths) {
@@ -28,8 +20,9 @@
     const whole = String(Math.floor(seconds) % 60).padStart(2, '0');
     return minutes + ':' + whole + (tenths ? '.' + Math.floor(seconds * 10 + 0.00001) % 10 : '');
   }
-  for (const video of document.querySelectorAll('video[controls]')) {
-    const shell = video.closest('.film-frame, .gaze-view, .overview-player');
+  for (const video of document.querySelectorAll('video[controls], #cover-replay')) {
+    const shell = video.closest('.cover-window, .film-frame, .gaze-view, .overview-player');
+    const isCover = video.id === 'cover-replay';
     if (!shell) continue;
 
     const bar = document.createElement('div');
@@ -37,6 +30,12 @@
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', 'Video playback');
     const toggle = button('video-toggle', video);
+    if (isCover) {
+      toggle.id = 'cover-toggle';
+      const hideTransport = () => { bar.hidden = true; };
+      video.addEventListener('error', hideTransport);
+      video.querySelector('source').addEventListener('error', hideTransport);
+    }
     const timeline = document.createElement('input');
     timeline.type = 'range';
     timeline.className = 'video-timeline';
@@ -81,7 +80,7 @@
       updateAudio();
       bar.append(audio);
     }
-    if (document.fullscreenEnabled || video.webkitEnterFullscreen) {
+    if (!isCover && (document.fullscreenEnabled || video.webkitEnterFullscreen)) {
       const fullscreen = button('video-action', video);
       function updateFullscreen() {
         const active = document.fullscreenElement === shell;
@@ -101,7 +100,8 @@
       const position = ready ? video.currentTime : 0;
       const elapsed = clock(position, ready && video.duration < 60);
       const duration = clock(video.duration, ready && video.duration < 60);
-      setButton(toggle, video.paused ? 'Play video' : 'Pause video', video.paused ? 'play' : 'pause');
+      const action = video.paused ? 'Play' : 'Pause';
+      setButton(toggle, action + (isCover ? ' gaze animation' : ' video'), action.toLowerCase());
       timeline.disabled = !ready;
       timeline.max = ready ? video.duration : 1;
       timeline.value = position;

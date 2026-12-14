@@ -111,7 +111,6 @@
 .train-caption h3 { margin: 0; font-size: 19px; line-height: 1.4; }
 .train-caption p { margin: 5px 0 0; min-height: 3.3em; max-width: 83ch; line-height: 1.65; font-size: 16px; }
 .train-timeline { margin-top: .375rem; }
-.train-timeline.video-controls button { width: auto; padding-inline: .7rem; font-size: .875rem; }
 @media (max-width: 800px) {
   .train-panels { grid-template-columns: 1fr 1fr; }
   .train-feedback { grid-column: 1/-1; }

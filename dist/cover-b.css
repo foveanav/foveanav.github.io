@@ -72,11 +72,13 @@
   mask-image: linear-gradient(to bottom, transparent 12%, #0002 16%, #0009 23%, #000 35%);
 }
 #top #cover-replay {
-  left: 24.6%; top: 22.1%; width: 23.5%; height: 35.321%;
-  transform: perspective(23.5cqw) matrix3d(1.233831,.252374,-.233831,0, 0,1,0,0, 0,0,1,0, 0,0,0,1);
+  left: 29%; top: 25.6%; width: 20.3%; height: 31%;
+  /* Map the camera image to #bottom-rim, with its crosswise edges following the bumper. */
+  transform: perspective(20.3cqw) matrix3d(1.171055,-.350451,-.171055,0, .072261,1.050041,-.058255,0, 0,0,1,0, 0,0,0,1);
 }
 #top .projection-phone, #top .projection-wide { display: none; }
 #top .projection-bottom { display: inline; }
+#top .hidden-ray { stroke: #fffbed; stroke-width: 1; stroke-dasharray: 2 5; opacity: .42; }
 #top .cover-figure figcaption {
   position: static;
   display: flex;
@@ -92,12 +94,3 @@
   background: white;
 }
 #top .cover-figure strong { color: var(--ink); margin: 0; }
-#top #cover-toggle {
-  order: 1;
-  flex: none;
-  margin: 0 0 0 .25rem;
-  width: 27px;
-  height: 27px;
-  border-color: #afc2c2;
-  color: #245354;
-}

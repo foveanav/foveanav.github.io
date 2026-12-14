@@ -91,6 +91,20 @@ const server = http.createServer((req, res) => {
     assert(await evaluate("document.getElementById('cover-replay').paused"));
     await evaluate("document.getElementById('cover-toggle').click()");
     await until("!document.getElementById('cover-replay').paused", 'cover animation resumes');
+    const missingTransports = await evaluate(`[...document.querySelectorAll('video')].filter(video => {
+      const bar = video.closest('.video-player')?.querySelector('.video-controls');
+      return !bar?.querySelector('.video-toggle use') || !bar.querySelector('.video-timeline');
+    }).map(video => video.id)`);
+    assert.deepEqual(missingTransports, [], 'all project films have an icon and seek bar');
+    await evaluate(`document.querySelector('#train-play').click();
+      const time = document.querySelector('#train-time');
+      time.value = 5.5;
+      time.dispatchEvent(new Event('input'));`);
+    assert.equal(await evaluate("document.querySelector('#train-play use').getAttribute('href')"), 'assets/playback.svg#play');
+    assert.equal(await evaluate("document.querySelector('.train-timeline output').textContent"), '0:05.5 / 0:16.0');
+    await evaluate("document.querySelector('#train-restart').click()");
+    assert.equal(await evaluate("document.querySelector('#train-time').valueAsNumber"), 0);
+    console.log('PASS shared film controls and training seek/restart');
     const bookmarks = await evaluate(`Object.fromEntries([...document.querySelectorAll('.drive')].map(article => [
       article.querySelector('video').id, [...article.querySelectorAll('[data-time]')].map(b => Number(b.dataset.time))
     ]))`);
