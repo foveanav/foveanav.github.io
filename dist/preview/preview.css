@@ -6,9 +6,9 @@ h2 { font-size: 1.4rem; }
 a { color: #145e73; text-underline-offset: .2em; }
 a:focus-visible, button:focus-visible { outline: 3px solid #176a81; outline-offset: 3px; }
 .review { max-width: 72rem; margin: auto; padding: 2rem clamp(1rem, 3vw, 2rem); }
-.review > p, .desktop-view p { margin-top: .5rem; color: #506366; }
+.review > p { margin-top: .5rem; color: #506366; }
 .review section { margin-top: 1.75rem; border-top: 1px solid #d5dede; padding-top: 1.2rem; }
-nav, .desktop-view header { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+nav, .live-view header { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
 nav a, header a { display: inline-flex; align-items: center; min-height: 44px; }
 .captures { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 7fr); align-items: start; gap: 1rem; }
 .captures.cover-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -18,13 +18,22 @@ nav a, header a { display: inline-flex; align-items: center; min-height: 44px; }
 figcaption { margin-bottom: .35rem; font-size: .9rem; color: #506366; }
 figure a { display: block; width: fit-content; max-width: 100%; }
 figure img { display: block; max-width: 100%; width: auto; height: auto; max-height: 32rem; border: 1px solid #cfdbdc; }
-.desktop-view { max-width: 1440px; margin: 0 auto; }
-.desktop-view header { justify-content: space-between; padding: .4rem 1rem; }
-.desktop-view h1 { font-size: 1.1rem; }
-.desktop-view small, .desktop-view p { font-size: .875rem; font-weight: 400; }
-.desktop-view p { margin-inline: 1rem; }
-.viewport { aspect-ratio: 1440 / 900; width: 100%; overflow: hidden; background: #f3f5f5; }
-.viewport:not(.original) { width: min(100%, calc(160svh - 9rem)); margin-inline: auto; }
+.live-view { display: flex; flex-direction: column; height: 100dvh; }
+.live-view header { justify-content: space-between; padding: .4rem 1rem; }
+.live-view h1 { font-size: 1.1rem; }
+.live-view small { font-size: .875rem; font-weight: 400; }
+.preview-stage { flex: 1; min-height: 0; container-type: size; background: #f3f5f5; }
+.viewport {
+  --frame-width: 1440px;
+  --frame-height: 900px;
+  --aspect: 1.6;
+  width: min(100cqw, var(--frame-width), calc(100cqh * var(--aspect)));
+  aspect-ratio: var(--aspect);
+  margin-inline: auto;
+  overflow: hidden;
+  outline: 1px solid #cfdbdc;
+}
+.viewport.mobile { --frame-width: 390px; --frame-height: 844px; --aspect: calc(390 / 844); }
 header button {
   min-height: 44px;
   padding: 0 .75rem;
@@ -36,11 +45,10 @@ header button {
   cursor: pointer;
 }
 header button[aria-pressed="true"] { color: white; background: #145e73; }
-.cover-choices { display: inline-flex; gap: .15rem; padding: .15rem; border-radius: .45rem; background: #edf2f2; }
-.cover-choices[hidden] { display: none; }
-.cover-choices button { border: none; min-height: 40px; background: transparent; font-weight: 600; }
-.viewport.original { aspect-ratio: auto; height: min(900px, 80svh); overflow: auto; }
-.viewport iframe { display: block; width: 1440px; height: 900px; border: 0; transform-origin: top left; }
+.view-choices { display: inline-flex; gap: .15rem; padding: .15rem; border-radius: .45rem; background: #edf2f2; }
+.view-choices button { border: none; min-height: 40px; background: transparent; font-weight: 600; }
+.viewport.original { width: min(100cqw, var(--frame-width)); height: min(100cqh, var(--frame-height)); overflow: auto; }
+.viewport iframe { display: block; width: var(--frame-width); height: var(--frame-height); border: 0; transform-origin: top left; }
 .studies { margin-top: 2rem; border-top: 1px solid #d5dede; }
 .studies summary { padding: .8rem 0; cursor: pointer; font-weight: 600; }
 .studies .captures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -51,5 +59,5 @@ header button[aria-pressed="true"] { color: white; background: #145e73; }
 @media (max-width: 42rem) {
   .captures, .captures.cover-pair, .studies .captures { grid-template-columns: 1fr; }
   .captures img { max-height: 52svh; }
-  .cover-choices { order: 1; }
+  .view-choices { order: 1; }
 }

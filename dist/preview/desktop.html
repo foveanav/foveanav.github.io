@@ -4,34 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>FoveaNav 데스크톱 보기</title>
+  <title>FoveaNav 기기별 미리보기</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="preview.css?v=cover-ab">
+  <link rel="stylesheet" href="preview.css?v=device-view">
 </head>
 <body>
-  <main class="desktop-view">
+  <main class="live-view">
     <header>
-      <h1>데스크톱 보기 <small>1440 × 900</small></h1>
-      <div class="cover-choices" role="group" aria-label="표지 선택">
-        <button type="button" data-cover="a" aria-pressed="true" aria-controls="desktop-viewport">A · 현재 표지</button>
-        <button type="button" data-cover="b" aria-pressed="false" aria-controls="desktop-viewport">B · 흰 배경</button>
+      <h1>화면 미리보기 <small id="dimensions">1440 × 900</small></h1>
+      <div class="view-choices" role="group" aria-label="화면 선택">
+        <button type="button" data-view="a" aria-pressed="true" aria-controls="preview-frame">데스크톱 A</button>
+        <button type="button" data-view="b" aria-pressed="false" aria-controls="preview-frame">데스크톱 B</button>
+        <button type="button" data-view="mobile" aria-pressed="false" aria-controls="preview-frame">모바일</button>
       </div>
       <nav aria-label="미리보기 조작">
-        <button id="zoom" type="button" aria-pressed="false" aria-controls="desktop-viewport">원본 크기</button>
+        <button id="zoom" type="button" aria-pressed="false" aria-controls="preview-frame">원본 크기</button>
         <a href="./">미리보기 목록</a>
       </nav>
     </header>
-    <div class="viewport" id="desktop-viewport"><iframe title="FoveaNav 프로젝트 페이지 데스크톱 화면" allowfullscreen></iframe></div>
+    <div class="preview-stage">
+      <div class="viewport"><iframe id="preview-frame" title="FoveaNav 프로젝트 페이지" allowfullscreen></iframe></div>
+    </div>
     <noscript><a href="../#top">프로젝트 페이지 열기</a></noscript>
-    <p>원본 크기에서는 화면을 좌우로 이동할 수 있습니다.</p>
   </main>
   <script>
     const frame = document.querySelector('iframe');
     const viewport = frame.parentElement;
     const zoom = document.getElementById('zoom');
-    const choices = document.querySelector('.cover-choices');
+    const choices = document.querySelector('.view-choices');
+    const dimensions = document.getElementById('dimensions');
     function resize() {
-      frame.style.transform = viewport.classList.contains('original') ? 'none' : 'scale(' + viewport.clientWidth / 1440 + ')';
+      frame.style.transform = viewport.classList.contains('original') ? 'none' : 'scale(' + viewport.clientWidth / frame.offsetWidth + ')';
     }
     zoom.addEventListener('click', () => {
       zoom.setAttribute('aria-pressed', String(viewport.classList.toggle('original')));
@@ -39,27 +42,39 @@
       resize();
     });
     function updatePreview() {
-      const variant = new URLSearchParams(location.search).get('cover') === 'b' ? 'b' : 'a';
-      const section = ['#gaze', '#outcome-demo'].includes(location.hash) ? location.hash : '#top';
-      choices.hidden = section !== '#top';
-      for (const button of choices.children) button.setAttribute('aria-pressed', String(button.dataset.cover === variant));
+      const params = new URLSearchParams(location.search);
+      const mobile = params.get('device') === 'mobile';
+      const view = mobile ? 'mobile' : params.get('cover') === 'b' ? 'b' : 'a';
+      const variant = view === 'b' ? 'b' : 'a';
+      viewport.classList.toggle('mobile', mobile);
+      frame.title = mobile ? 'FoveaNav 프로젝트 페이지 모바일 화면' : 'FoveaNav 프로젝트 페이지 데스크톱 화면';
+      dimensions.textContent = mobile ? '390 × 844' : '1440 × 900';
+      for (const button of choices.children) button.setAttribute('aria-pressed', String(button.dataset.view === view));
+      resize();
       if (frame.contentDocument?.getElementById('top') && frame.contentWindow.setCoverVariant) {
         frame.contentWindow.setCoverVariant(variant);
-        if (section === '#top') frame.contentWindow.scrollTo({top: 0, behavior: 'instant'});
-        else frame.contentDocument.querySelector(section).scrollIntoView({behavior: 'instant'});
+        const section = frame.contentDocument.getElementById(location.hash.slice(1));
+        if (!section || section.id === 'top') frame.contentWindow.scrollTo({top: 0, behavior: 'instant'});
+        else section.scrollIntoView({behavior: 'instant'});
       } else {
-        frame.src = '../' + (variant === 'b' ? '?cover=b' : '') + section;
+        frame.src = '../' + (variant === 'b' ? '?cover=b' : '') + location.hash;
       }
     }
     choices.addEventListener('click', event => {
-      const variant = event.target.closest('[data-cover]')?.dataset.cover;
-      if (!variant) return;
+      const button = event.target.closest('[data-view]');
+      if (!button || button.getAttribute('aria-pressed') === 'true') return;
+      const view = button.dataset.view;
       const url = new URL(location.href);
-      url.searchParams.set('cover', variant);
-      if (url.href !== location.href) history.pushState(null, '', url);
+      url.searchParams.delete('cover');
+      url.searchParams.delete('device');
+      if (view === 'mobile') url.searchParams.set('device', 'mobile');
+      if (view === 'b') url.searchParams.set('cover', 'b');
+      const atReadingPosition = frame.contentDocument?.elementFromPoint(frame.offsetWidth / 2, frame.offsetHeight / 3);
+      const section = atReadingPosition?.closest('main > section[id]');
+      if (section) url.hash = section.id;
+      history.pushState(null, '', url);
       updatePreview();
     });
-    resize();
     new ResizeObserver(resize).observe(viewport);
     updatePreview();
     window.addEventListener('popstate', updatePreview);
