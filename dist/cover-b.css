@@ -78,7 +78,17 @@
 }
 #top .projection-phone, #top .projection-wide { display: none; }
 #top .projection-bottom { display: inline; }
-#top .hidden-ray { stroke: #fffbed; stroke-width: 1; stroke-dasharray: 2 5; opacity: .42; }
+#top .projection-bottom .ray-halo { stroke: #133a39; stroke-width: 5.5; }
+#top .projection-bottom .ray { stroke: #fffdf1; stroke-width: 2.6; }
+#top .projection-bottom .ray-halo.far { stroke-width: 4.5; opacity: .95; }
+#top .projection-bottom .ray.far { stroke-width: 1.8; opacity: 1; }
+#top .hidden-ray {
+  stroke: #fffbed;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  opacity: .86;
+  filter: drop-shadow(0 1px 1px #133a39);
+}
 #top .cover-figure figcaption {
   position: static;
   display: flex;
