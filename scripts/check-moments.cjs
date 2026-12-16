@@ -87,11 +87,12 @@ const server = http.createServer((req, res) => {
     await fresh();
     assert.deepEqual(await evaluate("[...document.querySelectorAll('video')].filter(video => !video.loop).map(video => video.id)"), [], 'every film repeats at its end');
     await until("!document.getElementById('cover-replay').paused && document.getElementById('cover-replay').currentTime > 0", 'cover animation starts');
+    assert(await evaluate("!document.querySelector('.cover-window .video-controls') && !document.getElementById('cover-replay').controls"), 'cover inset has no playback bar');
     await evaluate("document.getElementById('cover-toggle').click()");
     assert(await evaluate("document.getElementById('cover-replay').paused"));
     await evaluate("document.getElementById('cover-toggle').click()");
     await until("!document.getElementById('cover-replay').paused", 'cover animation resumes');
-    const missingTransports = await evaluate(`[...document.querySelectorAll('video')].filter(video => {
+    const missingTransports = await evaluate(`[...document.querySelectorAll('video:not(#cover-replay)')].filter(video => {
       const bar = video.closest('.video-player')?.querySelector('.video-controls');
       return !bar?.querySelector('.video-toggle use') || !bar.querySelector('.video-timeline');
     }).map(video => video.id)`);
@@ -102,9 +103,12 @@ const server = http.createServer((req, res) => {
       time.dispatchEvent(new Event('input'));`);
     assert.equal(await evaluate("document.querySelector('#train-play use').getAttribute('href')"), 'assets/playback.svg#play');
     assert.equal(await evaluate("document.querySelector('.train-timeline output').textContent"), '0:05.5 / 0:16.0');
-    await evaluate("document.querySelector('#train-restart').click()");
-    assert.equal(await evaluate("document.querySelector('#train-time').valueAsNumber"), 0);
-    console.log('PASS shared film controls and training seek/restart');
+    await evaluate("document.querySelector('.train-animation .video-action').click()");
+    await until("document.fullscreenElement === document.querySelector('.train-animation') && document.querySelector('.train-animation .video-action use').getAttribute('href').endsWith('#shrink')", 'training fullscreen');
+    await evaluate("document.querySelector('.train-animation .video-action').click()");
+    await until("!document.fullscreenElement && document.querySelector('.train-animation .video-action use').getAttribute('href').endsWith('#expand')", 'training exits fullscreen');
+    assert.equal(await evaluate("document.querySelector('#train-time').valueAsNumber"), 5.5);
+    console.log('PASS shared film controls and training seek/fullscreen');
     const bookmarks = await evaluate(`Object.fromEntries([...document.querySelectorAll('.drive')].map(article => [
       article.querySelector('video').id, [...article.querySelectorAll('[data-time]')].map(b => Number(b.dataset.time))
     ]))`);

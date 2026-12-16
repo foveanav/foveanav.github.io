@@ -79,11 +79,6 @@
   z-index: 2;
   inset: auto .5rem .5rem;
 }
-.cover-window > .video-controls {
-  inset: auto auto .65rem 50%;
-  width: min(18rem, calc(100% - 1rem));
-  transform: translateX(-50%);
-}
 @media (min-width: 1101px) and (min-aspect-ratio: 3/2) {
   #top:not(.cover-b) .blog-title { pointer-events: none; }
   #top:not(.cover-b) .blog-intro { pointer-events: auto; }

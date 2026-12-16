@@ -71,7 +71,7 @@
   inset: 0;
   mask-image: linear-gradient(to bottom, transparent 12%, #0002 16%, #0009 23%, #000 35%);
 }
-#top #cover-replay {
+#top #cover-toggle {
   left: 29%; top: 25.6%; width: 20.3%; height: 31%;
   /* Map the camera image to #bottom-rim, with its crosswise edges following the bumper. */
   transform: perspective(20.3cqw) matrix3d(1.171055,-.350451,-.171055,0, .072261,1.050041,-.058255,0, 0,0,1,0, 0,0,0,1);

@@ -15,24 +15,24 @@
   <link rel="stylesheet" href="outcome-demo.css?v=light">
   <link rel="stylesheet" href="film-labels.css?v=light">
   <link rel="stylesheet" href="gaze-demo.css?v=transport">
-  <link rel="stylesheet" href="training-demo.css?v=transport">
-  <link rel="stylesheet" href="clarity.css?v=transport">
+  <link rel="stylesheet" href="training-demo.css?v=fullscreen">
+  <link rel="stylesheet" href="clarity.css?v=cover-inset">
   <link rel="stylesheet" href="focus-demos.css?v=compact-grid">
   <link rel="stylesheet" href="focus-results.css?v=evaluation-dates">
-  <link rel="stylesheet" href="video-player.css?v=transport">
-  <link id="cover-b-layout" rel="stylesheet" href="cover-b.css?v=camera-angle" media="not all">
+  <link rel="stylesheet" href="video-player.css?v=fullscreen">
+  <link id="cover-b-layout" rel="stylesheet" href="cover-b.css?v=cover-inset" media="not all">
   <script src="assets/gaze-lab/scenes.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/paths.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/model-maps.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/token-film.js?v=cart-cone" defer></script>
-  <script src="gaze-demo.js?v=compact-grid" defer></script>
-  <script src="training-demo.js?v=transport" defer></script>
+  <script src="gaze-demo.js?v=clean-smooth" defer></script>
+  <script src="training-demo.js?v=fullscreen" defer></script>
   <script src="site-data.js?v=authors" defer></script>
-  <script src="app.js?v=transport" defer></script>
+  <script src="app.js?v=cover-inset" defer></script>
   <script src="assets/trials/trial-data.js" defer></script>
   <script src="outcome-demo.js?v=light" defer></script>
   <script src="film-labels.js?v=light" defer></script>
-  <script src="video-player.js?v=transport" defer></script>
+  <script src="video-player.js?v=fullscreen" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,9 +52,11 @@
               <source media="(max-width: 1100px), (max-aspect-ratio: 3/2)" srcset="assets/posters/forest-gaze-phone.webp?v=forest-motion">
               <img class="cover-photo" src="assets/posters/forest-gaze.webp?v=forest-motion" width="2560" height="1440" alt="A Jackal in the forest. Four lines connect its camera to an inset showing the view ahead." fetchpriority="high">
             </picture>
-            <video id="cover-replay" muted loop playsinline preload="none" poster="assets/posters/forest-glimpse.webp?v=forest-turn" aria-label="Onboard forest footage with an illustrative gaze following a walker around a tree">
-              <source src="assets/media/forest-glimpse.mp4?v=forest-turn" type="video/mp4">
-            </video>
+            <button id="cover-toggle" type="button" aria-label="Play illustrative gaze animation" aria-controls="cover-replay">
+              <video id="cover-replay" muted loop playsinline preload="none" poster="assets/posters/forest-glimpse.webp?v=forest-turn" aria-label="Onboard forest footage with an illustrative gaze following a walker around a tree">
+                <source src="assets/media/forest-glimpse.mp4?v=forest-turn" type="video/mp4">
+              </video>
+            </button>
             <svg class="cover-projection" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <path vector-effect="non-scaling-stroke" id="wide-far" d="M472 87 L645.15 433.17 L637 147"/>
@@ -427,7 +429,6 @@
         <div class="mosaic-caption">
           <p class="mosaic-period">240 days from data collection to final model evaluation · <span><time datetime="2026-01-20">January 20</time> – <time datetime="2026-09-16">September 16, 2026</time></span></p>
           <h2 id="mosaic-title">850 real-robot trials</h2>
-          <p>150 onboard views from 97 recordings across the five navigation tasks.</p>
         </div>
       </div>
     </section>

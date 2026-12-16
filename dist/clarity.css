@@ -53,19 +53,24 @@ html { scroll-padding-top: var(--header-height); }
   container-type: inline-size;
 }
 .cover-photo, .cover-projection { position: absolute; inset: 0; width: 100%; height: 100%; }
-#cover-replay {
+#cover-toggle {
   position: absolute;
   left: 47.2%;
   top: 8.7%;
   width: 16.5%;
   height: 24.8%;
-  object-fit: fill;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
   background: transparent;
   transform-origin: top left;
   /* With perspective equal to the plane width, a is the left/right edge-height ratio.
      The three matrix terms are a, a × top-edge slope, and 1 − a. */
   transform: perspective(16.5cqw) matrix3d(1.233831,.252374,-.233831,0, 0,1,0,0, 0,0,1,0, 0,0,0,1);
 }
+#cover-replay { display: block; width: 100%; height: 100%; object-fit: fill; }
+#cover-toggle:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 .cover-projection { pointer-events: none; fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .projection-phone { display: none; }
 .cover-projection .ray-halo { stroke: #193333; stroke-width: 3.1; }
@@ -156,7 +161,7 @@ main .story-heading h3, .gaze-heading h2, .field-heading h2, .analysis-copy h2 {
   .cover-figure { position: relative; height: auto; }
   .cover-window { height: auto; aspect-ratio: 4 / 3; container-type: inline-size; }
   .cover-art { inset: 0; width: 100%; aspect-ratio: 4 / 3; transform: none; }
-  #cover-replay {
+  #cover-toggle {
     left: 4%; top: 4.5%; width: 40.9%; height: 38.8%;
     transform: perspective(40.9cqw) matrix3d(1.315254,.178476,-.315254,0, 0,1,0,0, 0,0,1,0, 0,0,0,1);
   }

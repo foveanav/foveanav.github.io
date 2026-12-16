@@ -285,7 +285,7 @@
     viewGuide.textContent = patch
       ? 'The square marks the selected patch. Low-weight patches are dimmed.'
       : 'The ring marks the gaze point. The gold line connects points of equal gaze weight.';
-    const url = 'assets/gaze-lab/' + (patch ? 'patch-gaze.mp4?v=contrast' : 'recorded-gaze.mp4?v=cart-cone');
+    const url = 'assets/gaze-lab/' + (patch ? 'patch-gaze.mp4?v=contrast' : 'recorded-gaze.mp4?v=clean-cone');
     pendingFilm = replay.hidden ? null : pendingFilm || { time: replay.currentTime, play: !replay.paused };
     replay.pause();
     replay.querySelector('source').src = url;

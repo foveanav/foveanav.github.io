@@ -51,7 +51,7 @@
   }
 
   root.innerHTML = `
-    <div class="train-animation">
+    <div class="train-animation" id="train-animation">
       <p class="train-note">Illustration · schematic paths and values</p>
       <div class="train-panels">
         <figure class="train-camera"><figcaption>Sampled gaze</figcaption>
@@ -83,9 +83,9 @@
         <button type="button" id="train-play" class="video-toggle" aria-controls="training-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><use/></svg></button>
         <input id="train-time" class="video-timeline" aria-label="Training loop" type="range" min="0" max="${duration}" value="0" step="0.1">
         <output class="video-time" for="train-time" aria-live="off"></output>
-        <button type="button" id="train-restart" class="video-action" aria-controls="training-demo" aria-label="Restart training animation" title="Restart training animation"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/playback.svg#restart"/></svg></button>
       </div>
-    </div>`;
+    </div>
+    <dialog class="train-fullscreen-dialog" aria-labelledby="training-title"></dialog>`;
 
   const find = selector => root.querySelector(selector);
   const slider = find('#train-time');
@@ -153,7 +153,6 @@
     if (wantsPlayback && visible && !document.hidden) animation = requestAnimationFrame(tick);
   }
   toggle.addEventListener('click', () => { wantsPlayback = !wantsPlayback; playback(); });
-  find('#train-restart').addEventListener('click', () => { time = 0; render(); playback(); });
   slider.addEventListener('input', () => {
     wantsPlayback = false;
     time = Number(slider.value);
@@ -167,7 +166,7 @@
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting && entry.intersectionRatio >= .12;
     playback();
-  }, {threshold: 0.12}).observe(root);
+  }, {threshold: 0.12}).observe(find('.train-animation'));
   render();
   playback();
 })();
