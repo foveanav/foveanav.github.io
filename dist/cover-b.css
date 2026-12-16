@@ -72,9 +72,9 @@
   mask-image: linear-gradient(to bottom, transparent 12%, #0002 16%, #0009 23%, #000 35%);
 }
 #top #cover-toggle {
-  left: 29%; top: 25.6%; width: 20.3%; height: 31%;
-  /* Map the camera image to #bottom-rim, with its crosswise edges following the bumper. */
-  transform: perspective(20.3cqw) matrix3d(1.171055,-.350451,-.171055,0, .072261,1.050041,-.058255,0, 0,0,1,0, 0,0,0,1);
+  left: 24.8%; top: 22.4%; width: 24.7%; height: 34.6%;
+  /* Project the four video corners onto the matching #bottom-rim vertices. */
+  transform: perspective(24.7cqw) matrix3d(1.168050,-.087781,-.168050,0, .063240,1.025666,-.032572,0, 0,0,1,0, 0,0,0,1);
 }
 #top .projection-phone, #top .projection-wide { display: none; }
 #top .projection-bottom { display: inline; }
