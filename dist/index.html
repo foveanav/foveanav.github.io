@@ -127,7 +127,7 @@
               <canvas id="gaze-surface" width="320" height="240" aria-hidden="true"></canvas>
               <span id="gaze-marker" aria-hidden="true"></span>
             </div>
-            <video id="gaze-replay-video" controls muted loop playsinline preload="metadata" width="640" height="480" poster="assets/gaze-lab/patch-gaze.webp?v=contrast" aria-label="Recorded gaze weights on the 20 by 15 camera patch grid">
+            <video id="gaze-replay-video" controls muted loop playsinline preload="none" width="640" height="480" poster="assets/gaze-lab/patch-gaze.webp?v=contrast" aria-label="Recorded gaze weights on the 20 by 15 camera patch grid">
               <source src="assets/gaze-lab/patch-gaze.mp4?v=contrast" type="video/mp4">
               <a href="assets/gaze-lab/patch-gaze.mp4?v=contrast">Watch the gaze replay</a>
             </video>
@@ -269,7 +269,7 @@
       <div class="results-overview">
         <div class="section-heading"><h2 id="results-title">Real-robot results</h2><p>The robots face new obstacles, distractors and changes in scenery. Watch one example from each task, then compare success rates across all trials.</p></div>
         <figure class="hero-media">
-          <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="teaser-video" controls muted loop playsinline preload="metadata" width="1280" height="516" poster="assets/posters/teaser.webp?v=light" aria-label="Onboard and overhead comparisons from five navigation tasks. FoveaNav on the left and full-image BC on the right.">
+          <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="teaser-video" controls muted loop playsinline preload="none" width="1280" height="516" poster="assets/posters/teaser.webp?v=light" aria-label="Onboard and overhead comparisons from five navigation tasks. FoveaNav on the left and full-image BC on the right.">
             <source src="assets/media/teaser.mp4?v=light" type="video/mp4">
             <a href="assets/media/teaser.mp4?v=light">Watch the short introduction.</a>
           </video></div></div>
@@ -282,7 +282,7 @@
         <div class="results-grid"><div class="ood-results"><div class="results-heading"><span>Success in unfamiliar conditions (OOD)</span><div class="legend"><span class="ours">FoveaNav</span><span class="baseline">Full-image BC</span></div></div><div id="results-chart" class="results-chart" role="list" aria-label="Success rates for the four OOD tasks"></div><div class="chart-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div></div>
         <button type="button" class="phone-disclosure" aria-controls="screen-cue-results">Screen-cue results in the familiar setting</button>
         <aside class="id-results" id="screen-cue-results" aria-labelledby="id-results-title"><h3 id="id-results-title">Screen-cue navigation</h3><p>This task is evaluated in a familiar box arrangement: an in-distribution (ID) setting.</p><div class="task-stat" data-task="screen"></div><p class="small-note"><a href="#screen">Watch the screen-cue task ↗</a></p></aside></div>
-        <p class="small-note">Each task uses a separately trained model. The chart gives the trial count per method. <a href="assets/paper/FoveaNav.pdf#page=4">Table I of the paper</a> reports all settings.</p>
+        <p class="small-note">Each task uses a separately trained model. <a href="assets/paper/FoveaNav.pdf#page=4">Table I</a> gives the trial counts per method and success rates for every setting. On clean red-bag recordings, full-image BC predicted the expert path more accurately (<a href="assets/paper/FoveaNav.pdf#page=5">Fig. 8</a>).</p>
         <details class="results-details"><summary>All results and trial counts</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Complete evaluation results"><table><caption>Closed-loop success rates (%). n denotes trials per method.</caption><thead><tr><th scope="col">Task</th><th scope="col">Setting</th><th scope="col">n</th><th scope="col">FoveaNav</th><th scope="col">BC</th></tr></thead><tbody id="results-table"></tbody></table></div></details>
         <nav class="task-index" aria-label="Explore all five tasks">
           <a href="#forest">Forest following</a>
