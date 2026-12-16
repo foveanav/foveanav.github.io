@@ -72,6 +72,19 @@
       video.addEventListener('volumechange', updateAudio);
       updateAudio();
       bar.append(audio);
+      const captions = button('video-action', video);
+      captions.textContent = 'CC';
+      captions.title = 'English captions';
+      captions.setAttribute('aria-label', captions.title);
+      const track = video.querySelector('track[kind="captions"]').track;
+      const syncCaptions = () => captions.setAttribute('aria-pressed', String(track.mode === 'showing'));
+      captions.addEventListener('click', () => {
+        track.mode = track.mode === 'showing' ? 'disabled' : 'showing';
+        syncCaptions();
+      });
+      video.textTracks.addEventListener('change', syncCaptions);
+      syncCaptions();
+      bar.append(captions);
     }
     function update() {
       const ready = Number.isFinite(video.duration) && video.duration > 0;

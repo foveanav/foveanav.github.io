@@ -15,7 +15,6 @@ In the OOD setting, we add red distractors that can be confused with the target.
 Our method checks nearby obstacles, then refocuses on the red bag to keep following the target.
 In the OOD setting, BC achieves a success rate of twenty percent, compared with ninety percent for ours.
 The BC baseline fails to identify the red bag among distractors and ends in a collision.
-BC also fails under other visual changes outside the training distribution, such as background changes, while ours remains robust.
 
 In obstacle avoidance, the robot must avoid obstacles while staying on the track.
 In the in-distribution setting, where obstacle types match those in the training data, both FoveaNav and BC successfully complete the track.
@@ -30,7 +29,7 @@ In sign-guided navigation, the robot follows arrow signs at junctions and stops 
 FoveaNav moves its gaze toward the arrow when making a turn.
 With changed sign locations and background appearance, BC often predicts the wrong direction.
 Our method focuses on the arrow cue and makes the correct turn.
-In the OOD setting for this task, ours achieves a success rate of ninety-six percent, compared with thirty-eight percent for BC.
+In the OOD setting for this task, ours achieves a success rate of ninety-six percent.
 
 In screen-cue navigation, the robot uses a screen instruction to choose the target box.
 FoveaNav moves its gaze between the screen and the boxes, using task-dependent visual cues.

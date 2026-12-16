@@ -35,6 +35,7 @@
 }
 .video-controls .video-toggle:hover svg { background: #133e43; }
 .video-controls .video-action:hover { background: #dbe8e5; }
+.video-controls .video-action[aria-pressed="true"] { color: white; background: var(--control-ink); }
 .video-action svg, #gaze-film svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .video-time {
   font-size: .82rem;
@@ -97,6 +98,17 @@
   .video-controls { transition: none; }
 }
 #overview-dialog .overview-player video { max-height: calc(94dvh - 125px); }
+@media (max-width: 480px) {
+  #overview-dialog .video-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) repeat(3, auto);
+    column-gap: .15rem;
+    padding-inline: .2rem;
+  }
+  #overview-dialog .video-timeline, #overview-dialog .video-time { grid-area: 1 / 2; }
+  #overview-dialog .video-timeline { width: 100%; padding-top: .85rem; }
+  #overview-dialog .video-time { align-self: start; justify-self: center; pointer-events: none; font-size: .75rem; }
+}
 
 /* The MP4 already includes its camera labels. In fullscreen it uses all available space. */
 .video-player:fullscreen {

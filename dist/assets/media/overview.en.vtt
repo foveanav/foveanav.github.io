@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:02.510 line:68%,end
+FoveaNav learns task-relevant gaze
+
+00:00:02.510 --> 00:00:04.200 line:68%,end
+for robust visual navigation.
+
+00:00:04.960 --> 00:00:07.160 line:68%,end
+The Fovea policy selects where to look.
+
+00:00:07.300 --> 00:00:09.990 line:68%,end
+The selected gaze becomes
+a Gaussian gaze map.
+
+00:00:10.360 --> 00:00:12.370 line:68%,end
+The navigation transformer uses this map
+
+00:00:12.370 --> 00:00:14.730 line:68%,end
+to predict a future trajectory
+from the full image.
+
+00:00:15.190 --> 00:00:17.430 line:68%,end
+The navigation transformer
+is trained with BC,
+
+00:00:17.590 --> 00:00:19.650 line:68%,end
+while the Fovea policy is trained with RL
+
+00:00:19.650 --> 00:00:22.040 line:68%,end
+using a reward based on
+trajectory prediction error.
+
+00:00:23.600 --> 00:00:25.280 line:68%,end
+We evaluate FoveaNav
+
+00:00:25.280 --> 00:00:29.180 line:68%,end
+with closed-loop real-robot deployment
+across five navigation tasks.
+
+00:00:29.460 --> 00:00:31.520 line:68%,end
+The first task is red bag following.
+
+00:00:31.870 --> 00:00:34.330 line:68%,end
+The robot follows a
+person carrying a red bag.
+
+00:00:34.710 --> 00:00:37.960 line:68%,end
+We compare our method with a
+full-image behavior cloning baseline.
+
+00:00:38.490 --> 00:00:39.800 line:68%,end
+In the in-distribution setting,
+
+00:00:39.910 --> 00:00:42.040 line:68%,end
+both methods predict similar trajectories.
+
+00:00:42.330 --> 00:00:44.330 line:68%,end
+However, FoveaNav shifts its gaze
+
+00:00:44.330 --> 00:00:46.030 line:68%,end
+to track the task-relevant target.
+
+00:00:46.330 --> 00:00:48.460 line:68%,end
+The attention and
+occlusion sensitivity maps
+
+00:00:48.460 --> 00:00:51.430 line:68%,end
+also show more concentrated
+responses around the red bag.
+
+00:00:51.820 --> 00:00:54.440 line:68%,end
+In the OOD setting, we add red distractors
+
+00:00:54.440 --> 00:00:55.920 line:68%,end
+that can be confused with the target.
+
+00:00:56.320 --> 00:00:58.090 line:68%,end
+Our method checks nearby obstacles,
+
+00:00:58.260 --> 00:01:01.060 line:68%,end
+then refocuses on the red bag
+to keep following the target.
+
+00:01:01.550 --> 00:01:05.120 line:68%,end
+In the OOD setting, BC achieves
+a success rate of twenty percent,
+
+00:01:05.280 --> 00:01:06.960 line:68%,end
+compared with ninety percent for ours.
+
+00:01:07.420 --> 00:01:09.870 line:68%,end
+The BC baseline fails
+to identify the red bag
+
+00:01:09.870 --> 00:01:11.770 line:68%,end
+among distractors and ends in a collision.
+
+00:01:13.230 --> 00:01:15.940 line:68%,end
+In obstacle avoidance, the
+robot must avoid obstacles
+
+00:01:15.940 --> 00:01:17.130 line:68%,end
+while staying on the track.
+
+00:01:17.370 --> 00:01:18.910 line:68%,end
+In the in-distribution setting,
+
+00:01:18.910 --> 00:01:21.070 line:68%,end
+where obstacle types match
+those in the training data,
+
+00:01:21.290 --> 00:01:24.340 line:68%,end
+both FoveaNav and BC
+successfully complete the track.
+
+00:01:24.610 --> 00:01:27.640 line:68%,end
+The OOD setting introduces
+unseen obstacle types
+
+00:01:27.640 --> 00:01:29.260 line:68%,end
+and changes in obstacle placement.
+
+00:01:29.500 --> 00:01:32.140 line:68%,end
+Here, the two models again
+differ in performance.
+
+00:01:32.380 --> 00:01:33.800 line:68%,end
+Our method directs its gaze
+
+00:01:33.800 --> 00:01:35.730 line:68%,end
+toward obstacle boundaries and free space.
+
+00:01:35.950 --> 00:01:38.610 line:68%,end
+With this gaze, the attention
+and occlusion sensitivity maps
+
+00:01:38.610 --> 00:01:40.830 line:68%,end
+show concentrated responses
+around the obstacles.
+
+00:01:41.020 --> 00:01:43.810 line:68%,end
+BC often fails to avoid unseen obstacles.
+
+00:01:44.020 --> 00:01:45.810 line:68%,end
+In the OOD setting, ours achieves
+
+00:01:45.810 --> 00:01:47.310 line:68%,end
+a success rate of ninety percent,
+
+00:01:47.490 --> 00:01:49.170 line:68%,end
+compared with zero percent for BC.
+
+00:01:50.000 --> 00:01:53.780 line:68%,end
+In sign-guided navigation, the robot
+follows arrow signs at junctions
+
+00:01:53.780 --> 00:01:55.100 line:68%,end
+and stops at the goal sign.
+
+00:01:55.180 --> 00:01:57.630 line:68%,end
+FoveaNav moves its gaze toward the arrow
+
+00:01:57.630 --> 00:01:58.550 line:68%,end
+when making a turn.
+
+00:01:58.660 --> 00:02:01.120 line:68%,end
+With changed sign locations
+and background appearance,
+
+00:02:01.120 --> 00:02:03.290 line:68%,end
+BC often predicts the wrong direction.
+
+00:02:03.330 --> 00:02:05.420 line:68%,end
+Our method focuses on the arrow cue
+
+00:02:05.420 --> 00:02:06.650 line:68%,end
+and makes the correct turn.
+
+00:02:06.790 --> 00:02:08.630 line:68%,end
+In the OOD setting for this task,
+
+00:02:08.770 --> 00:02:11.250 line:68%,end
+ours achieves a success
+rate of ninety-six percent.
+
+00:02:13.190 --> 00:02:16.660 line:68%,end
+In screen-cue navigation, the
+robot uses a screen instruction
+
+00:02:16.660 --> 00:02:18.050 line:68%,end
+to choose the target box.
+
+00:02:18.320 --> 00:02:21.400 line:68%,end
+FoveaNav moves its gaze between
+the screen and the boxes,
+
+00:02:21.520 --> 00:02:23.500 line:68%,end
+using task-dependent visual cues.
+
+00:02:23.790 --> 00:02:26.690 line:68%,end
+We evaluate this task under
+in-distribution conditions.
+
+00:02:26.890 --> 00:02:29.150 line:68%,end
+The success rates are about
+eighty percent for ours
+
+00:02:29.260 --> 00:02:30.690 line:68%,end
+and thirty percent for BC.
+
+00:02:31.440 --> 00:02:34.720 line:68%,end
+In forest following, the robot
+follows a person outdoors.
+
+00:02:35.010 --> 00:02:38.430 line:68%,end
+When a distractor appears,
+FoveaNav stays focused on the target,
+
+00:02:38.430 --> 00:02:40.640 line:68%,end
+while BC turns toward the distractor.
+
+00:02:41.060 --> 00:02:44.410 line:68%,end
+Under OOD conditions, BC fails every trial,
+
+00:02:44.410 --> 00:02:46.510 line:68%,end
+while ours succeeds every time.
+
+00:02:46.850 --> 00:02:49.530 line:68%,end
+Across five navigation tasks, FoveaNav
+
+00:02:49.530 --> 00:02:51.460 line:68%,end
+maintains in-distribution performance
+
+00:02:51.460 --> 00:02:54.420 line:68%,end
+and improves robustness
+to OOD visual changes.
+
+00:02:54.880 --> 00:02:57.890 line:68%,end
+Learning where to look provides
+a useful inductive bias
+
+00:02:57.890 --> 00:02:59.530 line:68%,end
+for robust visual navigation.

@@ -8,7 +8,7 @@ const {spawn} = require('node:child_process');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../dist');
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.mp4':'video/mp4'};
+const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.mp4':'video/mp4','.vtt':'text/vtt'};
 const server = http.createServer((req, res) => {
   const file = path.join(root, decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\//, '') || 'index.html');
   if (!file.startsWith(root + '/') || !fs.existsSync(file) || !fs.statSync(file).isFile()) {res.writeHead(404).end();return;}
@@ -204,6 +204,16 @@ const server = http.createServer((req, res) => {
       assert.equal(await evaluate("document.getElementById('token-move').style.visibility"), 'hidden');
     }
     console.log('PASS gaze replay uses the correct source frame and trial at each cut');
+    await evaluate("document.querySelector('[data-open-overview]').click()");
+    await evaluate("const overviewFilm = document.getElementById('overview-video'); const cc = document.querySelector('button[aria-label=\"English captions\"]'); cc.click()");
+    await until("overviewFilm.textTracks[0].mode === 'showing' && overviewFilm.textTracks[0].cues?.length > 0", 'English captions load');
+    await evaluate("cc.click(); document.getElementById('close-overview').click()");
+    assert.equal(await evaluate("overviewFilm.textTracks[0].mode"), 'disabled');
+    await cdp('Page.navigate', {url:`http://127.0.0.1:${server.address().port}/preview/desktop.html?device=mobile#gaze`});
+    await until("document.getElementById('preview-frame')?.contentDocument?.getElementById('gaze-lab') && document.getElementById('preview-frame').contentWindow.innerWidth === 390", 'live mobile preview');
+    await evaluate("document.querySelector('[data-view=b]').click()");
+    await until("document.getElementById('preview-frame').contentWindow.innerWidth === 1440 && document.getElementById('preview-frame').contentDocument.querySelector('#top.cover-b')", 'desktop B from mobile preview');
+    console.log('PASS English captions and live device preview');
     assert.deepEqual(errors, []);
     console.log('PASS all real-media moment regressions; no JavaScript errors');
   } finally {

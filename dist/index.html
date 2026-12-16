@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="clarity.css?v=cover-inset">
   <link rel="stylesheet" href="focus-demos.css?v=compact-grid">
   <link rel="stylesheet" href="focus-results.css?v=evaluation-dates">
-  <link rel="stylesheet" href="video-player.css?v=fullscreen">
+  <link rel="stylesheet" href="video-player.css?v=captions">
   <link id="cover-b-layout" rel="stylesheet" href="cover-b.css?v=projection-lines" media="not all">
   <script src="assets/gaze-lab/scenes.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/paths.js?v=cart-cone" defer></script>
@@ -32,7 +32,7 @@
   <script src="assets/trials/trial-data.js" defer></script>
   <script src="outcome-demo.js?v=light" defer></script>
   <script src="film-labels.js?v=light" defer></script>
-  <script src="video-player.js?v=fullscreen" defer></script>
+  <script src="video-player.js?v=captions" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -433,7 +433,7 @@
       </div>
     </section>
   </main>
-  <dialog id="overview-dialog" aria-labelledby="overview-title"><div class="dialog-heading"><h2 id="overview-title">FoveaNav · full video</h2><button type="button" id="close-overview" aria-label="Close full video">×</button></div><div class="overview-player"><video id="overview-video" controls loop playsinline preload="none" width="1280" height="720" poster="assets/posters/overview.webp" aria-label="Narrated overview of FoveaNav and all five robot tasks"><source data-src="assets/media/overview.mp4" type="video/mp4"><a href="assets/media/overview.mp4">Download the full video.</a></video></div><div class="dialog-footer"><span>3-minute narrated overview</span><a href="assets/media/narration.txt">Read the transcript</a></div></dialog>
+  <dialog id="overview-dialog" aria-labelledby="overview-title"><div class="dialog-heading"><h2 id="overview-title">FoveaNav · full video</h2><button type="button" id="close-overview" aria-label="Close full video">×</button></div><div class="overview-player"><video id="overview-video" controls loop playsinline preload="none" width="1280" height="720" poster="assets/posters/overview.webp" aria-label="Narrated overview of FoveaNav and all five robot tasks"><source data-src="assets/media/overview.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/media/overview.en.vtt"><a href="assets/media/overview.mp4">Download the full video.</a></video></div><div class="dialog-footer"><span>3-minute narrated overview</span><a href="assets/media/narration.txt">Read the transcript</a></div></dialog>
   <dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-heading"><h2 id="figure-title">Figure</h2><button type="button" id="close-figure" aria-label="Close enlarged figure">×</button></div><img id="figure-image" alt=""><div class="dialog-footer"><span class="keyboard-hint">Press Esc to close</span><a id="figure-original" href="assets/figures/fig2_foveanav.webp" target="_blank" rel="noopener">Open original image ↗</a></div></dialog>
   <footer class="footer"><div class="wrap footer-content"><a class="wordmark" href="#top">FoveaNav</a><p>Page adapted from <a href="https://github.com/lorenmt/clarity-template">Clarity</a> by Shikun Liu</p><a href="preview/">Layout preview</a><a href="assets/paper/FoveaNav.pdf">Paper</a></div></footer>
 </body>

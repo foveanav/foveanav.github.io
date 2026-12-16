@@ -31,9 +31,11 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 Open <http://127.0.0.1:8000>. Stop with Ctrl+C. No build or package installation
 is required.
 
+At `/preview/desktop.html?device=mobile`, scroll the live 390 × 844 page or switch to either 1440 × 900 desktop cover.
+
 To check timestamp buttons with real video decoding, run
 `node scripts/check-moments.cjs` (Node 22+ and Google Chrome required).
-This checks all five synchronized demonstrations, cold loads, rapid clicks, paused frames, and the visual evidence panels.
+This checks all five synchronized demonstrations, cold loads, rapid clicks, paused frames, the visual evidence panels, overview captions, and device switching.
 
 ## Update the published site
 
