@@ -33,7 +33,7 @@
       }
       let page = new TextDecoder().decode(await read('.bin'));
       if (page.includes('src="FoveaNav.mp4"')) {
-        statusLine.textContent = '영상과 장면별 해설을 불러오는 중입니다. 약 44 MB입니다.';
+        statusLine.textContent = '영상과 장면별 해설을 불러오는 중입니다. 약 42 MB입니다.';
         const movie = URL.createObjectURL(new Blob([await read('.media')], {type: 'video/mp4'}));
         page = page.replace('src="FoveaNav.mp4"', 'src="' + movie + '"')
                    .replace('href="FoveaNav.mp4"', 'href="' + movie + '"');
