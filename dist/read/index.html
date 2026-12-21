@@ -31,13 +31,7 @@
         const encrypted = await response.arrayBuffer();
         return crypto.subtle.decrypt({name: 'AES-GCM', iv: encrypted.slice(0, 12)}, key, encrypted.slice(12));
       }
-      let page = new TextDecoder().decode(await read('.bin'));
-      if (page.includes('src="FoveaNav.mp4"')) {
-        statusLine.textContent = '영상과 장면별 해설을 불러오는 중입니다. 약 35 MB입니다.';
-        const movie = URL.createObjectURL(new Blob([await read('.media')], {type: 'video/mp4'}));
-        page = page.replace('src="FoveaNav.mp4"', 'src="' + movie + '"')
-                   .replace('href="FoveaNav.mp4"', 'href="' + movie + '"');
-      }
+      const page = new TextDecoder().decode(await read('.bin'));
       const viewer = document.createElement('iframe');
       viewer.title = '공유 자료';
       viewer.allowFullscreen = true;
@@ -45,6 +39,11 @@
       viewer.onload = () => {
         document.title = viewer.title = viewer.contentDocument.title;
         statusLine.remove();
+        // Fetch each recording only when the reader selects it.
+        viewer.contentWindow.openScreening?.(async part => {
+          const bytes = await read(part === 1 ? '.second.media' : '.media');
+          return URL.createObjectURL(new Blob([bytes], {type: 'video/mp4'}));
+        });
       };
       document.body.append(viewer);
     }
