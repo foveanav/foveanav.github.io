@@ -32,7 +32,7 @@
   <script src="training-demo.js?v=fullscreen" defer></script>
   <script src="site-data.js?v=authors" defer></script>
   <script src="app.js?v=cover-inset" defer></script>
-  <script src="assets/trials/trial-data.js" defer></script>
+  <script src="assets/trials/trial-data.js?v=box-bucket" defer></script>
   <script src="outcome-demo.js?v=light" defer></script>
   <script src="film-labels.js?v=light" defer></script>
   <script src="video-player.js?v=captions" defer></script>
@@ -226,7 +226,7 @@
             <h3 id="trial-title">Can the robot get past the person?</h3>
             <div id="trial-variants" role="group" aria-label="Choose a layout" hidden></div>
           </div>
-          <p id="trial-description">A person stands beside a blue barrier. FoveaNav steers past the person and around the barrier. BC stops beside the person’s shoes.</p>
+          <p id="trial-description">A person stands beside a blue box. FoveaNav steers past the person and around the box. BC stops beside the person’s shoes.</p>
         </div>
         <figure class="outcome-cameras">
           <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC<small id="trial-film-ended"></small></span></div><div class="film-screen"><video id="outcome-video" controls muted loop playsinline preload="none" width="1280" height="516" poster="assets/trials/obstacle.webp?v=light" aria-label="FoveaNav and full-image behavior cloning on the unfamiliar obstacle course.">
@@ -279,7 +279,7 @@
             <source src="assets/media/teaser.mp4?v=light" type="video/mp4">
             <a href="assets/media/teaser.mp4?v=light">Watch the short introduction.</a>
           </video></div></div>
-          <figcaption><span><strong id="teaser-chapter">Obstacle avoidance</strong><span id="teaser-cue">Compare the robots as they pass the barrier.</span> <a href="#outcome-demo">Explore the individual trials and their paths.</a></span></figcaption>
+          <figcaption><span><strong id="teaser-chapter">Obstacle avoidance</strong><span id="teaser-cue">FoveaNav clears the person. BC stops by their shoes.</span> <a href="#outcome-demo">Explore the individual trials and their paths.</a></span></figcaption>
         </figure>
       </div>
       <div class="results-counts" id="trial-counts">
@@ -348,7 +348,7 @@
         </article>
         <article class="story drive" id="obstacle" aria-labelledby="obstacle-title">
           <div class="story-copy">
-            <div class="story-heading"><h3 id="obstacle-title">Obstacle avoidance</h3><p>A person stands on the course before a blue barrier. FoveaNav passes the person and steers around the barrier. BC stops at the person’s shoes.</p></div>
+            <div class="story-heading"><h3 id="obstacle-title">Obstacle avoidance</h3><p>A person stands on the course before a blue box. FoveaNav passes the person and steers around the box. BC stops at the person’s shoes.</p></div>
             <div class="task-stat story-result" data-task="obstacle"></div>
           </div>
           <div class="player-shell">
@@ -383,7 +383,7 @@
       <div class="evidence-layout">
         <div class="evidence-intro">
           <div class="section-heading"><h2 id="evidence-title">Which image regions guide the robot?</h2><p>Both models see the same recorded frame. <button type="button" class="phone-disclosure" aria-controls="evidence-definitions">How to read the three maps</button><span id="evidence-definitions">Gaze shows where FoveaNav looks. Attention shows which patches the navigator weights. Occlusion shows where hiding a patch changes the predicted path.</span></p></div>
-          <div class="view-buttons evidence-picker" role="group" aria-label="Choose a recorded scene" hidden><button type="button" aria-controls="maps-bag" aria-pressed="true">Red bag</button><button type="button" aria-controls="maps-barrier" aria-pressed="false">Blue barrier</button></div>
+          <div class="view-buttons evidence-picker" role="group" aria-label="Choose a recorded scene" hidden><button type="button" aria-controls="maps-bag" aria-pressed="true">Red bag</button><button type="button" aria-controls="maps-barrier" aria-pressed="false">Blue box</button></div>
           <p class="small-note">Brighter areas show a stronger response within each map.</p>
         </div>
         <div>
@@ -399,16 +399,16 @@
               <figure><a href="assets/evidence/bag-bc-occlusion.webp" data-open-figure data-figure-title="Red bag among red objects · Full-image BC · Occlusion sensitivity" aria-label="Enlarge Red bag among red objects · Full-image BC · Occlusion sensitivity"><img src="assets/evidence/bag-bc-occlusion.webp" width="320" height="240" loading="lazy" alt="Red bag among red objects · Full-image BC · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
             </div></div>
           </article>
-          <article class="evidence-scene" id="maps-barrier"><h3>The edge of a blue barrier</h3><p>FoveaNav’s attention follows the right edge of the barrier. Hiding that edge changes its predicted path. BC’s attention extends farther onto the open floor.</p>
+          <article class="evidence-scene" id="maps-barrier"><h3>The edge of a blue box</h3><p>FoveaNav’s attention follows the right edge of the box. Hiding that edge changes its predicted path. BC’s attention extends farther onto the open floor.</p>
             <div class="evidence-row"><h4 class="evidence-ours">FoveaNav</h4><div class="evidence-tiles">
-              <figure><a href="assets/evidence/barrier-ours-input.webp" data-open-figure data-figure-title="The edge of a blue barrier · FoveaNav · Gaussian gaze" aria-label="Enlarge The edge of a blue barrier · FoveaNav · Gaussian gaze"><img src="assets/evidence/barrier-ours-input.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · FoveaNav · Gaussian gaze"></a><figcaption>Gaussian gaze</figcaption></figure>
-              <figure><a href="assets/evidence/barrier-ours-attention.webp" data-open-figure data-figure-title="The edge of a blue barrier · FoveaNav · Attention" aria-label="Enlarge The edge of a blue barrier · FoveaNav · Attention"><img src="assets/evidence/barrier-ours-attention.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · FoveaNav · Attention"></a><figcaption>Attention</figcaption></figure>
-              <figure><a href="assets/evidence/barrier-ours-occlusion.webp" data-open-figure data-figure-title="The edge of a blue barrier · FoveaNav · Occlusion sensitivity" aria-label="Enlarge The edge of a blue barrier · FoveaNav · Occlusion sensitivity"><img src="assets/evidence/barrier-ours-occlusion.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · FoveaNav · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
+              <figure><a href="assets/evidence/barrier-ours-input.webp" data-open-figure data-figure-title="The edge of a blue box · FoveaNav · Gaussian gaze" aria-label="Enlarge The edge of a blue box · FoveaNav · Gaussian gaze"><img src="assets/evidence/barrier-ours-input.webp" width="320" height="240" loading="lazy" alt="The edge of a blue box · FoveaNav · Gaussian gaze"></a><figcaption>Gaussian gaze</figcaption></figure>
+              <figure><a href="assets/evidence/barrier-ours-attention.webp" data-open-figure data-figure-title="The edge of a blue box · FoveaNav · Attention" aria-label="Enlarge The edge of a blue box · FoveaNav · Attention"><img src="assets/evidence/barrier-ours-attention.webp" width="320" height="240" loading="lazy" alt="The edge of a blue box · FoveaNav · Attention"></a><figcaption>Attention</figcaption></figure>
+              <figure><a href="assets/evidence/barrier-ours-occlusion.webp" data-open-figure data-figure-title="The edge of a blue box · FoveaNav · Occlusion sensitivity" aria-label="Enlarge The edge of a blue box · FoveaNav · Occlusion sensitivity"><img src="assets/evidence/barrier-ours-occlusion.webp" width="320" height="240" loading="lazy" alt="The edge of a blue box · FoveaNav · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
             </div></div>
             <div class="evidence-row"><h4 class="evidence-bc">Full-image BC</h4><div class="evidence-tiles">
-              <figure><a href="assets/evidence/barrier-bc-input.webp" data-open-figure data-figure-title="The edge of a blue barrier · Full-image BC · Camera input" aria-label="Enlarge The edge of a blue barrier · Full-image BC · Camera input"><img src="assets/evidence/barrier-bc-input.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · Full-image BC · Camera input"></a><figcaption>Camera input</figcaption></figure>
-              <figure><a href="assets/evidence/barrier-bc-attention.webp" data-open-figure data-figure-title="The edge of a blue barrier · Full-image BC · Attention" aria-label="Enlarge The edge of a blue barrier · Full-image BC · Attention"><img src="assets/evidence/barrier-bc-attention.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · Full-image BC · Attention"></a><figcaption>Attention</figcaption></figure>
-              <figure><a href="assets/evidence/barrier-bc-occlusion.webp" data-open-figure data-figure-title="The edge of a blue barrier · Full-image BC · Occlusion sensitivity" aria-label="Enlarge The edge of a blue barrier · Full-image BC · Occlusion sensitivity"><img src="assets/evidence/barrier-bc-occlusion.webp" width="320" height="240" loading="lazy" alt="The edge of a blue barrier · Full-image BC · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
+              <figure><a href="assets/evidence/barrier-bc-input.webp" data-open-figure data-figure-title="The edge of a blue box · Full-image BC · Camera input" aria-label="Enlarge The edge of a blue box · Full-image BC · Camera input"><img src="assets/evidence/barrier-bc-input.webp" width="320" height="240" loading="lazy" alt="The edge of a blue box · Full-image BC · Camera input"></a><figcaption>Camera input</figcaption></figure>
+              <figure><a href="assets/evidence/barrier-bc-attention.webp" data-open-figure data-figure-title="The edge of a blue box · Full-image BC · Attention" aria-label="Enlarge The edge of a blue box · Full-image BC · Attention"><img src="assets/evidence/barrier-bc-attention.webp" width="320" height="240" loading="lazy" alt="The edge of a blue box · Full-image BC · Attention"></a><figcaption>Attention</figcaption></figure>
+              <figure><a href="assets/evidence/barrier-bc-occlusion.webp" data-open-figure data-figure-title="The edge of a blue box · Full-image BC · Occlusion sensitivity" aria-label="Enlarge The edge of a blue box · Full-image BC · Occlusion sensitivity"><img src="assets/evidence/barrier-bc-occlusion.webp" width="320" height="240" loading="lazy" alt="The edge of a blue box · Full-image BC · Occlusion sensitivity"></a><figcaption>Occlusion sensitivity</figcaption></figure>
             </div></div>
           </article>
         </div>
