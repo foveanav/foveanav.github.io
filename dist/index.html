@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="outcome-demo.css?v=light">
   <link rel="stylesheet" href="film-labels.css?v=light">
-  <link rel="stylesheet" href="gaze-demo.css?v=transport">
+  <link rel="stylesheet" href="gaze-demo.css?v=gaze-history">
   <link rel="stylesheet" href="training-demo.css?v=fullscreen">
   <link rel="stylesheet" href="clarity.css?v=cover-inset">
   <link rel="stylesheet" href="focus-demos.css?v=compact-grid">
@@ -25,7 +25,8 @@
   <script src="assets/gaze-lab/paths.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/model-maps.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/token-film.js?v=cart-cone" defer></script>
-  <script src="gaze-demo.js?v=clean-smooth" defer></script>
+  <script src="assets/gaze-lab/current-gaze.js" defer></script>
+  <script src="gaze-demo.js?v=gaze-history" defer></script>
   <script src="training-demo.js?v=fullscreen" defer></script>
   <script src="site-data.js?v=authors" defer></script>
   <script src="app.js?v=cover-inset" defer></script>
@@ -149,9 +150,16 @@
             <button id="gaze-film" type="button" aria-label="Replay both trials from the start, 18.5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/playback.svg#restart"/></svg>Replay <span>18.5 s</span></button>
           </div>
           <div class="gaze-moments" id="gaze-moments" role="group" aria-label="Select a recorded frame"></div>
-          <p class="gaze-hint">Choose a time, then select a patch to move the gaze.</p>
+          <p class="gaze-hint">Choose a time. Click or tap a patch to compare both settings at that spot.</p>
           <div class="gaze-readout" id="gaze-readout" hidden>
             <div><strong id="gaze-mode">Recorded gaze</strong><p id="gaze-caption" aria-live="polite"></p></div>
+            <div>
+              <div class="gaze-views" role="group" aria-label="Weighting for both predicted paths" aria-describedby="gaze-history-guide">
+                <button type="button" data-gaze-history="on" aria-pressed="true">With history</button>
+                <button type="button" data-gaze-history="off" aria-pressed="false">Current only</button>
+              </div>
+              <p id="gaze-history-guide" aria-live="polite"></p>
+            </div>
             <label class="gaze-layer"><input id="gaze-overlay" type="checkbox" checked> Show weights</label>
             <button type="button" id="gaze-reset" disabled>Restore gaze</button>
           </div>
@@ -165,13 +173,14 @@
                   <text class="path-tick" x="24" y="14">Forward (m)</text>
                   <path id="gaze-reference-line" class="route reference-route"/>
                   <path id="gaze-model-line" class="route model-route"/>
+                  <circle id="gaze-reference-endpoint" r="3.8"/>
                   <circle id="gaze-endpoint" r="3.8"/>
                   <circle cx="110" cy="166" r="3.4" fill="#233b43"/>
                   <text class="path-tick" x="110" y="185" text-anchor="middle">Robot</text>
                 </svg>
                 <figcaption class="route-legend"><span>Policy gaze</span><span>Selected gaze</span></figcaption>
               </figure>
-              <div><strong id="gaze-shift"></strong><p>Both lines come from the same model on the same camera frame, with the same gaze history. Moving the gaze changes the next two seconds of predicted motion.</p></div>
+              <div><strong id="gaze-shift"></strong><p id="gaze-range"></p><p>Both paths use the same frame and weighting mode to predict two seconds of motion.</p></div>
             </div>
           </details>
         </div>
@@ -181,20 +190,22 @@
           <div class="token-maps">
             <figure><figcaption>DINO patch tokens</figcaption><div class="token-field">
               <canvas id="token-embeddings" width="20" height="15" role="img" aria-label="Three principal components of the DINOv3 patch embeddings"></canvas>
-              <svg class="token-step" viewBox="0 0 320 240" aria-hidden="true"><rect id="token-feature-choice" width="14" height="14"/></svg>
+              <svg class="token-step" viewBox="0 0 320 240" aria-hidden="true"><rect id="token-feature-choice" width="16" height="16"/><use href="#token-feature-choice"/></svg>
             </div></figure>
             <figure><figcaption>Gaze weights</figcaption><div class="token-field">
-              <canvas id="token-prior" width="20" height="15" role="img" aria-label="Smoothed Gaussian weight for each patch"></canvas>
+              <canvas id="token-prior" width="20" height="15" role="img" aria-label="Gaussian gaze weight for each patch"></canvas>
               <svg class="token-step" viewBox="0 0 320 240" aria-hidden="true">
-                <g id="token-move"><line/><circle r="3"/></g>
-                <rect id="token-choice" width="14" height="14"/>
+                <g id="token-move"><line/><circle r="8"/></g>
+                <rect id="token-choice" width="16" height="16"/><use href="#token-choice"/>
               </svg>
             </div></figure>
             <figure><figcaption>Navigator attention</figcaption><canvas id="token-attention" width="20" height="15" role="img" aria-label="Measured final-layer cross-attention averaged across heads and trajectory queries"></canvas></figure>
           </div>
+          <div class="token-legend"><span>Selected patch</span><span>Previous gaze</span></div>
           <details class="patch-explanation"><summary>How to read the patch maps</summary>
-            <p>Each color in the DINOv3 view represents a patch embedding projected to RGB. In the middle, the dot marks the previous gaze and the square marks the selection. The navigator multiplies its visual attention by the gaze weights and renormalizes. The last panel shows its final attention averaged over four heads and 20 trajectory queries. Brighter cells carry more weight.</p>
-            <p class="gaze-foot">The policy’s action token uses the current scene and the recent glimpse history to select a discrete gaze move. A Gaussian spreads weight around the selected location, combining 30% of the new map with 70% of the previous one. The navigator still receives features from the full image.</p>
+            <p>In the middle map, the square marks the selected patch. The dot shows the previous gaze when the center moves. It disappears at cuts in the replay. With history, the brightest patch can lag behind the square. Choose <strong>Current only</strong> to see the Gaussian follow your selection without smoothing.</p>
+            <p class="gaze-foot">The left map shows the full image’s DINOv3 features projected to RGB. The navigator multiplies attention by the middle map and renormalizes. The right map averages the final layer’s attention over four heads and 20 trajectory queries. Brighter cells in the last two maps mean more weight.</p>
+            <p class="gaze-foot">You can try all 126 centers that keep the glimpse inside the image. The recorded policy chooses from a smaller set of moves at each step. The replay always uses gaze history.</p>
           </details>
         </section>
       </div>

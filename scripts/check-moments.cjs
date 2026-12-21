@@ -204,6 +204,34 @@ const server = http.createServer((req, res) => {
       assert.equal(await evaluate("document.getElementById('token-move').style.visibility"), 'hidden');
     }
     console.log('PASS gaze replay uses the correct source frame and trial at each cut');
+    await evaluate(`document.querySelectorAll('#gaze-moments button')[3].click();
+      const gazeFrame = document.getElementById('gaze-input');
+      for (let i = 0; i < 4; i++) gazeFrame.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowDown'}));`);
+    const inspectGaze = mode => evaluate(`(() => {
+      document.querySelector('[data-gaze-history="${mode}"]').click();
+      const id = name => document.getElementById(name);
+      const colors = id('token-prior').getContext('2d').getImageData(0,0,20,15).data;
+      const red = Array.from(colors).filter((_, i) => i % 4 === 0);
+      return [id('gaze-shift').textContent, red.indexOf(Math.max(...red)),
+        id('token-move').style.visibility, id('token-choice').getAttribute('y'),
+        id('token-attention').toDataURL(), id('gaze-reference-line').getAttribute('d')];
+    })()`);
+    const withHistory = await inspectGaze('on'), currentOnly = await inspectGaze('off');
+    assert.deepEqual(withHistory.slice(0,4), ['2.64 cm between endpoints', 129, 'visible', '128']);
+    assert.deepEqual(currentOnly.slice(0,4), ['6.62 cm between endpoints', 170, 'visible', '128']);
+    assert.notEqual(withHistory[4], currentOnly[4], 'switch measured attention');
+    assert.notEqual(withHistory[5], currentOnly[5], 'switch reference path with the weighting mode');
+    assert.deepEqual(await inspectGaze('on'), withHistory, 'history never accumulates pointer moves');
+    await evaluate(`(() => {
+      const box = gazeFrame.getBoundingClientRect();
+      for (const [event, col] of [['pointerdown',10], ['pointermove',18]]) {
+        gazeFrame.dispatchEvent(new PointerEvent(event, {pointerType:'mouse',
+          clientX:box.left+(col+.5)*box.width/20, clientY:box.top+8.5*box.height/15}));
+      }
+      gazeFrame.dispatchEvent(new PointerEvent('pointerleave'));
+    })()`);
+    assert.deepEqual(await inspectGaze('off'), currentOnly, 'mouse exit keeps the clicked patch');
+    console.log('PASS gaze history, current-only diagnostic, markers, attention and paths');
     await evaluate("document.querySelector('[data-open-overview]').click()");
     await evaluate("const overviewFilm = document.getElementById('overview-video'); const cc = document.querySelector('button[aria-label=\"English captions\"]'); cc.click()");
     await until("overviewFilm.textTracks[0].mode === 'showing' && overviewFilm.textTracks[0].cues?.length > 0", 'English captions load');
