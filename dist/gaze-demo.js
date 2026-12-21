@@ -22,8 +22,8 @@
   const aboveThreshold = new Uint8Array(width);
   let scene, gx, gy, exploring, original, surround, patchSurround;
   const viewButtons = [...document.querySelectorAll('[data-gaze-view]')];
-  const historyButtons = [...document.querySelectorAll('[data-gaze-history]')];
-  let currentOnly = false;
+  let estimate, previous, targetX, targetY;
+  let timer = null, steps = 0, held = 0;
   const viewGuide = byId('gaze-view-guide');
   const maps = window.FOVEANAV_MODEL_MAPS;
   const trace = window.FOVEANAV_TOKEN_FILM;
@@ -73,11 +73,6 @@
   function paintWeights() {
     surface.hidden = !original || !overlay.checked;
     frame.classList.toggle('show-grid', !surface.hidden && view === 'patch');
-    for (let i = 0; i < weights.length; i++) {
-      const dx = i % columns - gx, dy = Math.floor(i / columns) - gy;
-      const gaussian = Math.exp(-(dx * dx + dy * dy) / 8);
-      weights[i] = currentOnly ? gaussian : .7 * scene.previousPrior[i] + .3 * gaussian;
-    }
     if (surface.hidden) return;
     const rgba = output.data;
     const discrete = view === 'patch';
@@ -144,17 +139,18 @@
     paintMap('token-prior', i => shade(priorAt(i), 1));
     paintMap('token-attention', i => shade(attentionAt(i), .20));
   }
-  function drawModelMaps(choice) {
-    const map = currentOnly ? currentPaths[scene.frame] : maps[scene.frame];
-    if (!attention.has(map))
-      attention.set(map, new DataView(bytes(map.attention).buffer));
-    if (byId('token-embeddings').dataset.frame !== String(scene.frame)) {
-      paintMap('token-embeddings', i => maps[scene.frame].pca.slice(i * 3, i * 3 + 3));
-      byId('token-embeddings').dataset.frame = scene.frame;
-    }
+  function predictionAt(choice) {
+    // The recorded frame, first intervention and settled fixation have direct model outputs.
+    // After 40 samples at one location, less than 0.000064% of the prior history remains.
+    if (steps > 1 && held < 40) return estimate(weights);
+    const fixed = held >= 40;
+    const map = (fixed ? currentPaths : maps)[scene.frame];
+    if (!attention.has(map)) attention.set(map, new DataView(bytes(map.attention).buffer));
     const measured = attention.get(map);
-    drawWeights(i => weights[i], i => measured.getUint16(2 * (choice * 300 + i), true) / 65535);
-    markMove(scene.previousCenter, gx, gy, !exploring);
+    return {
+      path: (fixed ? currentPaths : paths)[scene.frame].paths[choice],
+      attention: weights.map((_, i) => measured.getUint16(2 * (choice * 300 + i), true) / 65535)
+    };
   }
   function showTrialAt(index) {
     const segment = trace.segments.findLast(part => part.start <= index);
@@ -199,12 +195,11 @@
     byId('gaze-marker').style.left = (gx + .5) / columns * 100 + '%';
     byId('gaze-marker').style.top = (gy + .5) / rows * 100 + '%';
     paintWeights();
-    // Compare two predictions from the same batch sweep, including its policy location.
-    const data = (currentOnly ? currentPaths : paths)[scene.frame].paths;
+    const data = paths[scene.frame].paths;
     const policy = choiceIndex(Math.floor(scene.x * columns), Math.floor(scene.y * rows));
-    const choice = choiceIndex(gx, gy);
-    drawModelMaps(choice);
-    const prediction = data[choice];
+    const { path: prediction, attention: response } = predictionAt(choiceIndex(gx, gy));
+    drawWeights(i => weights[i], i => response[i]);
+    markMove(previous, gx, gy, !exploring);
     byId('gaze-reference-line').setAttribute('d', route(data[policy]));
     byId('gaze-model-line').setAttribute('d', route(prediction));
     const ref = data[policy].at(-1);
@@ -213,16 +208,25 @@
       byId(id).setAttribute('cx', cx);
       byId(id).setAttribute('cy', cy);
     }
-    const shift = path => 100 * Math.hypot(path.at(-1)[0] - ref[0], path.at(-1)[1] - ref[1]);
-    byId('gaze-shift').textContent = shift(prediction).toFixed(2) + ' cm between endpoints';
-    byId('gaze-range').textContent = 'Up to ' + Math.max(...data.map(shift)).toFixed(2) + ' cm across 126 test positions.';
+    const shift = 100 * Math.hypot(prediction.at(-1)[0] - ref[0], prediction.at(-1)[1] - ref[1]);
+    byId('gaze-shift').textContent = shift.toFixed(1) + ' cm between endpoints';
     byId('gaze-mode').textContent = exploring ? 'Your gaze' : 'Policy gaze';
-    const text = exploring ? 'The camera frame stays fixed as you move the gaze.' : scene.caption + ' ' + scene.step;
+    const text = exploring
+      ? 'The map updates 10 times a second. Stay on one patch to give it more weight.'
+      : scene.caption + ' ' + scene.step;
     if (caption.textContent !== text) caption.textContent = text;
     frame.setAttribute('aria-label', 'Camera gaze at column ' + (gx + 1) + ', row ' + (gy + 1) + '.');
     reset.disabled = !exploring;
   }
+  function stopTracking() {
+    clearTimeout(timer);
+    timer = null;
+  }
   function restore() {
+    stopTracking();
+    steps = held = 0;
+    previous = scene.previousCenter;
+    weights.set(scene.prior);
     exploring = false;
     gx = Math.floor(scene.x * columns);
     gy = Math.floor(scene.y * rows);
@@ -247,54 +251,58 @@
     photo.src = scene.src;
     photo.alt = scene.alt;
     switchView(false);
+    estimate = gazeResponseFor(scene.frame);
+    paintMap('token-embeddings', i => maps[scene.frame].pca.slice(i * 3, i * 3 + 3));
+    byId('token-embeddings').dataset.frame = scene.frame;
     restore();
     if (photo.complete) preparePhoto();
+  }
+  // Sample at the robot's 10 Hz, independent of display refresh and pointer event rate.
+  function sampleGaze() {
+    timer = null;
+    if (steps === 0) weights.set(scene.previousPrior);
+    const moved = gx !== targetX || gy !== targetY;
+    if (steps && moved) previous = [gx, gy];
+    gx = targetX;
+    gy = targetY;
+    held = moved ? 1 : held + 1;
+    steps++;
+    for (let i = 0; i < weights.length; i++) {
+      const dx = i % columns - gx, dy = Math.floor(i / columns) - gy;
+      weights[i] = .7 * weights[i] + .3 * Math.exp(-(dx * dx + dy * dy) / 8);
+    }
+    render();
+    if (held < 40) timer = setTimeout(sampleGaze, 100);
   }
   function explore(x, y) {
     const nextX = Math.max(margin, Math.min(columns - margin - 1, x));
     const nextY = Math.max(margin, Math.min(rows - margin - 1, y));
-    if (exploring && gx === nextX && gy === nextY) return;
-    gx = nextX; gy = nextY; exploring = true;
-    render();
+    if (exploring && targetX === nextX && targetY === nextY) return;
+    targetX = nextX;
+    targetY = nextY;
+    exploring = true;
+    if (timer === null) sampleGaze();
   }
   function atPointer(event) {
     const rect = frame.getBoundingClientRect();
     explore(Math.floor((event.clientX - rect.left) * columns / rect.width),
             Math.floor((event.clientY - rect.top) * rows / rect.height));
   }
-  // Keep the chosen patch while the mouse travels to the comparison controls.
-  let picked = false;
   frame.addEventListener('pointermove', event => {
-    if ((!picked && event.pointerType === 'mouse') || event.buttons === 1) atPointer(event);
+    if (event.pointerType === 'mouse' || event.buttons === 1) atPointer(event);
   });
-  frame.addEventListener('pointerdown', event => {
-    picked = event.pointerType === 'mouse';
-    atPointer(event);
-  });
-  frame.addEventListener('pointerleave', () => { picked = false; });
+  frame.addEventListener('pointerdown', atPointer);
   const directions = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
   frame.addEventListener('keydown', event => {
     if (event.key === 'Home') { event.preventDefault(); restore(); }
     else if (directions[event.key]) {
       event.preventDefault();
       const [dx, dy] = directions[event.key];
-      explore(gx + dx, gy + dy);
+      explore((exploring ? targetX : gx) + dx, (exploring ? targetY : gy) + dy);
     }
   });
   reset.addEventListener('click', () => { restore(); frame.focus({preventScroll: true}); });
   overlay.addEventListener('change', paintWeights);
-  function setHistory(mode) {
-    currentOnly = mode === 'off';
-    historyButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.gazeHistory === mode)));
-    byId('gaze-history-guide').textContent = currentOnly
-      ? 'Diagnostic · 100% current gaze, with no past weights.'
-      : 'Robot setting · 70% previous map + 30% current gaze.';
-  }
-  setHistory('on');
-  historyButtons.forEach(button => button.addEventListener('click', () => {
-    setHistory(button.dataset.gazeHistory);
-    render();
-  }));
   const buttons = scenes.map((item, i) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -351,7 +359,7 @@
   });
   film.addEventListener('click', () => {
     pendingFilm = null;
-    setHistory('on');
+    stopTracking();
     replay.dispatchEvent(new CustomEvent('mediaintent', {detail: 'play'}));
     switchView(true);
     replay.currentTime = 0;

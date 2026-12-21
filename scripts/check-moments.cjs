@@ -204,34 +204,46 @@ const server = http.createServer((req, res) => {
       assert.equal(await evaluate("document.getElementById('token-move').style.visibility"), 'hidden');
     }
     console.log('PASS gaze replay uses the correct source frame and trial at each cut');
-    await evaluate(`document.querySelectorAll('#gaze-moments button')[3].click();
-      const gazeFrame = document.getElementById('gaze-input');
-      for (let i = 0; i < 4; i++) gazeFrame.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowDown'}));`);
-    const inspectGaze = mode => evaluate(`(() => {
-      document.querySelector('[data-gaze-history="${mode}"]').click();
+    const atStart = await evaluate(`(() => {
       const id = name => document.getElementById(name);
-      const colors = id('token-prior').getContext('2d').getImageData(0,0,20,15).data;
-      const red = Array.from(colors).filter((_, i) => i % 4 === 0);
-      return [id('gaze-shift').textContent, red.indexOf(Math.max(...red)),
-        id('token-move').style.visibility, id('token-choice').getAttribute('y'),
-        id('token-attention').toDataURL(), id('gaze-reference-line').getAttribute('d')];
+      document.querySelectorAll('#gaze-moments button')[3].click();
+      const frame = id('gaze-input');
+      window.sampleAt = (x, y) => {
+        const box = frame.getBoundingClientRect();
+        frame.dispatchEvent(new PointerEvent('pointermove', {pointerType:'mouse',
+          clientX:box.left+(x+.5)*box.width/20, clientY:box.top+(y+.5)*box.height/15}));
+      };
+      window.gazeState = () => {
+        const colors = id('token-prior').getContext('2d').getImageData(0,0,20,15).data;
+        const red = Array.from(colors).filter((_, i) => i % 4 === 0);
+        return [parseFloat(id('gaze-shift').textContent), red.indexOf(Math.max(...red)),
+          id('token-move').querySelector('circle').getAttribute('cy'),
+          id('token-choice').getAttribute('y'), id('token-attention').toDataURL(),
+          id('gaze-reference-line').getAttribute('d'),id('gaze-model-line').getAttribute('d')];
+      };
+      sampleAt(10,8);
+      return gazeState();
     })()`);
-    const withHistory = await inspectGaze('on'), currentOnly = await inspectGaze('off');
-    assert.deepEqual(withHistory.slice(0,4), ['2.64 cm between endpoints', 129, 'visible', '128']);
-    assert.deepEqual(currentOnly.slice(0,4), ['6.62 cm between endpoints', 170, 'visible', '128']);
-    assert.notEqual(withHistory[4], currentOnly[4], 'switch measured attention');
-    assert.notEqual(withHistory[5], currentOnly[5], 'switch reference path with the weighting mode');
-    assert.deepEqual(await inspectGaze('on'), withHistory, 'history never accumulates pointer moves');
-    await evaluate(`(() => {
-      const box = gazeFrame.getBoundingClientRect();
-      for (const [event, col] of [['pointerdown',10], ['pointermove',18]]) {
-        gazeFrame.dispatchEvent(new PointerEvent(event, {pointerType:'mouse',
-          clientX:box.left+(col+.5)*box.width/20, clientY:box.top+8.5*box.height/15}));
-      }
-      gazeFrame.dispatchEvent(new PointerEvent('pointerleave'));
-    })()`);
-    assert.deepEqual(await inspectGaze('off'), currentOnly, 'mouse exit keeps the clicked patch');
-    console.log('PASS gaze history, current-only diagnostic, markers, attention and paths');
+    assert.deepEqual(atStart.slice(0,2), [2.6,129], 'first sample uses the preceding recorded map');
+    await until('gazeState()[0] > 4.5 && gazeState()[1] === 170', 'holding the gaze updates the path');
+    const held = await evaluate('gazeState()');
+    assert.notEqual(held[4], atStart[4], 'attention changed while holding');
+    assert.notEqual(held[6], atStart[6], 'path changed while holding');
+    assert.equal(held[5], atStart[5], 'reference stays fixed');
+    await evaluate('sampleAt(7,6)');
+    await until('gazeState()[3] === "96"', 'move from the cone');
+    assert.equal((await evaluate('gazeState()'))[2], '136', 'dot follows last sampled position');
+    await evaluate('sampleAt(10,8)');
+    await until('gazeState()[3] === "128"', 'move back to the cone');
+    const back = await evaluate('gazeState()');
+    assert.equal(back[2], '104');
+    assert.notEqual(back[6], atStart[6], 'different history changes the path at the same position');
+    await evaluate("document.getElementById('gaze-reset').click()");
+    await wait(260);
+    const restored = await evaluate('gazeState()');
+    assert.equal(restored[0], 0);
+    assert.equal(restored[5], restored[6]);
+    console.log('PASS sequential gaze history, fixation, attention, reference and reset');
     await evaluate("document.querySelector('[data-open-overview]').click()");
     await evaluate("const overviewFilm = document.getElementById('overview-video'); const cc = document.querySelector('button[aria-label=\"English captions\"]'); cc.click()");
     await until("overviewFilm.textTracks[0].mode === 'showing' && overviewFilm.textTracks[0].cues?.length > 0", 'English captions load');
