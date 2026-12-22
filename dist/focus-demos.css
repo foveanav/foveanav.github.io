@@ -46,6 +46,8 @@
 .trial-copy #trial-description { margin-bottom: 0; }
 .trial-layout figcaption { margin-top: .45rem; font-size: .9rem; line-height: 1.5; color: var(--muted); }
 
+#overview { margin-block-start: clamp(1.5rem, 2.5vw, 2rem); }
+
 @media (min-width: 900px) and (min-height: 620px) {
   #overview, #outcome-demo, #gaze, #training {
     min-height: var(--scene-height);
