@@ -98,16 +98,53 @@
   .video-controls { transition: none; }
 }
 #overview-dialog .overview-player video { max-height: calc(94dvh - 125px); }
+#overview .overview-player { position: relative; }
+#overview video { border-radius: 6px; background: black; }
+.film-start {
+  position: absolute;
+  inset: 0 0 .5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: linear-gradient(transparent 72%, #05100d45);
+}
+.film-start svg {
+  width: clamp(48px, 8%, 80px);
+  padding: 1.8%;
+  border-radius: 50%;
+  background: #fffffff5;
+  fill: #173e3d;
+  box-shadow: 0 3px 18px #0003;
+}
+.film-start:hover svg, .film-start:focus-visible svg { background: #173e3d; fill: white; }
+.film-start span {
+  position: absolute;
+  right: 2%;
+  bottom: 3%;
+  padding: .12rem .5rem;
+  color: white;
+  background: #111c;
+  border-radius: 4px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+/* Keep the controls below the film's on-screen subtitles. */
+#overview .overview-player:has(.film-start:not([hidden])) .video-controls { display: none; }
+#overview .overview-player:not(:fullscreen) { padding-bottom: .5rem; }
+#overview .overview-player:not(:fullscreen) .video-controls { inset: 100% 0 auto; }
+#overview .overview-player:fullscreen { margin: 0; padding-bottom: 3.75rem; background: black; }
+#results [data-open-overview] { flex: none; white-space: nowrap; }
 @media (max-width: 480px) {
-  #overview-dialog .video-controls {
+  .overview-player .video-controls {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) repeat(3, auto);
     column-gap: .15rem;
     padding-inline: .2rem;
   }
-  #overview-dialog .video-timeline, #overview-dialog .video-time { grid-area: 1 / 2; }
-  #overview-dialog .video-timeline { width: 100%; padding-top: .85rem; }
-  #overview-dialog .video-time { align-self: start; justify-self: center; pointer-events: none; font-size: .75rem; }
+  #overview .video-controls { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .overview-player .video-timeline, .overview-player .video-time { grid-area: 1 / 2; }
+  .overview-player .video-timeline { width: 100%; padding-top: .85rem; }
+  .overview-player .video-time { align-self: start; justify-self: center; pointer-events: none; font-size: .75rem; }
 }
 
 /* The MP4 already includes its camera labels. In fullscreen it uses all available space. */

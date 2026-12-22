@@ -63,7 +63,7 @@
       update();
     });
 
-    if (video.id === 'overview-video') {
+    if (shell.classList.contains('overview-player')) {
       const audio = button('video-action', video);
       function updateAudio() {
         setButton(audio, video.muted ? 'Unmute narration' : 'Mute narration', video.muted ? 'muted' : 'sound');
@@ -72,6 +72,8 @@
       video.addEventListener('volumechange', updateAudio);
       updateAudio();
       bar.append(audio);
+    }
+    if (video.querySelector('track[kind="captions"]')) {
       const captions = button('video-action', video);
       captions.textContent = 'CC';
       captions.title = 'English captions';

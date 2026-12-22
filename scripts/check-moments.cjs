@@ -244,7 +244,15 @@ const server = http.createServer((req, res) => {
     assert.equal(restored[0], 0);
     assert.equal(restored[5], restored[6]);
     console.log('PASS sequential gaze history, fixation, attention, reference and reset');
-    await evaluate("document.querySelector('[data-open-overview]').click()");
+    await evaluate("document.querySelector('#top + #overview').scrollIntoView({behavior:'instant'})");
+    await wait(350);
+    assert(await evaluate("!mainFilm.currentSrc && mainFilm.paused"), 'the narrated film waits for a click');
+    await evaluate("document.querySelector('#overview .film-start').click()");
+    await until("mainFilm.currentTime > 0 && !mainFilm.muted", 'inline overview with narration');
+    await evaluate("document.querySelector('#overview .video-toggle').click(); document.querySelector('#overview .video-action').click()");
+    assert(await evaluate("mainFilm.paused && mainFilm.muted"), 'overview playback and sound controls');
+    console.log('PASS inline overview waits for a click and plays with sound');
+    await evaluate("document.querySelector('#results [data-open-overview]').click()");
     await evaluate("const overviewFilm = document.getElementById('overview-video'); const cc = document.querySelector('button[aria-label=\"English captions\"]'); cc.click()");
     await until("overviewFilm.textTracks[0].mode === 'showing' && overviewFilm.textTracks[0].cues?.length > 0", 'English captions load');
     await evaluate("cc.click(); document.getElementById('close-overview').click()");

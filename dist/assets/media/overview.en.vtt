@@ -7,25 +7,25 @@ FoveaNav learns task-relevant gaze
 for robust visual navigation.
 
 00:00:04.960 --> 00:00:07.160 line:68%,end
-The Fovea policy selects where to look.
+The Fovea Policy selects where to look.
 
 00:00:07.300 --> 00:00:09.990 line:68%,end
 The selected gaze becomes
 a Gaussian gaze map.
 
 00:00:10.360 --> 00:00:12.370 line:68%,end
-The navigation transformer uses this map
+The Navigation Transformer uses this map
 
 00:00:12.370 --> 00:00:14.730 line:68%,end
 to predict a future trajectory
 from the full image.
 
 00:00:15.190 --> 00:00:17.430 line:68%,end
-The navigation transformer
+The Navigation Transformer
 is trained with BC,
 
 00:00:17.590 --> 00:00:19.650 line:68%,end
-while the Fovea policy is trained with RL
+while the Fovea Policy is trained with RL
 
 00:00:19.650 --> 00:00:22.040 line:68%,end
 using a reward based on
@@ -39,7 +39,7 @@ with closed-loop real-robot deployment
 across five navigation tasks.
 
 00:00:29.460 --> 00:00:31.520 line:68%,end
-The first task is red bag following.
+The first task is Red-Bag Following.
 
 00:00:31.870 --> 00:00:34.330 line:68%,end
 The robot follows a
@@ -97,7 +97,7 @@ to identify the red bag
 among distractors and ends in a collision.
 
 00:01:13.230 --> 00:01:15.940 line:68%,end
-In obstacle avoidance, the
+In Obstacle Avoidance, the
 robot must avoid obstacles
 
 00:01:15.940 --> 00:01:17.130 line:68%,end
@@ -152,7 +152,7 @@ a success rate of ninety percent,
 compared with zero percent for BC.
 
 00:01:50.000 --> 00:01:53.780 line:68%,end
-In sign-guided navigation, the robot
+In Sign-Guided Navigation, the robot
 follows arrow signs at junctions
 
 00:01:53.780 --> 00:01:55.100 line:68%,end
@@ -185,7 +185,7 @@ ours achieves a success
 rate of ninety-six percent.
 
 00:02:13.190 --> 00:02:16.660 line:68%,end
-In screen-cue navigation, the
+In Screen-Cue Navigation, the
 robot uses a screen instruction
 
 00:02:16.660 --> 00:02:18.050 line:68%,end
@@ -210,7 +210,7 @@ eighty percent for ours
 and thirty percent for BC.
 
 00:02:31.440 --> 00:02:34.720 line:68%,end
-In forest following, the robot
+In Forest Following, the robot
 follows a person outdoors.
 
 00:02:35.010 --> 00:02:38.430 line:68%,end

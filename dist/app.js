@@ -39,6 +39,16 @@ for (const button of phoneToggles) {
 const heldFrames = new Set();
 const pendingSeeks = new Map();
 const cover = byId('cover-replay');
+const mainFilm = byId('main-film');
+const filmStart = document.querySelector('#overview .film-start');
+filmStart.addEventListener('click', event => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  mainFilm.src = filmStart.href;
+  filmStart.hidden = true;
+  mainFilm.play().catch(() => { filmStart.hidden = false; });
+  if (!event.detail) mainFilm.parentElement.querySelector('.video-toggle')?.focus({preventScroll: true});
+});
 const coverToggle = byId('cover-toggle');
 coverToggle.addEventListener('click', () => {
   const action = cover.paused ? 'play' : 'pause';
@@ -60,11 +70,11 @@ videos.filter(video => video !== cover).forEach((video) => {
   message.append(document.createTextNode('This video could not be loaded. '), link);
   video.after(message);
   const showError = () => {
-    link.href = video.querySelector('source').src;
+    link.href = video.src || video.querySelector('source').src;
     message.hidden = false;
   };
   video.addEventListener('error', showError);
-  video.querySelector('source').addEventListener('error', showError);
+  video.querySelector('source')?.addEventListener('error', showError);
   video.addEventListener('loadstart', () => { message.hidden = true; });
 });
 function cancelSeek(video) {
@@ -82,7 +92,7 @@ function canAutoplay() {
 function schedulePlayback() {
   clearTimeout(startTimer);
   const video = focusedFilm;
-  if (!video || !canAutoplay() || heldFrames.has(video) || !video.muted) return;
+  if (!video || video === mainFilm || !canAutoplay() || heldFrames.has(video) || !video.muted) return;
   startTimer = setTimeout(() => {
     if (!heldFrames.has(video) && !video.hidden && !document.hidden && !document.querySelector('dialog[open]')) {
       video.play().catch(() => {}); // Manual playback remains available if autoplay is blocked.
@@ -107,7 +117,7 @@ function updateVisibleFilm() {
 }
 const filmObserver = new IntersectionObserver(entries => {
   for (const entry of entries) {
-    if (entry.isIntersecting && entry.target.preload === 'none' && !navigator.connection?.saveData) {
+    if (entry.target !== mainFilm && entry.isIntersecting && entry.target.preload === 'none' && !navigator.connection?.saveData) {
       entry.target.preload = 'metadata';
     }
     visibility.set(entry.target, entry.intersectionRatio);

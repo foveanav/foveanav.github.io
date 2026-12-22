@@ -5,11 +5,11 @@
   if (!root) return;
 
   const stages = [
-    { start: 0, title: 'Sample a gaze and predict a path', text: 'Both models stay fixed during replay. Here the policy selects a wall patch.' },
-    { start: 3, title: 'Compare the prediction with the demonstration', text: 'Matching the expert’s position and heading raises the gaze reward and lowers imitation loss.' },
-    { start: 6, title: 'Update the gaze policy', text: 'After replay, PPO makes gaze choices with higher rewards more likely.' },
-    { start: 9, title: 'Update the navigator', text: 'Behavior cloning trains the navigator on the expert path. The gaze policy stays fixed.' },
-    { start: 12, title: 'Sample again with the updated models', text: 'This time the policy might select the cone. Here the predicted path runs closer to the expert’s.' }
+    { start: 0, title: 'Sample a gaze and predict a path', text: 'Both modules stay fixed during replay. Here the Fovea Policy selects a patch on the wall.' },
+    { start: 3, title: 'Compare the prediction with the demonstration', text: 'A closer match to the expert’s position and heading raises the gaze reward and lowers the behavior cloning (BC) loss.' },
+    { start: 6, title: 'Update the Fovea Policy', text: 'After replay, PPO favors gaze choices that led to better outcomes than expected.' },
+    { start: 9, title: 'Update the Navigation Transformer', text: 'Behavior cloning uses the saved gaze choices to learn the expert’s path. The Fovea Policy stays fixed.' },
+    { start: 12, title: 'Sample again with the updated models', text: 'This time the Fovea Policy might select the cone. Here the predicted path runs closer to the expert’s.' }
   ];
   const duration = 16;
   const colors = { expert: '#29453e', predicted: '#007b80' };
@@ -74,8 +74,8 @@
         </figure>
         <div class="train-feedback">
           <h3>Learning signals</h3>
-          ${signalRow('reward', 'Reward', 'Gaze policy')}
-          ${signalRow('loss', 'BC loss', 'Navigator')}
+          ${signalRow('reward', 'Reward', 'Fovea Policy')}
+          ${signalRow('loss', 'BC loss', 'Navigation Transformer')}
         </div>
       </div>
       <div class="train-caption"><h3></h3><p></p></div>

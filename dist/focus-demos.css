@@ -47,7 +47,7 @@
 .trial-layout figcaption { margin-top: .45rem; font-size: .9rem; line-height: 1.5; color: var(--muted); }
 
 @media (min-width: 900px) and (min-height: 620px) {
-  #outcome-demo, #gaze, #training {
+  #overview, #outcome-demo, #gaze, #training {
     min-height: var(--scene-height);
     display: flex;
     flex-direction: column;
@@ -55,6 +55,9 @@
     padding-block: clamp(1.2rem, 3svh, 2.5rem);
     scroll-snap-align: start;
   }
+  #overview { width: min(1080px, calc(100% - 64px), calc(177svh - 450px)); }
+  #overview .section-heading { margin-bottom: 1.25rem; }
+  #overview .overview-player { margin-bottom: 3.75rem; }
   #outcome-demo { width: min(1160px, calc(100% - 64px)); }
   .outcome-intro { margin-bottom: 1rem; }
   .outcome-intro p, .gaze-heading p { color: var(--muted); }

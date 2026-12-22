@@ -51,7 +51,7 @@
 .train-row {
   --signal-color: #9b5717;
   display: grid;
-  grid-template-columns: 55px 1fr 85px;
+  grid-template-columns: 55px 1fr 104px;
   align-items: center;
   gap: 5px;
   min-height: 62px;
@@ -95,6 +95,7 @@
   color: #36534c;
   text-align: center;
   font-size: 14px;
+  line-height: 1.25;
   font-weight: 500;
 }
 .train-active .train-rail { background: var(--signal-color); }
@@ -137,7 +138,7 @@
 @media (max-width: 800px) {
   .train-panels { grid-template-columns: 1fr 1fr; }
   .train-feedback { grid-column: 1/-1; }
-  .train-row { grid-template-columns: 60px 1fr 100px; min-height: 39px; }
+  .train-row { min-height: 48px; }
   .train-paths svg { max-height: 250px; }
 }
 @media (max-width: 500px) {
