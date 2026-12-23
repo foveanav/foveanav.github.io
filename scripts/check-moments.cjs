@@ -252,16 +252,23 @@ const server = http.createServer((req, res) => {
     await evaluate("document.querySelector('#overview .video-toggle').click(); document.querySelector('#overview .video-action').click()");
     assert(await evaluate("mainFilm.paused && mainFilm.muted"), 'overview playback and sound controls');
     console.log('PASS inline overview waits for a click and plays with sound');
-    await evaluate("document.querySelector('#results [data-open-overview]').click()");
-    await evaluate("const overviewFilm = document.getElementById('overview-video'); const cc = document.querySelector('button[aria-label=\"English captions\"]'); cc.click()");
-    await until("overviewFilm.textTracks[0].mode === 'showing' && overviewFilm.textTracks[0].cues?.length > 0", 'English captions load');
-    await evaluate("cc.click(); document.getElementById('close-overview').click()");
-    assert.equal(await evaluate("overviewFilm.textTracks[0].mode"), 'disabled');
+    await evaluate("const overviewFilm = document.getElementById('overview-video'); const chapterMenu = document.getElementById('film-chapters')");
+    assert(await evaluate("!overviewFilm.currentSrc"), 'extra films wait for a click');
+    for (const [film, duration, count, at] of [['experiments', 136, 7, 76], ['design', 481, 23, 229]]) {
+      await evaluate(`document.querySelector('[data-open-overview="${film}"]').click()`);
+      await until(`overviewFilm.currentSrc.endsWith('/${film}-en.mp4') && overviewFilm.duration === ${duration} && !overviewFilm.paused`, film + ' plays');
+      assert.equal(await evaluate("chapterMenu.length"), count);
+      assert(await evaluate(`document.getElementById('film-transcript').href.endsWith('/${film}-en.txt')`));
+      await evaluate(`chapterMenu.value = '${at}'; chapterMenu.dispatchEvent(new Event('change'))`);
+      await until(`!overviewFilm.seeking && overviewFilm.currentTime >= ${at} && overviewFilm.currentTime < ${at}+2`, film + ' chapter seek');
+      await evaluate("document.getElementById('close-overview').click()");
+      await until("overviewFilm.paused", film + ' pauses on close');
+    }
     await cdp('Page.navigate', {url:`http://127.0.0.1:${server.address().port}/preview/desktop.html?device=mobile#gaze`});
     await until("document.getElementById('preview-frame')?.contentDocument?.getElementById('gaze-lab') && document.getElementById('preview-frame').contentWindow.innerWidth === 390", 'live mobile preview');
     await evaluate("document.querySelector('[data-view=b]').click()");
     await until("document.getElementById('preview-frame').contentWindow.innerWidth === 1440 && document.getElementById('preview-frame').contentDocument.querySelector('#top.cover-b')", 'desktop B from mobile preview');
-    console.log('PASS English captions and live device preview');
+    console.log('PASS English films, chapter selection and live device preview');
     assert.deepEqual(errors, []);
     console.log('PASS all real-media moment regressions; no JavaScript errors');
   } finally {

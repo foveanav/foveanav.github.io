@@ -1,0 +1,146 @@
+How does FoveaNav learn and use gaze?
+FoveaNav   |   English transcript   |   8:01
+
+[0:00]  Two questions
+Let's look at the two questions behind the design of FoveaNav.
+How does a robot learn where to look?
+How does it use gaze to predict a path?
+
+[0:14]  Bag and cone
+Take a robot following someone with a red bag.
+First, we trained the Fovea Policy to find the bag.
+The selected region covered 99.1% of the bag on average.
+We froze that policy and tested the robot.
+On a clear path, it passed all ten trials.
+With obstacles, it succeeded just five times.
+
+[0:39]  Path and reward
+Knowing where the bag is won't tell us how to avoid the cone.
+The robot needs to shift its gaze to the cone as it approaches.
+We needed a different way to train gaze.
+The closer the prediction is to the expert's path, the higher the reward.
+This reward trains the policy through reinforcement learning.
+If every gaze choice gives the same path, each earns the same reward.
+
+[1:09]  Cropping
+How can gaze change a path prediction?
+Imagine cropping the image around the bag. The cone disappears.
+We kept the full image and let gaze adjust the weight of each region.
+
+[1:26]  Tokens and keys
+Let's see how the Navigation Transformer predicts a path.
+It uses 20 trajectory tokens, one for each future waypoint.
+Focus on the waypoint one second ahead.
+Its token produces a query for the information it needs.
+The image is split into patches. Each patch token provides a key and a value.
+We compare the query with each key to score how relevant that patch is.
+Here, softmax turns two scores into shares of attention.
+We use these shares to combine the values and predict the waypoint.
+
+[2:07]  Gaussian gaze
+Now shift the robot's gaze from the bag to the cone.
+Gaze gives the most weight to the center and less to patches farther away.
+A Gaussian gives us this smooth, bell-shaped curve.
+
+[2:22]  Design choices
+How can these weights change which patches the robot relies on?
+At what stage should we apply the weights?
+How much attention can gaze change? Should we mix or multiply?
+
+[2:37]  Scaling keys
+Our first idea was to amplify the features where the robot looks.
+Both patches score minus two. Each gets half the attention.
+Doubling the bag's key takes its score to minus four.
+Its share drops to about 12%.
+
+[2:53]  Score signs
+Doubling a score can raise or lower its share, depending on the sign.
+So we left the features alone and changed how much each patch contributes.
+
+[3:04]  Adding a bias
+We tried adding a gaze bonus to each score before softmax.
+Here the bag starts four points behind the cone.
+Add one point, and the bag still trails by three.
+A four-point bonus brings the two patches level.
+Each point increases the attention ratio by a factor of about 2.7.
+Add nine points, and the bag gets nearly all the attention.
+
+[3:33]  Sensitivity
+Now give the bag the same four-point bonus in three cases.
+The starting gap matters. The same bonus can do almost nothing or dominate.
+But in self-attention, trajectory tokens also competed for attention.
+
+[3:49]  Scaled cosine
+Scale alone may not explain the problem.
+First, can we make the score differences easier to control?
+A dot product depends on both the angle and the lengths of the vectors.
+Keep the key pointing the same way. Make it 2.5 times as long.
+The score jumps from 0.8 to two.
+Length can be useful, but it can widen score gaps.
+We compare directions using cosine similarity.
+Multiply by a learned scale to get scaled cosine attention.
+Each layer learns its own scale. A larger scale sharpens attention.
+So how much of that attention could gaze actually change?
+
+[4:36]  Self-attention
+An early model mixed attention with gaze weights.
+In self-attention, the query could read image patches.
+It could also read from tokens for other points along the path.
+Our mixture could only redistribute the share that went to the image.
+
+[4:56]  Image share
+We checked 1,681 frames from two runs.
+In the last layer, image patches received about a quarter of the attention on average.
+That fraction alone can't tell us how much the image shaped the path.
+How should we redistribute that share?
+
+[5:16]  Gaze at the cone
+Remember the red bag and the orange cone?
+We'll compare two methods with the same Gaussian centered on the cone.
+Let's simplify the scene to three patches. Bag, cone and background.
+Put the bag and background equally far from the cone.
+Both patches now get exactly the same gaze weight.
+
+[5:41]  Mix or multiply
+The bag gets sixteen times the attention of the background.
+For mixing, we use 20% of the attention and 80% of the gaze distribution.
+The cone gets more attention, but so does the background.
+After softmax, multiply each patch's attention by its gaze weight.
+Divide each product by the total.
+Both methods boost the cone. Mixing boosts it more.
+
+[6:09]  Patch ratios
+But what about the bag and the background?
+Mixing cuts their ratio to about 2.6 to one.
+Multiplication keeps it at sixteen to one.
+We chose multiplication because it preserves that ratio.
+
+[6:27]  Cross-attention
+In our self-attention model, the total share for the image stayed fixed.
+So we gave the model a separate step for reading the image.
+In cross-attention, each trajectory query reads only from image patches.
+Now gaze can redistribute all the attention in this step across the image.
+
+[6:48]  Final design
+In the final design, cross-attention reads the full image.
+Each score is a cosine similarity times a learned scale.
+After softmax, we multiply by the gaze weights and normalize again.
+
+[7:02]  Reward
+A closer match to the expert's path earns the Fovea Policy a higher reward.
+
+[7:08]  Gaze training
+How did these choices affect the robot?
+We ran ten trials per condition with obstacles in the way.
+With gaze trained only to locate the bag, the robot succeeded five times.
+Further training on path accuracy raised that count to eight.
+
+[7:28]  Crop vs. full
+Next, we kept the training procedure and changed the visual input.
+A crop gave us one success. Weighting the full image gave us eight.
+
+[7:39]  No bag labels
+Finally, we trained gaze using expert paths without labeling the bag.
+This time, all ten runs succeeded.
+Path accuracy taught the robot where to look. Gaze guided how it used the full image.
+That let the robot discover for itself what matters for navigation.

@@ -1,0 +1,45 @@
+When do the robots take different paths?
+FoveaNav   |   English transcript   |   2:16
+
+[0:00]  Setup
+Two models, the same training data. Will they take the same path?
+Both use behavior cloning. Only FoveaNav learns where to look.
+Both see the full image. We filmed the two runs separately.
+
+[0:15]  Red bag
+First, follow the person carrying the red bag.
+In familiar surroundings, both models succeeded in all ten trials.
+Now add a red cart. Which red object will they follow?
+FoveaNav follows the person. The baseline heads for the cart.
+Color alone can't tell you which one to follow.
+
+[0:38]  Obstacles
+Next, the robot has to complete a lap without hitting anything.
+This time, a person stands beside a blue box.
+There's a narrow gap between them. Watch the two paths.
+FoveaNav gets through. The baseline stops at the person's feet.
+
+[0:57]  Arrow signs
+At each junction, an arrow tells the robot which way to turn.
+This time, the robot sees the signs from a new angle.
+Both models follow the first arrow and turn left.
+The next arrow points right. FoveaNav turns right. The baseline turns left.
+
+[1:16]  Screen cues
+Which box matches the background color on the screen?
+We kept the boxes in place and changed the screen color.
+Look behind the letters. Black means the black box.
+FoveaNav heads for black. The baseline turns toward blue.
+
+[1:35]  Forest
+On the forest trail, the robot must keep following the same person.
+Watch the person in dark clothing, just ahead of the robot.
+Now watch the second person in the bright vest.
+The newcomer is closer. Will the robot switch targets?
+FoveaNav stays with the original target. The baseline heads toward the vest.
+
+[2:00]  Results
+We tested screen cues only in familiar settings.
+On these four tasks, the models initially tied.
+Then we changed the layout, the objects, or the people nearby.
+FoveaNav succeeded more often on all four tasks.

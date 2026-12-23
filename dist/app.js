@@ -208,13 +208,47 @@ function openModal(modal, opener) {
   updateVisibleFilm();
   return true;
 }
+const filmChapters = {
+  experiments: [
+    [0, '0:00  Setup'], [15, '0:15  Red bag'], [38, '0:38  Obstacles'],
+    [57, '0:57  Arrow signs'], [76, '1:16  Screen cues'], [95, '1:35  Forest'],
+    [120, '2:00  Results']
+  ],
+  design: [
+    [0, '0:00  Two questions'], [14, '0:14  Bag and cone'], [39, '0:39  Path and reward'],
+    [69, '1:09  Cropping'], [86, '1:26  Tokens and keys'], [127, '2:07  Gaussian gaze'],
+    [142, '2:22  Design choices'], [157, '2:37  Scaling keys'], [173, '2:53  Score signs'],
+    [184, '3:04  Adding a bias'], [213, '3:33  Sensitivity'], [229, '3:49  Scaled cosine'],
+    [276, '4:36  Self-attention'], [296, '4:56  Image share'], [316, '5:16  Gaze at the cone'],
+    [341, '5:41  Mix or multiply'], [369, '6:09  Patch ratios'], [387, '6:27  Cross-attention'],
+    [408, '6:48  Final design'], [422, '7:02  Reward'], [428, '7:08  Gaze training'],
+    [448, '7:28  Crop vs. full'], [459, '7:39  No bag labels']
+  ]
+};
+const chapters = byId('film-chapters');
+chapters.addEventListener('change', () => {
+  overview.currentTime = Number(chapters.value);
+  overview.play().catch(() => {});
+});
+overview.addEventListener('timeupdate', () => {
+  if (CSS.supports('selector(:open)') && chapters.matches(':open')) return;
+  const entries = filmChapters[overview.dataset.film];
+  if (entries) chapters.selectedIndex = entries.findLastIndex(([start]) => start <= overview.currentTime);
+});
 document.querySelectorAll('[data-open-overview]').forEach((link) => link.addEventListener('click', (event) => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
+  const film = link.dataset.openOverview;
+  byId('overview-title').textContent = link.dataset.title;
   if (!openModal(dialog, link)) return;
-  const source = overview.querySelector('source');
-  if (!source.getAttribute('src')) { source.src = source.dataset.src; overview.load(); }
-  overview.play().catch(() => {}); // The overview can also be started with its play button.
+  if (overview.dataset.film !== film) {
+    overview.dataset.film = film;
+    overview.poster = 'assets/posters/' + film + '-en.webp';
+    overview.src = link.href;
+    byId('film-transcript').href = link.href.replace(/\.mp4$/, '.txt');
+    chapters.replaceChildren(...filmChapters[film].map(([start, label]) => new Option(label, start)));
+  }
+  overview.play().catch(() => {});
 }));
 byId('close-overview').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => overview.pause());

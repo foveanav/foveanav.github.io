@@ -97,7 +97,42 @@
 @media (prefers-reduced-motion: reduce) {
   .video-controls { transition: none; }
 }
-#overview-dialog .overview-player video { max-height: calc(94dvh - 125px); }
+#overview-dialog .overview-player:not(:fullscreen) { background: white; }
+#overview-dialog .overview-player video { max-height: calc(94dvh - 11.5rem); background: black; }
+#overview-dialog .overview-player:not(:fullscreen) .video-controls {
+  position: relative;
+  inset: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: white;
+}
+@media (hover: none) {
+  #overview-dialog .overview-player:not(:fullscreen) .video-controls { opacity: 1; pointer-events: auto; }
+}
+#overview-dialog .dialog-footer { align-items: center; flex-wrap: nowrap; gap: .5rem; padding-top: .35rem; }
+#overview-dialog .dialog-footer a { color: var(--blue); white-space: nowrap; }
+#film-chapters {
+  padding: .45rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  min-width: 0;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+}
+[data-open-overview] svg { fill: currentColor; }
+[data-open-overview] .button-note { color: var(--muted); }
+#method [data-open-overview] { grid-column: 1 / -1; justify-self: center; }
+@media (max-width: 899px), (max-height: 619px) {
+  #method [data-open-overview] { display: flex; width: fit-content; margin: 1.25rem auto 0; }
+}
+@media (max-width: 520px), (max-height: 520px) {
+  #overview-dialog .dialog-heading { padding: .35rem .65rem; }
+  #overview-dialog .dialog-heading h2 { font-size: .95rem; }
+  #overview-dialog .dialog-footer { padding: .2rem .6rem .55rem; }
+  #overview-dialog .overview-player video { max-height: calc(94dvh - 10.5rem); }
+}
 #overview .overview-player { position: relative; }
 #overview video { border-radius: 6px; background: black; }
 .film-start {
@@ -132,16 +167,15 @@
 #overview .overview-player:has(.film-start:not([hidden])) .video-controls { display: none; }
 #overview .overview-player:not(:fullscreen) { padding-bottom: .5rem; }
 #overview .overview-player:not(:fullscreen) .video-controls { inset: 100% 0 auto; }
-#overview .overview-player:fullscreen { margin: 0; padding-bottom: 3.75rem; background: black; }
+.overview-player:fullscreen { margin: 0; padding-bottom: 3.75rem; background: black; }
 #results [data-open-overview] { flex: none; white-space: nowrap; }
 @media (max-width: 480px) {
   .overview-player .video-controls {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) repeat(3, auto);
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     column-gap: .15rem;
     padding-inline: .2rem;
   }
-  #overview .video-controls { grid-template-columns: auto minmax(0, 1fr) auto auto; }
   .overview-player .video-timeline, .overview-player .video-time { grid-area: 1 / 2; }
   .overview-player .video-timeline { width: 100%; padding-top: .85rem; }
   .overview-player .video-time { align-self: start; justify-self: center; pointer-events: none; font-size: .75rem; }
