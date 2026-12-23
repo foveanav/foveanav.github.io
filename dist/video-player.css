@@ -112,6 +112,7 @@
 }
 #overview-dialog .dialog-footer { align-items: center; flex-wrap: nowrap; gap: .5rem; padding-top: .35rem; }
 #overview-dialog .dialog-footer a { color: var(--blue); white-space: nowrap; }
+#overview-video:not([data-film="supplement"]) ~ .video-controls [aria-label="English captions"] { display: none; }
 #film-chapters {
   padding: .45rem;
   border: 1px solid var(--line);
@@ -170,6 +171,9 @@
 .overview-player:fullscreen { margin: 0; padding-bottom: 3.75rem; background: black; }
 #results [data-open-overview] { flex: none; white-space: nowrap; }
 @media (max-width: 480px) {
+  #overview-video[data-film="supplement"] ~ .video-controls {
+    grid-template-columns: auto minmax(0, 1fr) repeat(3, auto);
+  }
   .overview-player .video-controls {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto auto;

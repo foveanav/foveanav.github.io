@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="clarity.css?v=cover-inset">
   <link rel="stylesheet" href="focus-demos.css?v=overview-gap">
   <link rel="stylesheet" href="focus-results.css?v=evaluation-dates">
-  <link rel="stylesheet" href="video-player.css?v=films">
+  <link rel="stylesheet" href="video-player.css?v=films2">
   <link id="cover-b-layout" rel="stylesheet" href="cover-b.css?v=projection-lines" media="not all">
   <script src="assets/gaze-lab/scenes.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/paths.js?v=cart-cone" defer></script>
@@ -31,7 +31,7 @@
   <script src="gaze-demo.js?v=gaze-trail" defer></script>
   <script src="training-demo.js?v=overview" defer></script>
   <script src="site-data.js?v=authors" defer></script>
-  <script src="app.js?v=films" defer></script>
+  <script src="app.js?v=films2" defer></script>
   <script src="assets/trials/trial-data.js?v=terms" defer></script>
   <script src="outcome-demo.js?v=light" defer></script>
   <script src="film-labels.js?v=light" defer></script>
@@ -399,7 +399,7 @@
         <div class="evidence-intro">
           <div class="section-heading"><h2 id="evidence-title">Which image regions guide the robot?</h2><p>Both models see the same recorded frame. <button type="button" class="phone-disclosure" aria-controls="evidence-definitions">How to read the three maps</button><span id="evidence-definitions">Gaze shows where FoveaNav looks. Attention shows how much weight the Navigation Transformer gives each patch. Occlusion shows where hiding a patch changes the predicted path.</span></p></div>
           <div class="view-buttons evidence-picker" role="group" aria-label="Choose a recorded scene" hidden><button type="button" aria-controls="maps-bag" aria-pressed="true">Red bag</button><button type="button" aria-controls="maps-barrier" aria-pressed="false">Blue box</button></div>
-          <p class="small-note">Brighter areas show a stronger response within each map.</p>
+          <p class="small-note">Brighter areas show a stronger response within each map. <a href="assets/media/overview.mp4" data-open-overview="supplement" data-title="FoveaNav · Supplementary video" aria-haspopup="dialog">Watch the paper’s supplementary video (3 min).</a></p>
         </div>
         <div>
           <article class="evidence-scene" id="maps-bag"><h3>Red bag among red objects</h3><p>The person holds the bag near the doorway. FoveaNav’s attention falls on the bag. BC also gives weight to the red objects on the left.</p>
@@ -458,7 +458,7 @@
   <dialog id="overview-dialog" aria-labelledby="overview-title">
     <div class="dialog-heading"><h2 id="overview-title"></h2><button type="button" id="close-overview" aria-label="Close video">×</button></div>
     <div class="overview-player">
-      <video id="overview-video" controls loop playsinline preload="none" width="1920" height="1080" aria-labelledby="overview-title"></video>
+      <video id="overview-video" controls loop playsinline preload="none" width="1920" height="1080" aria-labelledby="overview-title"><track kind="captions" srclang="en" label="English" src="assets/media/overview.en.vtt?v=terms"></video>
     </div>
     <div class="dialog-footer">
       <select id="film-chapters" aria-label="Jump to a chapter"></select>

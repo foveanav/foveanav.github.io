@@ -209,6 +209,11 @@ function openModal(modal, opener) {
   return true;
 }
 const filmChapters = {
+  supplement: [
+    [0, '0:00  Overview'], [29, '0:29  Red bag'], [73, '1:13  Obstacles'],
+    [110, '1:50  Arrow signs'], [133, '2:13  Screen cues'], [151, '2:31  Forest'],
+    [168, '2:48  Results']
+  ],
   experiments: [
     [0, '0:00  Setup'], [15, '0:15  Red bag'], [38, '0:38  Obstacles'],
     [57, '0:57  Arrow signs'], [76, '1:16  Screen cues'], [95, '1:35  Forest'],
@@ -226,6 +231,7 @@ const filmChapters = {
   ]
 };
 const chapters = byId('film-chapters');
+const supplementCaptions = overview.querySelector('track');
 chapters.addEventListener('change', () => {
   overview.currentTime = Number(chapters.value);
   overview.play().catch(() => {});
@@ -243,9 +249,12 @@ document.querySelectorAll('[data-open-overview]').forEach((link) => link.addEven
   if (!openModal(dialog, link)) return;
   if (overview.dataset.film !== film) {
     overview.dataset.film = film;
-    overview.poster = 'assets/posters/' + film + '-en.webp';
+    const supplement = film === 'supplement';
+    if (supplement) overview.append(supplementCaptions);
+    else supplementCaptions.remove();
+    overview.poster = 'assets/posters/' + (supplement ? 'overview' : film + '-en') + '.webp';
     overview.src = link.href;
-    byId('film-transcript').href = link.href.replace(/\.mp4$/, '.txt');
+    byId('film-transcript').href = supplement ? 'assets/media/narration.txt?v=terms' : link.href.replace(/\.mp4$/, '.txt');
     chapters.replaceChildren(...filmChapters[film].map(([start, label]) => new Option(label, start)));
   }
   overview.play().catch(() => {});

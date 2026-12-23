@@ -254,10 +254,17 @@ const server = http.createServer((req, res) => {
     console.log('PASS inline overview waits for a click and plays with sound');
     await evaluate("const overviewFilm = document.getElementById('overview-video'); const chapterMenu = document.getElementById('film-chapters')");
     assert(await evaluate("!overviewFilm.currentSrc"), 'extra films wait for a click');
+    await evaluate("document.querySelector('[data-open-overview=supplement]').click()");
+    await until("overviewFilm.currentTime > 0 && overviewFilm.currentSrc.endsWith('/overview.mp4')", 'supplement plays');
+    await evaluate("document.querySelector('#overview-dialog [aria-label=\"English captions\"]').click()");
+    await until("overviewFilm.textTracks[0].mode === 'showing' && overviewFilm.textTracks[0].cues?.length > 0", 'supplement captions');
+    await evaluate("document.getElementById('close-overview').click()");
+    await until("overviewFilm.paused", 'supplement pauses on close');
     for (const [film, duration, count, at] of [['experiments', 136, 7, 76], ['design', 481, 23, 229]]) {
       await evaluate(`document.querySelector('[data-open-overview="${film}"]').click()`);
       await until(`overviewFilm.currentSrc.endsWith('/${film}-en.mp4') && overviewFilm.duration === ${duration} && !overviewFilm.paused`, film + ' plays');
       assert.equal(await evaluate("chapterMenu.length"), count);
+      assert(await evaluate("overviewFilm.textTracks.length === 0"), 'embedded captions only');
       assert(await evaluate(`document.getElementById('film-transcript').href.endsWith('/${film}-en.txt')`));
       await evaluate(`chapterMenu.value = '${at}'; chapterMenu.dispatchEvent(new Event('change'))`);
       await until(`!overviewFilm.seeking && overviewFilm.currentTime >= ${at} && overviewFilm.currentTime < ${at}+2`, film + ' chapter seek');
