@@ -267,7 +267,8 @@ const server = http.createServer((req, res) => {
     await until("overviewFilm.paused", 'continuous run pauses on close');
     for (const [film, duration, count, at] of [['experiments', 136, 7, 76], ['design', 481, 23, 229]]) {
       await evaluate(`document.querySelector('[data-open-overview="${film}"] img').click()`);
-      await until(`overviewFilm.currentSrc.endsWith('/${film}-en.mp4') && overviewFilm.duration === ${duration} && !overviewFilm.paused`, film + ' plays');
+      await until(`overviewFilm.currentSrc.split('?')[0].endsWith('/${film}-en.mp4') && overviewFilm.duration === ${duration} && !overviewFilm.paused`, film + ' plays');
+      assert(await evaluate(`overviewFilm.poster.endsWith('/${film}-en.webp')`));
       assert(await evaluate("!chapterMenu.hidden && !document.getElementById('film-transcript').hidden && document.getElementById('run-note').hidden"), 'narrated film restores chapters and transcript');
       assert.equal(await evaluate("chapterMenu.length"), count);
       assert(await evaluate("overviewFilm.textTracks.length === 0"), 'embedded captions only');

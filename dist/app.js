@@ -252,14 +252,15 @@ document.querySelectorAll('[data-open-overview]').forEach((link) => link.addEven
     const supplement = film === 'supplement';
     if (supplement) overview.append(supplementCaptions);
     else supplementCaptions.remove();
-    overview.poster = link.href.replace('/media/', '/posters/').replace(/\.mp4$/, '.webp');
+    const mediaPath = link.href.split('?')[0];
+    overview.poster = mediaPath.replace('/media/', '/posters/').replace(/\.mp4$/, '.webp');
     overview.src = link.href;
     const transcript = byId('film-transcript');
     const entries = filmChapters[film];
     chapters.hidden = transcript.hidden = !entries;
     byId('run-note').hidden = film !== 'run';
     if (entries) {
-      transcript.href = supplement ? 'assets/media/narration.txt?v=terms' : link.href.replace(/\.mp4$/, '.txt');
+      transcript.href = supplement ? 'assets/media/narration.txt?v=terms' : mediaPath.replace(/\.mp4$/, '.txt');
       chapters.replaceChildren(...entries.map(([start, label]) => new Option(label, start)));
     }
   }
@@ -366,7 +367,8 @@ Object.entries(project.links).forEach(([name, url]) => {
   link.className = "button button-light";
   link.href = url;
   link.textContent = name === "arxiv" ? "arXiv" : "Code";
-  byId("resource-links").append(link);
+  if (name === "code") byId("code-link").replaceWith(link);
+  else byId("resource-links").append(link);
 });
 if (project.citation) {
   byId("citation-text").textContent = project.citation;

@@ -133,6 +133,7 @@ html { scroll-padding-top: var(--header-height); }
 .hero .button { border-radius: 2em; padding-inline: 1.15rem; }
 .hero .button-dark { background: #fff; border-color: #fff; color: #152e29; }
 .hero .button-light { background: #182820bb; border-color: #ffffff90; color: #fff; }
+.hero .button:disabled { opacity: .65; pointer-events: none; }
 .hero .button-light .button-note, .hero .authors, .hero .authors a, .hero .affiliations { color: #fff; }
 .hero .button:hover { background: #e6ede8; color: #152e29; }
 .hero .button:hover .button-note { color: inherit; }
@@ -192,6 +193,10 @@ main .story-heading h3, .gaze-heading h2, .analysis-copy h2 {
     .cover-figure { grid-area: 1 / 2; }
     .cover-figure figcaption { width: 100%; }
   }
+}
+@media (min-width: 601px) and (max-width: 840px) and (orientation: landscape) {
+  .hero .resource-links { gap: 4px; }
+  .hero .button { font-size: .8125rem; padding-inline: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-snap-type: none; }
