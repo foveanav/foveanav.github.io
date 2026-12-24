@@ -264,7 +264,7 @@ const server = http.createServer((req, res) => {
     console.log('PASS inline overview waits for a click and plays with sound');
     await evaluate("const overviewFilm = document.getElementById('overview-video'); const chapterMenu = document.getElementById('film-chapters')");
     assert(await evaluate("!overviewFilm.currentSrc"), 'extra films wait for a click');
-    await evaluate("document.querySelector('[data-open-overview=supplement]').click()");
+    await evaluate("document.querySelector('#stories .stories-intro [data-open-overview=supplement] img').click()");
     await until("overviewFilm.currentTime > 0 && overviewFilm.currentSrc.endsWith('/overview.mp4')", 'supplement plays');
     await evaluate("document.querySelector('#overview-dialog [aria-label=\"English captions\"]').click()");
     await until("overviewFilm.textTracks[0].mode === 'showing' && overviewFilm.textTracks[0].cues?.length > 0", 'supplement captions');

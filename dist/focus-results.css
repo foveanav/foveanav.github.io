@@ -6,7 +6,8 @@
 .results-counts .evaluation-note { margin: .45rem 0 1rem; }
 #stories .story-copy { min-width: 0; }
 .evidence-intro { margin-bottom: 1rem; }
-.stories-intro h2 + p, .analysis-copy h2 + p { margin-top: .875rem; }
+.stories-intro .film-preview { margin-block: .875rem; }
+.analysis-copy h2 + p { margin-top: .875rem; }
 .drive-key summary { padding-block: .4rem; }
 
 #results .ours, .story-result .ours, .evidence-ours { color: #236075; }

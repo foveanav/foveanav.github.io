@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="training-demo.css?v=overview">
   <link rel="stylesheet" href="clarity.css?v=flow">
   <link rel="stylesheet" href="focus-demos.css?v=flow">
-  <link rel="stylesheet" href="focus-results.css?v=flow">
+  <link rel="stylesheet" href="focus-results.css?v=supplement">
   <link rel="stylesheet" href="video-player.css?v=flow">
   <link id="cover-b-layout" rel="stylesheet" href="cover-b.css?v=projection-lines" media="not all">
   <script src="assets/gaze-lab/scenes.js?v=cart-cone" defer></script>
@@ -318,7 +318,7 @@
         <div class="evidence-intro">
           <div class="section-heading"><h2 id="evidence-title">Which image regions guide the robot?</h2><p>Both models see the same recorded frame. <button type="button" class="phone-disclosure" aria-controls="evidence-definitions">How to read the three maps</button><span id="evidence-definitions">Gaze shows where FoveaNav looks. Attention shows how much weight the Navigation Transformer gives each patch. Occlusion shows where hiding a patch changes the predicted path.</span></p></div>
           <div class="view-buttons evidence-picker" role="group" aria-label="Choose a recorded scene" hidden><button type="button" aria-controls="maps-bag" aria-pressed="true">Red bag</button><button type="button" aria-controls="maps-barrier" aria-pressed="false">Blue box</button></div>
-          <p class="small-note">Brighter areas show a stronger response within each map. <a href="assets/media/overview.mp4" data-open-overview="supplement" data-title="FoveaNav · Supplementary video" aria-haspopup="dialog">Watch the paper’s supplementary video (3 min).</a></p>
+          <p class="small-note">Brighter areas show a stronger response within each map.</p>
         </div>
         <div>
           <article class="evidence-scene" id="maps-bag"><h3>Red bag among red objects</h3><p>The person holds the bag near the doorway. FoveaNav’s attention falls on the bag. BC also gives weight to the red objects on the left.</p>
@@ -379,7 +379,13 @@
     <section id="stories" class="section section-tint" aria-labelledby="stories-title">
       <div class="wrap">
         <div class="stories-intro">
-          <div class="section-heading"><h2 id="stories-title">Robot demonstrations</h2><p>Each column shows one navigation trial in real time. The onboard camera shows what the robot sees. Where available, an external view below shows how it moves.</p>
+          <div class="section-heading">
+            <h2 id="stories-title">Robot demonstrations</h2>
+            <a class="film-preview" href="assets/media/overview.mp4" data-open-overview="supplement" data-title="FoveaNav · Supplementary video" aria-haspopup="dialog">
+              <span class="film-thumb"><img src="assets/posters/overview.webp" width="1280" height="720" loading="lazy" alt=""><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/playback.svg#play"/></svg></span>
+              <span>Supplementary video<small>Five tasks · 3:00</small></span>
+            </a>
+            <p>Each column shows one navigation trial in real time. The onboard camera shows what the robot sees. Where available, an external view below shows how it moves.</p>
             <div class="drive-legend"><span><i class="path-key ours" aria-hidden="true"></i> FoveaNav prediction</span><span><i class="path-key bc" aria-hidden="true"></i> BC prediction</span><span><i class="patch-key" aria-hidden="true"></i> Peak gaze patch on replay</span></div>
             <details class="drive-key"><summary>How to read the overlays</summary><p class="small-note">The lines are the robot’s logged path predictions. White corners mark the strongest gaze patch when the onboard images are replayed through FoveaNav. <a href="#visual-evidence">Compare gaze, attention and occlusion.</a></p></details>
           </div>
