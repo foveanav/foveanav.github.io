@@ -19,8 +19,10 @@ html { scroll-padding-top: var(--header-height); }
 .nav-shell { height: var(--header-height); }
 .wordmark { font-weight: 550; }
 .nav-shell .wordmark { flex-shrink: 0; }
-@media (max-width: 360px) {
-  .nav-shell .wordmark img { display: none; }
+.nav-links .nav-paper { display: inline-flex; }
+@media (max-width: 440px) {
+  .nav-shell .wordmark span { display: none; }
+  .nav-links { flex: 1; justify-content: space-evenly; gap: .375rem; }
 }
 /* A full-bleed field photograph, following Roman Hauksson's academic project cover. */
 .hero.container.blog {
@@ -137,11 +139,10 @@ html { scroll-padding-top: var(--header-height); }
 .hero .button-light .button-note, .hero .authors, .hero .authors a, .hero .affiliations { color: #fff; }
 .hero .button:hover { background: #e6ede8; color: #152e29; }
 .hero .button:hover .button-note { color: inherit; }
-.stories-intro .text-link { margin-top: 1rem; }
 .stories-intro figcaption { margin-top: .4rem; font-size: .875rem; line-height: 1.5; color: var(--muted); }
 .stories-intro { padding-bottom: 2rem; }
 .site-photo img { width: 100%; height: auto; border-radius: 3px; }
-main h2, main .section-heading h2, #results .section-heading h2, .results-counts > h3,
+main h2, main .section-heading h2, .results-counts > h2,
 main .story-heading h3, .gaze-heading h2, .analysis-copy h2 {
   font-size: clamp(1.625rem, 2.4vw, 2rem);
   font-weight: 550;
@@ -244,14 +245,13 @@ main .story-heading h3, .gaze-heading h2, .analysis-copy h2 {
 
   main :is(.section-heading, .story-heading, .outcome-intro,
            .gaze-heading, .analysis-copy, .evidence-scene) > p:first-of-type,
-  #results .section-heading > p:first-of-type, #trial-description,
-  .train-caption p, .ablation p:not(.small-note) {
+  #trial-description,
+  .train-caption p, .conditioning-note p:not(.small-note) {
     font-size: .875rem;
     line-height: 1.48;
   }
   main :is(.section-heading, .story-heading, .outcome-intro,
-           .gaze-heading, .analysis-copy) > p:first-of-type,
-  #results .section-heading > p:first-of-type { margin-top: .45rem; }
+           .gaze-heading, .analysis-copy) > p:first-of-type { margin-top: .45rem; }
 
   main :is(.section-heading, .story-heading, .outcome-intro, .gaze-heading) {
     margin-bottom: .75rem;
@@ -264,9 +264,8 @@ main .story-heading h3, .gaze-heading h2, .analysis-copy h2 {
   .results-counts .chart-row { padding-block: .75rem; }
   .results-counts .results-grid { gap: 1rem; }
   .drive-legend { margin-top: .625rem; }
-  .stories-intro .text-link, .analysis-copy .text-link { margin-top: .65rem; }
+  .analysis-copy .text-link { margin-top: .65rem; }
   .story-copy .story-result { padding-bottom: .75rem; }
   .evidence-picker { margin-bottom: .625rem; }
   .evidence-scene > p, .evidence-row { margin-bottom: .625rem; }
-  .ablation { margin-top: 1rem; padding-top: 1rem; gap: 1rem; }
 }

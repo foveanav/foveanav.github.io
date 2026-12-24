@@ -149,8 +149,6 @@
 }
 .film-preview:hover, .film-preview:focus-visible { color: var(--blue); text-decoration: none; }
 .film-preview:is(:hover, :focus-visible) svg { background: var(--blue); }
-#results .film-preview { flex: none; }
-#results .hero-media figcaption > span a { display: block; width: fit-content; }
 #obstacle .film-preview { margin-top: 1.25rem; }
 @media (max-width: 899px), (max-height: 619px) {
   #method .film-preview { margin-bottom: 1.25rem; }
@@ -159,7 +157,7 @@
 @media (max-width: 760px) {
   .film-thumb { width: 6rem; }
   .film-preview { font-size: .875rem; gap: .625rem; }
-  #results .film-preview { width: 100%; padding-top: .75rem; border-top: 1px solid var(--line); }
+  .trial-layout .film-preview { width: 100%; padding-top: .75rem; border-top: 1px solid var(--line); }
 }
 @media (max-width: 520px), (max-height: 520px) {
   #overview-dialog .dialog-heading { padding: .35rem .65rem; }
@@ -243,11 +241,13 @@
   .video-controls button { width: 44px; }
 }
 /* Keep each film and its accompanying figures together on short desktop screens. */
-@media (min-width: 900px) and (min-height: 620px) and (max-height: 760px) {
-  #outcome-demo, #gaze { padding-block: 1.25svh; }
+@media (min-width: 900px) and (min-height: 620px) and (max-height: 800px) {
+  #outcome-demo { padding-block: 1.25svh; }
   .trial-layout { row-gap: .5rem; }
+}
+@media (min-width: 900px) and (min-height: 620px) and (max-height: 760px) {
+  #gaze { padding-block: 1.25svh; }
   #gaze { --camera-width: min(45svh, 29rem); }
-  .results-overview { width: min(100%, 109svh); }
   #stories .player-shell { width: min(100%, 82svh); }
 }
 @media (max-width: 899px), (max-height: 619px) {

@@ -78,7 +78,6 @@
 .route-legend span::before { content: ''; width: 12px; margin-right: 4px; display: inline-block; vertical-align: middle; border-top: 2px solid #34454c; }
 .route-legend span + span::before { border-top: 2px dashed #007c80; }
 #gaze-key { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-#results .hero-media { margin-bottom: 26px; }
 @media (max-width: 760px) {
   .gaze-main { grid-template-columns: 1fr; gap: 14px; }
   .gaze-tools { display: flex; flex-direction: column; }

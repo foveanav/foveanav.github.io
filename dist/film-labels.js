@@ -16,19 +16,4 @@
   for (const event of ['play','seeking','seeked']) trial.addEventListener(event, () => { showingPoster = false; updateTrial(false); });
   for (const event of ['timeupdate','ended']) trial.addEventListener(event, () => updateTrial(false));
   updateTrial(true);
-
-  const teaser = document.getElementById('teaser-video');
-  const title = document.getElementById('teaser-chapter');
-  const cue = document.getElementById('teaser-cue');
-  let chapter;
-  function updateTeaser() {
-    const item = window.FOVEANAV_MONTAGE.find(part => teaser.currentTime < part.end) || window.FOVEANAV_MONTAGE.at(-1);
-    if (item === chapter) return;
-    chapter = item;
-    title.textContent = item.title;
-    cue.textContent = item.caption;
-  }
-  teaser.addEventListener('timeupdate', updateTeaser);
-  teaser.addEventListener('seeked', updateTeaser);
-  updateTeaser();
 })();

@@ -13,9 +13,40 @@
 #results .baseline, .story-result .baseline, .evidence-bc { color: #89502e; }
 @media (hover: none) { #figure-dialog .keyboard-hint { display: none; } }
 .evidence-picker button { min-height: 32px; padding: .25rem .7rem; }
-.ablation .trial-dots { gap: .35rem; margin-top: .45rem; }
-.ablation .trial-dots i { width: .9rem; }
-.ablation .crop-score { color: #616f72; }
+.stories-intro .task-index { grid-column: 1 / -1; margin: 1rem 0 0; }
+.conditioning-note .small-note { margin-top: .65rem; }
+.crop-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(.75rem, 2vw, 1.5rem);
+  margin-bottom: 1.25rem;
+}
+.crop-comparison img { display: block; width: 100%; height: auto; }
+.gaze-example, .crop-example { position: relative; overflow: hidden; border-radius: 4px; background: #172123; }
+.gaze-example::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 52.5% 23.333%, transparent 8%, rgb(9 20 25 / 46%) 52%);
+}
+.crop-example img { clip-path: inset(0 30% 53.3333% 35%); }
+.crop-comparison > div > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .25rem;
+  margin-top: .65rem;
+  font-size: .875rem;
+}
+.crop-comparison b { font-size: 1.125rem; white-space: nowrap; }
+.crop-comparison .trial-dots { gap: .35rem; margin-top: .45rem; }
+.crop-comparison .trial-dots i { max-width: .9rem; }
+.crop-score { color: #616f72; }
+.crop-comparison figcaption { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; }
+@media (max-width: 600px) {
+  .crop-comparison > div > span { flex-direction: column; font-size: .8125rem; }
+  .crop-comparison .trial-dots { gap: .25rem; }
+}
 .chart-axis { position: relative; height: 1.2em; }
 .chart-axis span { position: absolute; left: 0; transform: translateX(-50%); }
 .chart-axis span:nth-child(2) { left: 50%; }
@@ -24,8 +55,8 @@
 @media (min-width: 900px) and (min-height: 620px) {
   #results, #stories { padding-block: 0; }
 
-  .results-overview, .results-counts, .stories-intro, #stories .drive,
-  #visual-evidence, #method, #analysis {
+  .results-counts, .stories-intro, #stories .drive,
+  #visual-evidence, #method, #conditioning, #analysis {
     min-height: var(--scene-height);
     padding-block: clamp(1.5rem, 3.6svh, 3rem);
     display: flex;
@@ -34,20 +65,17 @@
     scroll-snap-align: start;
   }
 
-  .results-overview { width: min(100%, 118svh); margin-inline: auto; }
-  .results-overview .section-heading { margin-bottom: clamp(1rem, 2.8svh, 1.75rem); }
-  #results .hero-media { margin: 0; }
-  .results-counts { border-top: 1px solid var(--line); padding-block: clamp(1.25rem, 3svh, 3rem); }
   .results-counts .chart-row { padding-block: clamp(.45rem, 1.4svh, 1.2rem); }
   .results-counts .results-details { margin-top: .65rem; }
-  .results-counts .task-index { margin-bottom: 0; }
 
-  .stories-intro, #stories .drive, .evidence-layout, #method, .analysis-layout {
+  .stories-intro, #stories .drive, .evidence-layout, #method, .conditioning-layout, .analysis-layout {
     display: grid;
     grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.9fr);
     gap: clamp(2rem, 4vw, 4.5rem);
     align-items: center;
   }
+  .stories-intro { align-content: center; row-gap: 1.5rem; }
+  .stories-intro .task-index { margin-top: 0; }
   #stories .drive { margin: 0; }
   #stories #obstacle { grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
   #obstacle .story-copy { grid-row: 2; }
@@ -75,17 +103,17 @@
   #visual-evidence .inspect { margin-top: .5rem; }
   #method { align-content: center; row-gap: 1.5rem; }
   #method .method-figure { padding: .65rem; }
-  #method .ablation { grid-column: 1 / -1; margin: 0; padding-top: 1rem; }
-  #method .trial-dots i { max-width: 1.25rem; }
+  .conditioning-layout { row-gap: 1rem; }
+  .conditioning-layout .section-heading { align-self: end; margin: 0; }
+  .conditioning-note { align-self: start; }
+  .crop-comparison { grid-area: 1 / 2 / 3; margin: 0; }
 }
 
 @media (max-width: 899px), (max-height: 619px) {
-  .results-counts { margin-top: 2rem; }
   .analysis-layout { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
-  .results-counts { margin-top: calc(2 * var(--scene-inset)); }
   .stories-intro { padding-bottom: calc(2 * var(--scene-inset)); }
   .story + .story {
     margin-top: var(--scene-inset);
@@ -137,7 +165,7 @@
 }
 
 @media (max-width: 600px) {
-  :is(#results, #stories .stories-intro, #visual-evidence, #method, #analysis)
+  :is(#results, #stories .stories-intro, #visual-evidence, #method, #conditioning, #analysis)
     :is(.small-note, figcaption, .evaluation-note),
   #stories .drive-legend > span {
     font-size: .8125rem;

@@ -62,6 +62,7 @@
   #overview .overview-player { margin-bottom: 3.75rem; }
   #outcome-demo { width: min(1160px, calc(100% - 64px)); }
   .outcome-intro { margin-bottom: 1rem; }
+  .outcome-intro p { max-width: none; }
   .outcome-intro p, .gaze-heading p { color: var(--muted); }
   #outcome-demo .trial-tabs { margin: 0 0 .8rem; }
   .outcome-map svg { max-height: 20svh; }
@@ -76,7 +77,7 @@
     display: grid;
     grid-template-columns: minmax(15rem, 1fr) minmax(0, min(60%, calc(100svh - 8.5rem)));
     column-gap: 2.25rem;
-    grid-template-areas: "copy cameras" "map cameras" "map results";
+    grid-template-areas: "copy cameras" "map cameras" "map results" "map film";
     align-items: start;
     row-gap: .8rem;
   }
@@ -88,12 +89,17 @@
     column-gap: .75rem;
   }
   .outcome-map { grid-area: map; width: min(100%, 15rem); }
-  .trial-results { grid-area: results; }
+  .trial-results { grid-area: results; container-type: inline-size; }
+  .trial-layout .film-preview { grid-area: film; }
   .trial-copy .trial-heading { align-items: start; }
   .trial-results .outcome-stats { margin: 0; gap: .3rem 1rem; }
   .trial-results .outcome-stats p { flex: 1 1 12rem; line-height: 1.4; }
   .trial-results .outcome-key { white-space: nowrap; }
   .gaze-tools .gaze-readout { margin-top: .55rem; padding-top: .55rem; }
+}
+
+@container (max-width: 36rem) {
+  .trial-results .outcome-stats p { flex-basis: 100%; }
 }
 
 @media (max-width: 760px) {
@@ -108,6 +114,14 @@
   .trial-layout { display: grid; gap: 1rem; }
   .trial-results .outcome-stats { margin-top: 0; }
   .outcome-map { max-width: 28rem; }
+}
+
+@media (min-width: 651px) and (max-width: 899px) {
+  #outcome-demo .trial-layout { grid-template-columns: 2fr 3fr; }
+  .trial-copy, .outcome-cameras { grid-column: 1 / -1; }
+  .outcome-map { grid-row: span 2; }
+  .trial-results .outcome-stats { gap: .5rem 1rem; }
+  .trial-results .outcome-stats p { flex-basis: 100%; }
 }
 
 @media (max-width: 600px) {

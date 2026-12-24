@@ -85,6 +85,16 @@ const server = http.createServer((req, res) => {
       return frame.hash;
     };
     await fresh();
+    assert.deepEqual(await evaluate("[...document.querySelectorAll('main > section')].map(s => s.id)"), [
+      'top', 'overview', 'gaze', 'method', 'training', 'outcome-demo', 'results',
+      'visual-evidence', 'conditioning', 'analysis', 'stories', 'citation', 'trial-mosaic'
+    ]);
+    assert.deepEqual(await evaluate("[...document.querySelectorAll('.nav-links a')].map(a => [a.textContent.trim(), a.hash || a.pathname])"), [
+      ['Method', '#gaze'], ['Results', '#outcome-demo'], ['Analysis', '#visual-evidence'],
+      ['Demos', '#stories'], ['Paper', '/assets/paper/FoveaNav-draft.pdf']
+    ]);
+    assert(await evaluate("!!document.querySelector('#results #trial-counts #results-table') && !document.querySelector('#teaser-video, #teaser-chapter, #teaser-cue')"), 'trial totals follow the interactive comparison without a second teaser');
+    console.log('PASS section order, navigation and combined results');
     assert.deepEqual(await evaluate("[...document.querySelectorAll('video')].filter(video => !video.loop).map(video => video.id)"), [], 'every film repeats at its end');
     await until("!document.getElementById('cover-replay').paused && document.getElementById('cover-replay').currentTime > 0", 'cover animation starts');
     assert(await evaluate("!document.querySelector('.cover-window .video-controls') && !document.getElementById('cover-replay').controls"), 'cover inset has no playback bar');
@@ -109,7 +119,7 @@ const server = http.createServer((req, res) => {
     await until("!document.fullscreenElement && document.querySelector('.train-animation .video-action use').getAttribute('href').endsWith('#expand')", 'training exits fullscreen');
     assert.equal(await evaluate("document.querySelector('#train-time').valueAsNumber"), 5.5);
     console.log('PASS shared film controls and training seek/fullscreen');
-    const bookmarks = await evaluate(`Object.fromEntries([...document.querySelectorAll('.drive')].map(article => [
+    const bookmarks = await evaluate(`Object.fromEntries([...document.querySelectorAll('#stories .drive')].map(article => [
       article.querySelector('video').id, [...article.querySelectorAll('[data-time]')].map(b => Number(b.dataset.time))
     ]))`);
     assert.equal(Object.keys(bookmarks).length, 5);
@@ -265,8 +275,8 @@ const server = http.createServer((req, res) => {
     assert(await evaluate("chapterMenu.hidden && document.getElementById('film-transcript').hidden && !document.getElementById('run-note').hidden"), 'silent run shows the speed note without chapters or transcript');
     await evaluate("document.getElementById('close-overview').click()");
     await until("overviewFilm.paused", 'continuous run pauses on close');
-    for (const [film, duration, count, at] of [['experiments', 136, 7, 76], ['design', 481, 23, 229]]) {
-      await evaluate(`document.querySelector('[data-open-overview="${film}"] img').click()`);
+    for (const [section, film, duration, count, at] of [['outcome-demo', 'experiments', 136, 7, 76], ['method', 'design', 481, 23, 229]]) {
+      await evaluate(`document.querySelector('#${section} [data-open-overview="${film}"] img').click()`);
       await until(`overviewFilm.currentSrc.split('?')[0].endsWith('/${film}-en.mp4') && overviewFilm.duration === ${duration} && !overviewFilm.paused`, film + ' plays');
       assert(await evaluate(`overviewFilm.poster.endsWith('/${film}-en.webp')`));
       assert(await evaluate("!chapterMenu.hidden && !document.getElementById('film-transcript').hidden && document.getElementById('run-note').hidden"), 'narrated film restores chapters and transcript');
