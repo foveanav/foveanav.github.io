@@ -252,10 +252,16 @@ document.querySelectorAll('[data-open-overview]').forEach((link) => link.addEven
     const supplement = film === 'supplement';
     if (supplement) overview.append(supplementCaptions);
     else supplementCaptions.remove();
-    overview.poster = 'assets/posters/' + (supplement ? 'overview' : film + '-en') + '.webp';
+    overview.poster = link.href.replace('/media/', '/posters/').replace(/\.mp4$/, '.webp');
     overview.src = link.href;
-    byId('film-transcript').href = supplement ? 'assets/media/narration.txt?v=terms' : link.href.replace(/\.mp4$/, '.txt');
-    chapters.replaceChildren(...filmChapters[film].map(([start, label]) => new Option(label, start)));
+    const transcript = byId('film-transcript');
+    const entries = filmChapters[film];
+    chapters.hidden = transcript.hidden = !entries;
+    byId('run-note').hidden = film !== 'run';
+    if (entries) {
+      transcript.href = supplement ? 'assets/media/narration.txt?v=terms' : link.href.replace(/\.mp4$/, '.txt');
+      chapters.replaceChildren(...entries.map(([start, label]) => new Option(label, start)));
+    }
   }
   overview.play().catch(() => {});
 }));

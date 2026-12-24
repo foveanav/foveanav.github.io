@@ -260,9 +260,15 @@ const server = http.createServer((req, res) => {
     await until("overviewFilm.textTracks[0].mode === 'showing' && overviewFilm.textTracks[0].cues?.length > 0", 'supplement captions');
     await evaluate("document.getElementById('close-overview').click()");
     await until("overviewFilm.paused", 'supplement pauses on close');
+    await evaluate("document.querySelector('#obstacle #field img').click()");
+    await until("overviewFilm.currentSrc.endsWith('/obstacle-long.mp4') && overviewFilm.duration === 55.5 && !overviewFilm.paused", 'continuous run plays from the obstacle demo');
+    assert(await evaluate("chapterMenu.hidden && document.getElementById('film-transcript').hidden && !document.getElementById('run-note').hidden"), 'silent run shows the speed note without chapters or transcript');
+    await evaluate("document.getElementById('close-overview').click()");
+    await until("overviewFilm.paused", 'continuous run pauses on close');
     for (const [film, duration, count, at] of [['experiments', 136, 7, 76], ['design', 481, 23, 229]]) {
-      await evaluate(`document.querySelector('[data-open-overview="${film}"]').click()`);
+      await evaluate(`document.querySelector('[data-open-overview="${film}"] img').click()`);
       await until(`overviewFilm.currentSrc.endsWith('/${film}-en.mp4') && overviewFilm.duration === ${duration} && !overviewFilm.paused`, film + ' plays');
+      assert(await evaluate("!chapterMenu.hidden && !document.getElementById('film-transcript').hidden && document.getElementById('run-note').hidden"), 'narrated film restores chapters and transcript');
       assert.equal(await evaluate("chapterMenu.length"), count);
       assert(await evaluate("overviewFilm.textTracks.length === 0"), 'embedded captions only');
       assert(await evaluate(`document.getElementById('film-transcript').href.endsWith('/${film}-en.txt')`));

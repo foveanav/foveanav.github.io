@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="training-demo.css?v=overview">
   <link rel="stylesheet" href="clarity.css?v=cover-inset">
   <link rel="stylesheet" href="focus-demos.css?v=overview-gap">
-  <link rel="stylesheet" href="focus-results.css?v=evaluation-dates">
-  <link rel="stylesheet" href="video-player.css?v=films2">
+  <link rel="stylesheet" href="focus-results.css?v=thumbnails">
+  <link rel="stylesheet" href="video-player.css?v=thumbnails">
   <link id="cover-b-layout" rel="stylesheet" href="cover-b.css?v=projection-lines" media="not all">
   <script src="assets/gaze-lab/scenes.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/paths.js?v=cart-cone" defer></script>
@@ -31,7 +31,7 @@
   <script src="gaze-demo.js?v=gaze-trail" defer></script>
   <script src="training-demo.js?v=overview" defer></script>
   <script src="site-data.js?v=authors" defer></script>
-  <script src="app.js?v=films2" defer></script>
+  <script src="app.js?v=thumbnails" defer></script>
   <script src="assets/trials/trial-data.js?v=terms" defer></script>
   <script src="outcome-demo.js?v=light" defer></script>
   <script src="film-labels.js?v=light" defer></script>
@@ -293,7 +293,10 @@
             <a href="assets/media/teaser.mp4?v=light">Watch the short introduction.</a>
           </video></div></div>
           <figcaption><span><strong id="teaser-chapter">Obstacle Avoidance</strong><span id="teaser-cue">FoveaNav clears the person. BC stops by their shoes.</span> <a href="#outcome-demo">Explore the individual trials and their paths.</a></span>
-            <a class="button button-light" href="assets/media/experiments-en.mp4" data-open-overview="experiments" data-title="Five real-robot tasks" aria-haspopup="dialog"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="assets/playback.svg#play"/></svg>Watch all five tasks <span class="button-note">2:16</span></a>
+            <a class="film-preview" href="assets/media/experiments-en.mp4" data-open-overview="experiments" data-title="Five real-robot tasks" aria-haspopup="dialog">
+              <span class="film-thumb"><img src="assets/posters/experiments-thumb.webp" width="384" height="216" loading="lazy" alt=""><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/playback.svg#play"/></svg></span>
+              <span>Two models, five tasks<small>Experiments · 2:16</small></span>
+            </a>
           </figcaption>
         </figure>
       </div>
@@ -315,16 +318,6 @@
         <noscript><p>See <a href="assets/paper/FoveaNav-draft.pdf#page=4">Table I of the paper</a> for the complete results.</p></noscript>
       </div>
     </div></section>
-
-    <section id="field" class="section field-section" aria-labelledby="field-title">
-      <div class="wrap">
-        <div class="field-heading"><div><h2 id="field-title">Obstacle avoidance: a continuous run</h2></div><p>A Clearpath Jackal navigates obstacles whose types and positions differ from training, using a single forward-facing RGB camera.</p></div>
-        <figure class="field-film">
-          <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-speed">2× playback</span></div><div class="film-screen"><video id="obstacle-long-video" controls muted loop playsinline preload="none" width="1280" height="756" poster="assets/posters/obstacle-long.webp?v=light" aria-label="External camera view of FoveaNav obstacle avoidance: a continuous 111-second source sequence at two-times playback"><source src="assets/media/obstacle-long.mp4?v=light" type="video/mp4"><a href="assets/media/obstacle-long.mp4?v=light">Watch the extended obstacle-avoidance demo.</a></video></div></div>
-          <figcaption>A continuous 111-second recording, shown at 2× speed. <a href="#obstacle">FoveaNav and BC comparison</a></figcaption>
-        </figure>
-      </div>
-    </section>
 
     <section id="stories" class="section section-tint" aria-labelledby="stories-title">
       <div class="wrap">
@@ -370,6 +363,10 @@
             <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="obstacle-video" controls muted loop playsinline preload="none" width="1280" height="904" poster="assets/posters/obstacle-drive.webp?v=light" aria-label="Obstacle avoidance. FoveaNav on the left and full-image BC on the right."><source src="assets/media/obstacle-drive.mp4?v=light" type="video/mp4"><a href="assets/media/obstacle-drive.mp4?v=light">Watch the obstacle avoidance comparison.</a></video><span class="external-label" aria-hidden="true">External camera</span></div></div>
             <div class="moment-links" role="group" aria-label="Obstacle avoidance video moments"><button type="button" data-seek-player="obstacle-video" data-time="3.4" title="Approach the person">3.4 s</button><button type="button" data-seek-player="obstacle-video" data-time="7.1" title="At the shoes">7.1 s</button><button type="button" data-seek-player="obstacle-video" data-time="8.8" title="Beyond the person">8.8 s</button></div>
           </div>
+          <a id="field" class="film-preview" href="assets/media/obstacle-long.mp4" data-open-overview="run" data-title="FoveaNav on the obstacle course" aria-haspopup="dialog">
+            <span class="film-thumb"><img src="assets/posters/run-thumb.webp" width="384" height="216" loading="lazy" alt=""><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/playback.svg#play"/></svg></span>
+            <span>A full run with FoveaNav<small>External view · 2× speed</small></span>
+          </a>
         </article>
         <article class="story drive" id="sign" aria-labelledby="sign-title">
           <div class="story-copy">
@@ -432,10 +429,15 @@
     </section>
 
     <section class="section wrap" id="method" aria-labelledby="method-title">
-      <div class="section-heading"><h2 id="method-title">How FoveaNav works</h2><p>Gaze is a location selected within the camera image. A Gaussian map gives nearby image features more weight when predicting the robot’s trajectory.</p></div>
+      <div>
+        <div class="section-heading"><h2 id="method-title">How FoveaNav works</h2><p>Gaze is a location selected within the camera image. A Gaussian map gives nearby image features more weight when predicting the robot’s trajectory.</p></div>
+        <a class="film-preview" href="assets/media/design-en.mp4" data-open-overview="design" data-title="How FoveaNav learns and uses gaze" aria-haspopup="dialog">
+          <span class="film-thumb"><img src="assets/posters/design-thumb.webp" width="384" height="216" loading="lazy" alt=""><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/playback.svg#play"/></svg></span>
+          <span>How gaze guides navigation<small>Design walkthrough · 8:01</small></span>
+        </a>
+      </div>
       <figure class="method-figure"><a href="assets/figures/fig2_foveanav.webp" data-open-figure data-mobile-original data-figure-title="FoveaNav architecture" aria-label="Enlarge the architecture diagram"><img src="assets/figures/fig2_foveanav.webp" alt="The frozen DINOv3 encoder supplies full-image tokens. The Fovea Policy selects gaze using visual features and crop history. Gaussian gaze reweights the Navigation Transformer’s cross-attention. BC and RL train navigation and gaze respectively." width="2000" height="794" loading="lazy"></a><figcaption>The Fovea Policy and Navigation Transformer share the same DINOv3 features. Select the diagram to enlarge.</figcaption></figure>
       <div class="ablation"><div><h3>Full-image gaze weighting vs. a crop</h3><p>Both policies learn to follow the red bag around obstacles without bag labels.</p><p class="small-note">Table II (Ours vs. A). The film also compares policies pretrained on bag locations (C vs. D).</p></div><div class="ablation-scores"><div><span>RL + Gaussian gaze <b class="ours">10 / 10</b></span><div class="trial-dots ours" aria-label="10 successful trials out of 10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><span>RL + hard crop <b>1 / 10</b></span><div class="trial-dots crop-score" aria-label="1 successful trial out of 10"><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div></div></div></div>
-      <a class="button button-light" href="assets/media/design-en.mp4" data-open-overview="design" data-title="How FoveaNav learns and uses gaze" aria-haspopup="dialog"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="assets/playback.svg#play"/></svg>Watch the design walkthrough <span class="button-note">8:01</span></a>
     </section>
 
     <section class="section section-tint" id="analysis" aria-labelledby="analysis-title"><div class="wrap analysis-layout"><div class="analysis-copy"><h2 id="analysis-title">What happens when noise hides the target?</h2><p>When image noise leaves the red bag visible, FoveaNav predicts the trajectory more accurately than BC. When noise also covers the bag, the difference between the methods becomes smaller.</p><button type="button" class="phone-disclosure" aria-controls="analysis-reading-note">How to read the loss plot</button><p class="small-note" id="analysis-reading-note">This test evaluates predictions on recorded images. Lower loss means a more accurate trajectory. The 71% label measures how much the difference in loss between the two methods shrinks.</p><a class="text-link" href="assets/paper/FoveaNav-draft.pdf#page=7">Details in the paper</a></div><figure><a href="assets/figures/fig11_noise.webp" data-open-figure data-mobile-original data-figure-title="Target-preserving corruption" aria-label="Enlarge the corruption results"><img src="assets/figures/fig11_noise.webp" alt="Trajectory loss from clean images to weak and strong target-preserving corruption, then full-image corruption. FoveaNav has lower loss under the three corruption conditions; the gap shrinks by 71 percent when strong corruption also affects the target." width="1212" height="770" loading="lazy"></a></figure></div></section>
@@ -461,6 +463,7 @@
       <video id="overview-video" controls loop playsinline preload="none" width="1920" height="1080" aria-labelledby="overview-title"><track kind="captions" srclang="en" label="English" src="assets/media/overview.en.vtt?v=terms"></video>
     </div>
     <div class="dialog-footer">
+      <p id="run-note" hidden>This continuous 111-second run is shown at 2× speed. The Clearpath Jackal uses a single forward-facing RGB camera to navigate unfamiliar obstacles in new positions.</p>
       <select id="film-chapters" aria-label="Jump to a chapter"></select>
       <a id="film-transcript" target="_blank" rel="noopener">Transcript ↗</a>
     </div>

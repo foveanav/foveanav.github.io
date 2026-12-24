@@ -24,7 +24,7 @@
 @media (min-width: 900px) and (min-height: 620px) {
   #results, #stories { padding-block: 0; }
 
-  .results-overview, .results-counts, #field, .stories-intro, #stories .drive,
+  .results-overview, .results-counts, .stories-intro, #stories .drive,
   #visual-evidence, #method, #analysis {
     min-height: var(--scene-height);
     padding-block: clamp(1.5rem, 3.6svh, 3rem);
@@ -42,14 +42,17 @@
   .results-counts .results-details { margin-top: .65rem; }
   .results-counts .task-index { margin-bottom: 0; }
 
-  #field > .wrap, .stories-intro, #stories .drive, .evidence-layout, #method, .analysis-layout {
+  .stories-intro, #stories .drive, .evidence-layout, #method, .analysis-layout {
     display: grid;
     grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.9fr);
     gap: clamp(2rem, 4vw, 4.5rem);
     align-items: center;
   }
-  #field .field-heading { margin: 0; }
   #stories .drive { margin: 0; }
+  #stories #obstacle { grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
+  #obstacle .story-copy { grid-row: 2; }
+  #obstacle .player-shell { grid-area: 1 / 2 / -1; }
+  #obstacle .film-preview { grid-row: 3; }
   #stories .player-shell {
     width: min(100%, 98svh);
     justify-self: start;
@@ -134,7 +137,7 @@
 }
 
 @media (max-width: 600px) {
-  :is(#results, #field, #stories .stories-intro, #visual-evidence, #method, #analysis)
+  :is(#results, #stories .stories-intro, #visual-evidence, #method, #analysis)
     :is(.small-note, figcaption, .evaluation-note),
   #stories .drive-legend > span {
     font-size: .8125rem;
