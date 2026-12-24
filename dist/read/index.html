@@ -41,7 +41,7 @@
         statusLine.remove();
         // Fetch each recording only when the reader selects it.
         viewer.contentWindow.openScreening?.(async part => {
-          const bytes = await read(['.media', '.second.media', '.third.media', '.en.media', '.experiments.en.media', '.design.en.media'][part]);
+          const bytes = await read(['.media', '.second.media', '.third.media', '.en.media', '.experiments.en.media', '.design.en.media', '.promo.en.media'][part]);
           return URL.createObjectURL(new Blob([bytes], {type: 'video/mp4'}));
         }, new URLSearchParams(location.search).get('lang'));
       };
