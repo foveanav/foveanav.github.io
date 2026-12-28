@@ -41,12 +41,47 @@ const pendingSeeks = new Map();
 const cover = byId('cover-replay');
 const mainFilm = byId('main-film');
 const filmStart = document.querySelector('#overview .film-start');
+const filmSwitch = document.querySelector('#overview .film-switch');
+const promoCaptions = mainFilm.querySelector('track');
+const fullOverview = {
+  href: filmStart.href, poster: mainFilm.poster,
+  label: mainFilm.getAttribute('aria-label'), play: filmStart.getAttribute('aria-label')
+};
+const shortOverview = {
+  href: 'assets/media/promo-en.mp4', poster: 'assets/posters/promo-en.webp',
+  label: 'FoveaNav in one minute. English narration and optional captions.',
+  play: 'Play the one-minute English overview'
+};
+filmSwitch.hidden = false;
+filmSwitch.addEventListener('click', () => {
+  const short = filmSwitch.getAttribute('aria-checked') !== 'true';
+  const film = short ? shortOverview : fullOverview;
+  mainFilm.pause();
+  // Clear the active cue before resetting the video to its poster.
+  promoCaptions.track.mode = 'disabled';
+  promoCaptions.remove();
+  mainFilm.removeAttribute('src');
+  mainFilm.poster = film.poster;
+  mainFilm.setAttribute('aria-label', film.label);
+  mainFilm.load();
+  filmSwitch.setAttribute('aria-checked', String(short));
+  filmSwitch.title = short ? 'Switch to the 4-minute overview' : 'Switch to the 1-minute overview';
+  filmSwitch.querySelector('span').textContent = short ? '1 min' : '4 min';
+  filmStart.href = film.href;
+  filmStart.setAttribute('aria-label', film.play);
+  filmStart.querySelector('span').textContent = short ? '1:00' : '4:13';
+  filmStart.hidden = false;
+});
 filmStart.addEventListener('click', event => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
+  if (filmSwitch.getAttribute('aria-checked') === 'true') mainFilm.append(promoCaptions);
+  else promoCaptions.remove();
   mainFilm.src = filmStart.href;
   filmStart.hidden = true;
-  mainFilm.play().catch(() => { filmStart.hidden = false; });
+  mainFilm.play().catch(error => {
+    if (error.name !== 'AbortError') filmStart.hidden = false;
+  });
   if (!event.detail) mainFilm.parentElement.querySelector('.video-toggle')?.focus({preventScroll: true});
 });
 const coverToggle = byId('cover-toggle');
@@ -76,6 +111,7 @@ videos.filter(video => video !== cover).forEach((video) => {
   video.addEventListener('error', showError);
   video.querySelector('source')?.addEventListener('error', showError);
   video.addEventListener('loadstart', () => { message.hidden = true; });
+  if (video === mainFilm) video.addEventListener('emptied', () => { message.hidden = true; });
 });
 function cancelSeek(video) {
   const seek = pendingSeeks.get(video);

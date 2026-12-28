@@ -57,8 +57,7 @@
     padding-block: clamp(1.2rem, 3svh, 2.5rem);
     scroll-snap-align: start;
   }
-  #overview { width: min(1080px, calc(100% - 64px), calc(177svh - 450px)); }
-  #overview .section-heading { margin-bottom: 1.25rem; }
+  #overview { width: min(1080px, calc(100% - 64px), calc(177svh - 530px)); }
   #overview .overview-player { margin-bottom: 3.75rem; }
   #outcome-demo { width: min(1160px, calc(100% - 64px)); }
   .outcome-intro { margin-bottom: 1rem; }

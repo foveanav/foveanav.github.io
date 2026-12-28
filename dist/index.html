@@ -17,9 +17,9 @@
   <link rel="stylesheet" href="gaze-demo.css?v=flow">
   <link rel="stylesheet" href="training-demo.css?v=overview">
   <link rel="stylesheet" href="clarity.css?v=flow">
-  <link rel="stylesheet" href="focus-demos.css?v=flow">
+  <link rel="stylesheet" href="focus-demos.css?v=duration">
   <link rel="stylesheet" href="focus-results.css?v=supplement">
-  <link rel="stylesheet" href="video-player.css?v=flow">
+  <link rel="stylesheet" href="video-player.css?v=duration">
   <link id="cover-b-layout" rel="stylesheet" href="cover-b.css?v=projection-lines" media="not all">
   <script src="assets/gaze-lab/scenes.js?v=cart-cone" defer></script>
   <script src="assets/gaze-lab/paths.js?v=cart-cone" defer></script>
@@ -31,7 +31,7 @@
   <script src="gaze-demo.js?v=gaze-trail" defer></script>
   <script src="training-demo.js?v=overview" defer></script>
   <script src="site-data.js?v=authors" defer></script>
-  <script src="app.js?v=resources" defer></script>
+  <script src="app.js?v=duration" defer></script>
   <script src="assets/trials/trial-data.js?v=flow" defer></script>
   <script src="outcome-demo.js?v=light" defer></script>
   <script src="film-labels.js?v=flow" defer></script>
@@ -122,8 +122,11 @@
         <h2 id="overview-heading">Overview</h2>
         <p>See how FoveaNav learns where to look from expert demonstrations without gaze labels.</p>
       </div>
+      <button type="button" class="film-switch" role="switch" aria-checked="false" aria-label="One-minute overview" aria-controls="main-film" title="Switch to the 1-minute overview" hidden><span>4 min</span></button>
       <div class="overview-player">
-        <video id="main-film" controls loop playsinline preload="none" width="1920" height="1080" poster="assets/posters/overview-poster.webp" aria-label="How FoveaNav learns where to look. English narration and on-screen captions."></video>
+        <video id="main-film" controls loop playsinline preload="none" width="1920" height="1080" poster="assets/posters/overview-poster.webp" aria-label="How FoveaNav learns where to look. English narration and on-screen captions.">
+          <track kind="captions" srclang="en" label="English" src="assets/media/promo-en.vtt">
+        </video>
         <a class="film-start" href="assets/media/foveanav-en.mp4?v=247494f1" aria-controls="main-film" aria-label="Play the English overview, 4 minutes 13 seconds">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/playback.svg#play"/></svg>
           <span>4:13</span>

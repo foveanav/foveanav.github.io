@@ -165,7 +165,36 @@
   #overview-dialog .dialog-footer { padding: .2rem .6rem .55rem; }
   #overview-dialog .overview-player video { max-height: calc(94dvh - 10.5rem); }
 }
+#overview .section-heading { margin-bottom: .5rem; }
+.film-switch {
+  display: block;
+  width: 120px;
+  margin: 0 auto .25rem;
+  padding: 4px;
+  border: solid transparent;
+  border-width: 7px 0;
+  border-radius: 24px;
+  background: #00274c padding-box;
+  color: #112a39;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 22px;
+  transition: background-color .4s;
+}
+.film-switch span {
+  display: block;
+  width: 50%;
+  border-radius: 16px;
+  background: white;
+  transition: transform .4s;
+}
+.film-switch[aria-checked="true"] { background-color: #2d7a46; }
+.film-switch[aria-checked="true"] span { transform: translateX(100%); }
+@media (prefers-reduced-motion: reduce) {
+  .film-switch, .film-switch span { transition: none; }
+}
 #overview .overview-player { position: relative; }
+#main-film:not(:has(track)) ~ .video-controls [aria-label="English captions"] { display: none; }
 #overview video { border-radius: 6px; background: black; }
 .film-start {
   position: absolute;
@@ -177,6 +206,7 @@
 }
 .film-start svg {
   width: clamp(48px, 8%, 80px);
+  max-width: 13%;
   padding: 1.8%;
   border-radius: 50%;
   background: #fffffff5;
@@ -201,7 +231,8 @@
 #overview .overview-player:not(:fullscreen) .video-controls { inset: 100% 0 auto; }
 .overview-player:fullscreen { margin: 0; padding-bottom: 3.75rem; background: black; }
 @media (max-width: 480px) {
-  #overview-video[data-film="supplement"] ~ .video-controls {
+  #overview-video[data-film="supplement"] ~ .video-controls,
+  #main-film:has(track) ~ .video-controls {
     grid-template-columns: auto minmax(0, 1fr) repeat(3, auto);
   }
   .overview-player .video-controls {
