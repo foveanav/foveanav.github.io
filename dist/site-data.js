@@ -8,7 +8,7 @@ window.FOVEANAV = {
   ],
   affiliations: [], // Example: "Department, University"
   links: { arxiv: "", code: "" },
-  citation: "", // Add BibTeX after authors and public publication metadata are final.
+  citation: `@misc{bae2026learningtaskrelevantgazerobust,\n  title={Learning Task-Relevant Gaze for Robust Visual Navigation},\n  author={Seongjun Bae and Junyoung Kim and Seongil Hong and Jungill Kang},\n  year={2026},\n  eprint={2612.42457},\n  archivePrefix={arXiv},\n  primaryClass={cs.RO},\n  url={https://arxiv.org/abs/2612.42457}\n}`,
   tasks: [
     { id: "redbag", title: "Red-Bag Following", short: "Red bag", setting: "OOD", condition: "red distractors", description: "Follow the red bag despite red distractors.", n: 30, ours: 90, bc: 20, idResult: [10, 100, 100] },
     { id: "obstacle", title: "Obstacle Avoidance", short: "Obstacles", setting: "OOD", condition: "unseen obstacles", description: "Navigate unseen obstacles and changed placements.", n: 10, ours: 90, bc: 0, idResult: [10, 80, 80] },
