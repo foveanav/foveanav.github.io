@@ -48,7 +48,7 @@ const fullOverview = {
   label: mainFilm.getAttribute('aria-label'), play: filmStart.getAttribute('aria-label')
 };
 const shortOverview = {
-  href: 'assets/media/promo-en.mp4', poster: 'assets/posters/promo-en.webp',
+  href: 'assets/media/promo-en.mp4?v=titles', poster: 'assets/posters/promo-en.webp',
   label: 'FoveaNav in one minute. English narration and optional captions.',
   play: 'Play the one-minute English overview'
 };
@@ -69,7 +69,7 @@ filmSwitch.addEventListener('click', () => {
   filmSwitch.querySelector('span').textContent = short ? '1 min' : '4 min';
   filmStart.href = film.href;
   filmStart.setAttribute('aria-label', film.play);
-  filmStart.querySelector('span').textContent = short ? '1:00' : '4:13';
+  filmStart.querySelector('span').textContent = short ? '1:00' : '4:23';
   filmStart.hidden = false;
 });
 filmStart.addEventListener('click', event => {

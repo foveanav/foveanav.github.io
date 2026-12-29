@@ -173,7 +173,8 @@
   padding: 4px;
   border: solid transparent;
   border-width: 7px 0;
-  border-radius: 24px;
+  /* The transparent top and bottom borders leave a visible radius of 15px. */
+  border-radius: 15px / 22px;
   background: #00274c padding-box;
   color: #112a39;
   font-size: .875rem;
@@ -184,7 +185,7 @@
 .film-switch span {
   display: block;
   width: 50%;
-  border-radius: 16px;
+  border-radius: 11px;
   background: white;
   transition: transform .4s;
 }

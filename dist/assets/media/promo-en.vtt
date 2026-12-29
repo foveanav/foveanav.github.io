@@ -1,73 +1,67 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.080 line:81%
+00:00:05.000 --> 00:00:07.080 line:81%
 Both models turn left.
 
-00:00:02.080 --> 00:00:04.000 line:81%
+00:00:07.080 --> 00:00:09.000 line:81%
 What caught their attention?
 
-00:00:04.000 --> 00:00:06.720 line:81%
+00:00:09.000 --> 00:00:11.720 line:81%
 FoveaNav focuses on the arrow.
 
-00:00:06.720 --> 00:00:09.800 line:81%
+00:00:11.720 --> 00:00:14.800 line:81%
 The baseline’s attention peaks near the goal sign.
 
-00:00:09.800 --> 00:00:11.920 line:81%
+00:00:14.800 --> 00:00:16.920 line:81%
 Now the goal is out of view.
 
-00:00:11.920 --> 00:00:14.000 line:81%
+00:00:16.920 --> 00:00:19.000 line:81%
 The arrow still points left.
 
-00:00:14.000 --> 00:00:16.060 line:66%
+00:00:19.000 --> 00:00:21.060 line:66%
 The baseline turns right.
 
-00:00:16.060 --> 00:00:18.300 line:66%
+00:00:21.060 --> 00:00:23.300 line:66%
 FoveaNav still turns left.
 
-00:00:18.300 --> 00:00:20.790 line:87%
+00:00:23.300 --> 00:00:25.790 line:87%
 How does FoveaNav learn where to look?
 
-00:00:20.790 --> 00:00:23.300 line:87%
+00:00:25.790 --> 00:00:28.300 line:87%
 Experts show it which path to take.
 
-00:00:23.300 --> 00:00:25.420 line:87%
+00:00:28.300 --> 00:00:30.420 line:87%
 As the robot shifts its gaze,
 
-00:00:25.420 --> 00:00:27.300 line:87%
+00:00:30.420 --> 00:00:32.300 line:87%
 the predicted path changes.
 
-00:00:27.300 --> 00:00:29.920 line:87%
+00:00:32.300 --> 00:00:34.920 line:87%
 The closer the match to the expert’s path,
 
-00:00:29.920 --> 00:00:31.580 line:87%
+00:00:34.920 --> 00:00:36.580 line:87%
 the higher the reward.
 
-00:00:31.580 --> 00:00:34.140 line:87%
+00:00:36.580 --> 00:00:39.140 line:87%
 The robot sees the entire image,
 
-00:00:34.140 --> 00:00:37.300 line:87%
+00:00:39.140 --> 00:00:42.300 line:87%
 giving more weight to patches near its gaze.
 
-00:00:37.300 --> 00:00:39.940 line:78%
+00:00:42.300 --> 00:00:44.650 line:78%
 Where to look depends on the task.
 
-00:00:39.940 --> 00:00:44.000 line:78%
-Follow the walker, track the red bag, or avoid the box.
-
-00:00:44.000 --> 00:00:47.300 line:78%
+00:00:44.650 --> 00:00:47.950 line:78%
 We ran 850 real-robot trials
 
-00:00:47.300 --> 00:00:49.000 line:78%
+00:00:47.950 --> 00:00:49.500 line:78%
 across five tasks.
 
-00:00:49.000 --> 00:00:50.740 line:83%
+00:00:49.500 --> 00:00:51.240 line:83%
 In unfamiliar conditions,
 
-00:00:50.740 --> 00:00:53.280 line:83%
+00:00:51.240 --> 00:00:53.780 line:83%
 FoveaNav achieved at least 90% success
 
-00:00:53.280 --> 00:00:55.000 line:83%
+00:00:53.780 --> 00:00:55.700 line:83%
 on all four tasks tested.
-
-00:00:55.000 --> 00:01:00.000 line:81%
-When the scene changes, knowing where to look matters.
