@@ -119,6 +119,10 @@ const server = http.createServer((req, res) => {
     await until("!document.fullscreenElement && document.querySelector('.train-animation .video-action use').getAttribute('href').endsWith('#expand')", 'training exits fullscreen');
     assert.equal(await evaluate("document.querySelector('#train-time').valueAsNumber"), 5.5);
     console.log('PASS shared film controls and training seek/fullscreen');
+    const cameraLabels = await evaluate(`[...document.querySelectorAll('#stories .drive .external-label')]
+      .map(label => [label.closest('.drive').id, label.textContent.trim()])`);
+    assert.deepEqual(cameraLabels, ['forest', 'obstacle', 'sign', 'screen'].map(id =>
+      [id, 'External camera viewpoint (not policy input)']));
     const bookmarks = await evaluate(`Object.fromEntries([...document.querySelectorAll('#stories .drive')].map(article => [
       article.querySelector('video').id, [...article.querySelectorAll('[data-time]')].map(b => Number(b.dataset.time))
     ]))`);

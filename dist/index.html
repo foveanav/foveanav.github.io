@@ -32,7 +32,7 @@
   <script src="training-demo.js?v=overview" defer></script>
   <script src="site-data.js?v=authors" defer></script>
   <script src="app.js?v=duration" defer></script>
-  <script src="assets/trials/trial-data.js?v=flow" defer></script>
+  <script src="assets/trials/trial-data.js?v=viewpoint" defer></script>
   <script src="outcome-demo.js?v=light" defer></script>
   <script src="film-labels.js?v=flow" defer></script>
   <script src="video-player.js?v=overview" defer></script>
@@ -388,7 +388,7 @@
               <span class="film-thumb"><img src="assets/posters/overview.webp" width="1280" height="720" loading="lazy" alt=""><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/playback.svg#play"/></svg></span>
               <span>Supplementary video<small>Five tasks · 3:00</small></span>
             </a>
-            <p>Each column shows one navigation trial in real time. The onboard camera shows what the robot sees. Where available, an external view below shows how it moves.</p>
+            <p>Each column shows one trial in real time. Both policies use only onboard camera images for visual input. The lower view, when available, shows the robot’s motion from an external camera.</p>
             <div class="drive-legend"><span><i class="path-key ours" aria-hidden="true"></i> FoveaNav prediction</span><span><i class="path-key bc" aria-hidden="true"></i> BC prediction</span><span><i class="patch-key" aria-hidden="true"></i> Peak gaze patch on replay</span></div>
             <details class="drive-key"><summary>How to read the overlays</summary><p class="small-note">The lines are the robot’s logged path predictions. White corners mark the strongest gaze patch when the onboard images are replayed through FoveaNav. <a href="#visual-evidence">Compare gaze, attention and occlusion.</a></p></details>
           </div>
@@ -412,7 +412,7 @@
             <div class="task-stat story-result" data-task="forest"></div>
           </div>
           <div class="player-shell">
-            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="forest-video" controls muted loop playsinline preload="none" width="1280" height="904" poster="assets/posters/forest-drive.webp?v=light" aria-label="Forest following. FoveaNav on the left and full-image BC on the right."><source src="assets/media/forest-drive.mp4?v=light" type="video/mp4"><a href="assets/media/forest-drive.mp4?v=light">Watch the forest following comparison.</a></video><span class="external-label" aria-hidden="true">External camera</span></div></div>
+            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="forest-video" controls muted loop playsinline preload="none" width="1280" height="904" poster="assets/posters/forest-drive.webp?v=viewpoint" aria-label="Forest following. FoveaNav on the left and full-image BC on the right."><source src="assets/media/forest-drive.mp4?v=viewpoint" type="video/mp4"><a href="assets/media/forest-drive.mp4?v=viewpoint">Watch the forest following comparison.</a></video><span class="external-label">External camera viewpoint (not policy input)</span></div></div>
             <div class="moment-links" role="group" aria-label="Forest following video moments"><button type="button" data-seek-player="forest-video" data-time="2.5" title="Second person enters">2.5 s</button><button type="button" data-seek-player="forest-video" data-time="8.4" title="BC turns toward the vest">8.4 s</button><button type="button" data-seek-player="forest-video" data-time="12.1" title="Two different targets">12.1 s</button></div>
           </div>
         </article>
@@ -432,12 +432,12 @@
             <div class="task-stat story-result" data-task="obstacle"></div>
           </div>
           <div class="player-shell">
-            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="obstacle-video" controls muted loop playsinline preload="none" width="1280" height="904" poster="assets/posters/obstacle-drive.webp?v=light" aria-label="Obstacle avoidance. FoveaNav on the left and full-image BC on the right."><source src="assets/media/obstacle-drive.mp4?v=light" type="video/mp4"><a href="assets/media/obstacle-drive.mp4?v=light">Watch the obstacle avoidance comparison.</a></video><span class="external-label" aria-hidden="true">External camera</span></div></div>
+            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="obstacle-video" controls muted loop playsinline preload="none" width="1280" height="904" poster="assets/posters/obstacle-drive.webp?v=viewpoint" aria-label="Obstacle avoidance. FoveaNav on the left and full-image BC on the right."><source src="assets/media/obstacle-drive.mp4?v=viewpoint" type="video/mp4"><a href="assets/media/obstacle-drive.mp4?v=viewpoint">Watch the obstacle avoidance comparison.</a></video><span class="external-label">External camera viewpoint (not policy input)</span></div></div>
             <div class="moment-links" role="group" aria-label="Obstacle avoidance video moments"><button type="button" data-seek-player="obstacle-video" data-time="3.4" title="Approach the person">3.4 s</button><button type="button" data-seek-player="obstacle-video" data-time="7.1" title="At the shoes">7.1 s</button><button type="button" data-seek-player="obstacle-video" data-time="8.8" title="Beyond the person">8.8 s</button></div>
           </div>
           <a id="field" class="film-preview" href="assets/media/obstacle-long.mp4" data-open-overview="run" data-title="FoveaNav on the obstacle course" aria-haspopup="dialog">
             <span class="film-thumb"><img src="assets/posters/run-thumb.webp" width="384" height="216" loading="lazy" alt=""><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/playback.svg#play"/></svg></span>
-            <span>A full run with FoveaNav<small>External view · 2× speed</small></span>
+            <span>A full run with FoveaNav<small>External camera viewpoint (not policy input) · 2× speed</small></span>
           </a>
         </article>
         <article class="story drive" id="sign" aria-labelledby="sign-title">
@@ -446,7 +446,7 @@
             <div class="task-stat story-result" data-task="sign"></div>
           </div>
           <div class="player-shell">
-            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="sign-video" controls muted loop playsinline preload="none" width="1280" height="776" poster="assets/posters/sign-drive.webp?v=light" aria-label="Sign-guided navigation. FoveaNav on the left and full-image BC on the right."><source src="assets/media/sign-drive.mp4?v=light" type="video/mp4"><a href="assets/media/sign-drive.mp4?v=light">Watch the sign-guided navigation comparison.</a></video><span class="external-label" aria-hidden="true">External camera</span></div></div>
+            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="sign-video" controls muted loop playsinline preload="none" width="1280" height="776" poster="assets/posters/sign-drive.webp?v=viewpoint" aria-label="Sign-guided navigation. FoveaNav on the left and full-image BC on the right."><source src="assets/media/sign-drive.mp4?v=viewpoint" type="video/mp4"><a href="assets/media/sign-drive.mp4?v=viewpoint">Watch the sign-guided navigation comparison.</a></video><span class="external-label">External camera viewpoint (not policy input)</span></div></div>
             <div class="moment-links" role="group" aria-label="Sign-guided navigation video moments"><button type="button" data-seek-player="sign-video" data-time="3.8" title="Both follow the first arrow">3.8 s</button><button type="button" data-seek-player="sign-video" data-time="10.3" title="Opposite turns">10.3 s</button></div>
           </div>
         </article>
@@ -456,7 +456,7 @@
             <div class="task-stat story-result" data-task="screen"></div>
           </div>
           <div class="player-shell">
-            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="screen-video" controls muted loop playsinline preload="none" width="1280" height="1024" poster="assets/posters/screen-drive.webp?v=light" aria-label="Screen-cue navigation. FoveaNav on the left and full-image BC on the right."><source src="assets/media/screen-drive.mp4?v=light" type="video/mp4"><a href="assets/media/screen-drive.mp4?v=light">Watch the screen-cue navigation comparison.</a></video><span class="external-label" aria-hidden="true">External camera</span></div></div>
+            <div class="film-frame"><div class="film-names"><span class="film-ours">FoveaNav</span><span class="film-bc">Full-image BC</span></div><div class="film-screen"><video id="screen-video" controls muted loop playsinline preload="none" width="1280" height="1024" poster="assets/posters/screen-drive.webp?v=viewpoint" aria-label="Screen-cue navigation. FoveaNav on the left and full-image BC on the right."><source src="assets/media/screen-drive.mp4?v=viewpoint" type="video/mp4"><a href="assets/media/screen-drive.mp4?v=viewpoint">Watch the screen-cue navigation comparison.</a></video><span class="external-label">External camera viewpoint (not policy input)</span></div></div>
             <div class="moment-links" role="group" aria-label="Screen-cue navigation video moments"><button type="button" data-seek-player="screen-video" data-time="0.3" title="Screen cue">0.3 s</button><button type="button" data-seek-player="screen-video" data-time="2.8" title="BC veers left">2.8 s</button><button type="button" data-seek-player="screen-video" data-time="5.2" title="Black or blue?">5.2 s</button></div>
           </div>
         </article>
@@ -485,7 +485,7 @@
       <video id="overview-video" controls loop playsinline preload="none" width="1920" height="1080" aria-labelledby="overview-title"><track kind="captions" srclang="en" label="English" src="assets/media/overview.en.vtt?v=terms"></video>
     </div>
     <div class="dialog-footer">
-      <p id="run-note" hidden>This continuous 111-second run is shown at 2× speed. The Clearpath Jackal uses a single forward-facing RGB camera to navigate unfamiliar obstacles in new positions.</p>
+      <p id="run-note" hidden>An external camera recorded this continuous 111-second run, shown at 2× speed. The Clearpath Jackal uses only its forward-facing RGB camera to navigate unfamiliar obstacles in new positions.</p>
       <select id="film-chapters" aria-label="Jump to a chapter"></select>
       <a id="film-transcript" target="_blank" rel="noopener">Transcript ↗</a>
     </div>
