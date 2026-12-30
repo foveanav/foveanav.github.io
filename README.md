@@ -6,19 +6,15 @@ edited demonstration videos. The author list and profile links are in `dist/site
 - Website: <https://foveanav.github.io/>
 - Repository: <https://github.com/foveanav/foveanav.github.io>
 
-## Access and indexing
+## Paper and indexing
 
-The intended release is publicly accessible without advertising the link yet.
-The page requests `noindex, nofollow` from search engines. This is a request,
-not access control: anyone with the URL can access and share the website and
-its assets. A private GitHub repository does **not** normally make its Pages
-website private. GitHub documents the distinction in
-[its Pages setup guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+The public homepage links to [arXiv:2612.42457](https://arxiv.org/abs/2612.42457).
+The paper links, citation metadata and visible BibTeX are in `dist/index.html`.
+Keep the author order in sync with `dist/site-data.js` when revising the paper.
 
-Website changes pushed to `main` deploy automatically. The workflow also
-supports manual deployment; README-only changes do not trigger it. Keep the
-indexing request until wider release is intended; then remove the robots meta
-tag from `dist/index.html` and deploy the update.
+The homepage allows indexing. The deployment script sets the canonical URL
+and lists just the homepage in the sitemap. Preview and review pages keep
+their own search exclusions. Anyone with their URLs can still open them.
 
 ## Preview locally
 
@@ -40,7 +36,7 @@ This checks all five synchronized demonstrations, cold loads, rapid clicks, paus
 ## Update the published site
 
 1. Edit the files in `dist/`, preview locally, then commit and push the changes
-   to `main`. Keep the `noindex, nofollow` meta tag in `dist/index.html`.
+   to `main`.
 2. Track the automatic deployment in [Actions → Publish FoveaNav to GitHub Pages](https://github.com/foveanav/foveanav.github.io/actions/workflows/pages.yml),
    or choose **Run workflow** on `main` to deploy manually.
 3. Wait for the deployment to succeed, then check the website.
@@ -67,7 +63,7 @@ URLs and hosting identifiers are not included.
 | `dist/site-data.js` | Results, authors, profile links, and other publication metadata |
 | `dist/assets/` | Paper, videos, posters, figures, and transcript |
 | `.github/workflows/pages.yml` | Manual deployment workflow |
-| `scripts/set-pages-url.py` | Deployment-specific canonical and sharing URLs |
+| `scripts/set-pages-url.py` | Canonical and sharing URLs, robots.txt and sitemap |
 
 The original research code, training data, model checkpoints, raw recordings,
 private hosting configuration, and edit-provenance files are not part of this

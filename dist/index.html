@@ -3,9 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="FoveaNav learns where to focus in a camera image for robot navigation. Real-robot demonstrations, success rates, and method details.">
+  <meta name="description" content="FoveaNav learns where to look from expert paths without human gaze labels. Explore the paper, interactive demos and results from 850 real-robot trials.">
   <meta name="theme-color" content="#087ca7">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="citation_title" content="Learning Task-Relevant Gaze for Robust Visual Navigation">
+  <meta name="citation_author" content="Seongjun Bae">
+  <meta name="citation_author" content="Junyoung Kim">
+  <meta name="citation_author" content="Seongil Hong">
+  <meta name="citation_author" content="Jungill Kang">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2612.42457">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.42457">
   <meta property="og:title" content="FoveaNav — Learning Task-Relevant Gaze for Robust Visual Navigation">
   <meta property="og:description" content="Learning task-relevant gaze for visual navigation, evaluated in 850 real-robot trials across five tasks.">
   <title>FoveaNav | Learning Task-Relevant Gaze for Robust Visual Navigation</title>
@@ -16,7 +24,7 @@
   <link rel="stylesheet" href="film-labels.css?v=light">
   <link rel="stylesheet" href="gaze-demo.css?v=flow">
   <link rel="stylesheet" href="training-demo.css?v=overview">
-  <link rel="stylesheet" href="clarity.css?v=flow">
+  <link rel="stylesheet" href="clarity.css?v=arxiv-2612-42457">
   <link rel="stylesheet" href="focus-demos.css?v=duration">
   <link rel="stylesheet" href="focus-results.css?v=supplement">
   <link rel="stylesheet" href="video-player.css?v=concentric">
@@ -30,8 +38,8 @@
   <script src="gaze-response.js" defer></script>
   <script src="gaze-demo.js?v=gaze-trail" defer></script>
   <script src="training-demo.js?v=overview" defer></script>
-  <script src="site-data.js?v=authors" defer></script>
-  <script src="app.js?v=7ae8b3db" defer></script>
+  <script src="site-data.js?v=arxiv-2612-42457" defer></script>
+  <script src="app.js?v=arxiv-2612-42457" defer></script>
   <script src="assets/trials/trial-data.js?v=viewpoint" defer></script>
   <script src="outcome-demo.js?v=light" defer></script>
   <script src="film-labels.js?v=flow" defer></script>
@@ -109,7 +117,9 @@
           <div id="affiliations" class="affiliations" hidden></div>
           <p class="abstract" id="tldr"><strong>TL;DR</strong> FoveaNav plans a path from the full camera image and learns which regions to emphasize. Across four tasks in unfamiliar conditions, it achieved 90–100% success, compared with 0–38% for full-image behavior cloning.</p>
           <div class="resource-links" id="resource-links">
-            <a class="button button-dark" href="https://arxiv.org/pdf/2612.42457">Paper (PDF)</a>
+            <a class="button button-dark" href="https://arxiv.org/abs/2612.42457">Paper (arXiv)</a>
+            <a class="button button-light" href="https://arxiv.org/pdf/2612.42457">PDF</a>
+            <a class="button button-light" href="#citation">BibTeX</a>
             <button class="button button-light" id="code-link" type="button" disabled title="Code is not yet available">Code</button>
             <a class="button button-light" href="#trial-counts">850 robot trials</a>
           </div>
@@ -463,7 +473,22 @@
       </div>
     </section>
 
-    <section class="wrap citation-section" id="citation" hidden aria-labelledby="citation-title"><h2 id="citation-title">Citation</h2><pre><code id="citation-text"></code></pre></section>
+    <section class="wrap citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="citation-heading">
+        <h2 id="citation-title">BibTeX</h2>
+        <a href="https://arxiv.org/abs/2612.42457">arXiv:2612.42457</a>
+        <button class="button button-light" id="copy-citation" type="button" aria-live="polite" hidden>Copy BibTeX</button>
+      </div>
+      <pre><code id="citation-text">@misc{bae2026learningtaskrelevantgazerobust,
+  title={Learning Task-Relevant Gaze for Robust Visual Navigation},
+  author={Seongjun Bae and Junyoung Kim and Seongil Hong and Jungill Kang},
+  year={2026},
+  eprint={2612.42457},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.42457}
+}</code></pre>
+    </section>
     <section id="trial-mosaic" class="closing-mosaic" aria-labelledby="mosaic-title">
       <div class="mosaic-stage">
         <picture>

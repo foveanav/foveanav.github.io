@@ -397,18 +397,30 @@ if (project.affiliations.length) {
   byId("affiliations").textContent = project.affiliations.map((name, index) => `${index + 1} ${name}`).join(" · ");
   byId("affiliations").hidden = false;
 }
-Object.entries(project.links).forEach(([name, url]) => {
-  if (!url) return;
+if (project.links.code) {
   const link = document.createElement("a");
   link.className = "button button-light";
-  link.href = url;
-  link.textContent = name === "arxiv" ? "arXiv" : "Code";
-  if (name === "code") byId("code-link").replaceWith(link);
-  else byId("resource-links").append(link);
-});
-if (project.citation) {
-  byId("citation-text").textContent = project.citation;
-  byId("citation").hidden = false;
+  link.href = project.links.code;
+  link.textContent = "Code";
+  byId("code-link").replaceWith(link);
+}
+
+const copyCitation = byId("copy-citation");
+if (navigator.clipboard?.writeText) {
+  copyCitation.hidden = false;
+  let resetCopyLabel;
+  copyCitation.addEventListener("click", async () => {
+    const citation = byId("citation-text");
+    try {
+      await navigator.clipboard.writeText(citation.textContent);
+      copyCitation.textContent = "Copied!";
+    } catch {
+      window.getSelection().selectAllChildren(citation);
+      copyCitation.textContent = "Selected for copying";
+    }
+    clearTimeout(resetCopyLabel);
+    resetCopyLabel = setTimeout(() => { copyCitation.textContent = "Copy BibTeX"; }, 2500);
+  });
 }
 
 const scenePicker = document.querySelector('.evidence-picker');

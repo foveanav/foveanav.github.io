@@ -208,6 +208,16 @@ main .story-heading h3, .gaze-heading h2, .analysis-copy h2 {
   .hero .button { padding-inline: 11px; }
 }
 
+.citation-heading { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; }
+.citation-heading a { font-size: .875rem; }
+#copy-citation { margin-left: auto; }
+#citation-text { font-family: ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .citation-heading { display: grid; grid-template-columns: 1fr auto; gap: .25rem .5rem; }
+  .citation-heading a { grid-column: 1; }
+  #copy-citation { grid-area: 1 / 2 / 3; padding-inline: .85rem; }
+}
+
 .phone-disclosure { display: none; }
 @media (max-width: 600px) {
   .blog-title { padding-block: 1rem 1.5rem; }

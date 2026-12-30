@@ -91,10 +91,17 @@ const server = http.createServer((req, res) => {
     ]);
     assert.deepEqual(await evaluate("[...document.querySelectorAll('.nav-links a')].map(a => [a.textContent.trim(), a.hash || a.pathname])"), [
       ['Method', '#gaze'], ['Results', '#outcome-demo'], ['Analysis', '#visual-evidence'],
-      ['Demos', '#stories'], ['Paper', '/assets/paper/FoveaNav-draft.pdf']
+      ['Demos', '#stories'], ['Paper', '/abs/2612.42457']
     ]);
     assert(await evaluate("!!document.querySelector('#results #trial-counts #results-table') && !document.querySelector('#teaser-video, #teaser-chapter, #teaser-cue')"), 'trial totals follow the interactive comparison without a second teaser');
-    console.log('PASS section order, navigation and combined results');
+    const paper = 'https://arxiv.org/abs/2612.42457';
+    assert.deepEqual(await evaluate("[...document.querySelectorAll('.nav-paper, #resource-links .button-dark, .footer-content > a:last-child')].map(a => a.href)"), [paper, paper, paper]);
+    assert.equal(await evaluate("document.querySelector('#resource-links a[href=\"#citation\"]').hash"), '#citation');
+    assert(await evaluate("!!document.querySelector('#citation-text').getClientRects().length"));
+    const citation = await evaluate("document.querySelector('#citation-text').textContent");
+    assert(citation.includes('eprint={2612.42457}') && citation.includes(paper));
+    assert(!await evaluate("document.querySelector('meta[name=robots]')?.content.includes('noindex')"));
+    console.log('PASS section order, navigation, arXiv citation and combined results');
     assert.deepEqual(await evaluate("[...document.querySelectorAll('video')].filter(video => !video.loop).map(video => video.id)"), [], 'every film repeats at its end');
     await until("!document.getElementById('cover-replay').paused && document.getElementById('cover-replay').currentTime > 0", 'cover animation starts');
     assert(await evaluate("!document.querySelector('.cover-window .video-controls') && !document.getElementById('cover-replay').controls"), 'cover inset has no playback bar');
